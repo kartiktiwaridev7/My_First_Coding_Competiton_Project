@@ -1,18 +1,42 @@
 import json
 from typing import List, Optional, Dict, Any
 from dotenv import load_dotenv
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi import FastAPI, Cookie, HTTPException, Response
+from fastapi.responses import HTMLResponse, StreamingResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from tinyfish_agent import discover_urls_via_tinysearch, stream_extract_site
 from planner import rank_opportunities, generate_action_plan
+from database import (
+    init_db,
+    create_user,
+    authenticate_user,
+    create_session,
+    get_user_by_session,
+    delete_session,
+)
 
 load_dotenv()
+init_db()
+
+COOKIE_NAME = "ox_session"
 
 app = FastAPI(title="OpportunityX — Autonomous Opportunity Discovery Agent")
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+# ---------------- REQUEST MODELS ----------------
+class SignupRequest(BaseModel):
+    name: str
+    birth_date: str
+    email: str
+    password: str
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
 
 
 class DiscoverRequest(BaseModel):
@@ -36,14 +60,96 @@ def sse_format(payload: Dict[str, Any]) -> str:
     return f"data: {json.dumps(payload)}\n\n"
 
 
-@app.get("/", response_class=HTMLResponse)
-async def serve_home():
-    with open("static/index.html", "r", encoding="utf-8") as f:
+def _read_html(path: str) -> HTMLResponse:
+    with open(path, "r", encoding="utf-8") as f:
         return HTMLResponse(content=f.read())
 
 
+# ---------------- PAGE ROUTES ----------------
+@app.get("/")
+async def serve_home(ox_session: Optional[str] = Cookie(default=None)):
+    user = get_user_by_session(ox_session)
+    if not user:
+        return RedirectResponse(url="/login", status_code=302)
+    return _read_html("static/index.html")
+
+
+@app.get("/login")
+async def serve_login(ox_session: Optional[str] = Cookie(default=None)):
+    if get_user_by_session(ox_session):
+        return RedirectResponse(url="/", status_code=302)
+    return _read_html("static/login.html")
+
+
+@app.get("/signup")
+async def serve_signup(ox_session: Optional[str] = Cookie(default=None)):
+    if get_user_by_session(ox_session):
+        return RedirectResponse(url="/", status_code=302)
+    return _read_html("static/signup.html")
+
+
+# ---------------- AUTH API ROUTES ----------------
+@app.post("/api/signup")
+async def api_signup(req: SignupRequest):
+    if not req.name.strip():
+        raise HTTPException(status_code=400, detail="Please enter your full name.")
+    if not req.birth_date.strip():
+        raise HTTPException(status_code=400, detail="Please select your birth date.")
+    if "@" not in req.email or "." not in req.email:
+        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+    if len(req.password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters long.")
+
+    ok, message = create_user(req.name, req.birth_date, req.email, req.password)
+    if not ok:
+        raise HTTPException(status_code=400, detail=message)
+
+    return {"ok": True, "message": message}
+
+
+@app.post("/api/login")
+async def api_login(req: LoginRequest, response: Response):
+    user = authenticate_user(req.email, req.password)
+    if not user:
+        raise HTTPException(
+            status_code=401,
+            detail="Incorrect email or password. Please check and try again.",
+        )
+
+    token = create_session(user["id"])
+    response.set_cookie(
+        key=COOKIE_NAME,
+        value=token,
+        httponly=True,
+        samesite="lax",
+        max_age=60 * 60 * 24 * 7,  # 7 days
+    )
+    return {"ok": True, "user": user}
+
+
+@app.post("/api/logout")
+async def api_logout(response: Response, ox_session: Optional[str] = Cookie(default=None)):
+    delete_session(ox_session)
+    response.delete_cookie(COOKIE_NAME)
+    return {"ok": True}
+
+
+@app.get("/api/me")
+async def api_me(ox_session: Optional[str] = Cookie(default=None)):
+    user = get_user_by_session(ox_session)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not logged in")
+    return {"user": user}
+
+
+# ---------------- OPPORTUNITYX AGENT ROUTES ----------------
 @app.post("/api/discover")
-async def discover_opportunities(req: DiscoverRequest):
+async def discover_opportunities(
+    req: DiscoverRequest, ox_session: Optional[str] = Cookie(default=None)
+):
+    if not get_user_by_session(ox_session):
+        raise HTTPException(status_code=401, detail="Please log in first.")
+
     async def event_generator():
         try:
             yield sse_format({
@@ -52,7 +158,6 @@ async def discover_opportunities(req: DiscoverRequest):
                 "message": "TinyFish TinySearch is scanning the live web for target portals...",
             })
 
-            # Step 1: Discover live URLs (or use user-supplied URLs)
             if req.custom_urls and len(req.custom_urls) > 0:
                 targets = [
                     {
@@ -80,7 +185,6 @@ async def discover_opportunities(req: DiscoverRequest):
 
             all_extracted: List[Dict[str, Any]] = []
 
-            # Step 2: Navigate each live site via TinyFish TinyAgent SSE
             for idx, target in enumerate(targets, start=1):
                 url = target["url"]
                 cat = target["category"]
@@ -105,7 +209,6 @@ async def discover_opportunities(req: DiscoverRequest):
                             "event": "log",
                             "message": f"Extracted {len(items)} live opportunity(s) from {url}",
                         })
-                        # Live-rank intermediate results so cards appear immediately
                         ranked_so_far = rank_opportunities(
                             all_extracted,
                             req.skills,
@@ -120,7 +223,6 @@ async def discover_opportunities(req: DiscoverRequest):
                     else:
                         yield sse_format(update)
 
-            # Step 3: Final Ranking + Auto-Plan for Top #1 Match
             final_ranked = rank_opportunities(
                 all_extracted,
                 req.skills,
@@ -160,7 +262,12 @@ async def discover_opportunities(req: DiscoverRequest):
 
 
 @app.post("/api/plan")
-async def create_plan(req: PlanRequest):
+async def create_plan(
+    req: PlanRequest, ox_session: Optional[str] = Cookie(default=None)
+):
+    if not get_user_by_session(ox_session):
+        raise HTTPException(status_code=401, detail="Please log in first.")
+
     plan = await generate_action_plan(
         req.opportunity, req.skills, req.interests, req.preferences
     )

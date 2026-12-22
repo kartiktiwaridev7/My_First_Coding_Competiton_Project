@@ -306,13 +306,25 @@
           Export Brief
         </button>
 
-        <div id="statusPill" class="surface-elevated flex items-center gap-2 mono text-[11px] px-3.5 py-1.5 rounded-full t-secondary">
+        
+           <div id="statusPill" class="surface-elevated flex items-center gap-2 mono text-[11px] px-3.5 py-1.5 rounded-full t-secondary">
           <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="statusText">READY • TINYFISH LIVE ENGINE</span>
         </div>
-      </div>
-    </div>
 
+        <div id="userChip" class="hidden surface-elevated items-center gap-2 text-xs px-3 py-1.5 rounded-lg">
+          <span id="userNameLabel" class="font-semibold t-primary"></span>
+          <button type="button" onclick="logoutUser()"
+            class="mono text-[10px] font-semibold px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+      </div>
+    
+
+
+    
     <!-- 4-STAGE PIPELINE STEPPER -->
     <div class="border-t" style="border-color: var(--border-subtle); background: var(--bg-inset);">
       <div class="max-w-[1460px] mx-auto px-5 py-2 grid grid-cols-2 md:grid-cols-4 gap-2.5">
@@ -1381,8 +1393,30 @@ ${(plan.checklist || []).map(c => `[ ] ${c}`).join('\n')}
       return String(str ?? "").replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
+async function loadCurrentUser() {
+      try {
+        const res = await fetch('/api/me');
+        if (!res.ok) {
+          window.location.href = '/login';
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('userNameLabel').textContent = data.user.name;
+        const chip = document.getElementById('userChip');
+        chip.classList.remove('hidden');
+        chip.classList.add('inline-flex');
+      } catch (e) {}
+    }
+
+    async function logoutUser() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+
+    
     /* ================= BOOTSTRAP ================= */
     window.addEventListener('DOMContentLoaded', () => {
+      loadCurrentUser();
       applyTheme(localStorage.getItem(THEME_KEY) || "night");
       renderSkillTags();
       setViewMode("grid");

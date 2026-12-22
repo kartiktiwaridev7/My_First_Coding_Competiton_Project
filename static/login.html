@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — OpportunityX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #03060E;
+      --bg-surface: rgba(10, 15, 30, 0.88);
+      --bg-inset: #040812;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-primary: #F1F5F9;
+      --text-muted: #94A3B8;
+      --accent-cyan: #36BCF7;
+      --grid-dot: rgba(54, 188, 247, 0.08);
+      --ascii-grad: linear-gradient(90deg, #36BCF7 0%, #60A5FA 45%, #C084FC 100%);
+    }
+    body.day-mode {
+      --bg-page: #F4F7FB;
+      --bg-surface: rgba(255, 255, 255, 0.96);
+      --bg-inset: #F8FAFC;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --text-primary: #0B1120;
+      --text-muted: #475569;
+      --accent-cyan: #0284C7;
+      --grid-dot: rgba(15, 23, 42, 0.06);
+      --ascii-grad: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7E22CE 100%);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -8%, rgba(0, 191, 255, 0.15), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 0%, rgba(147, 51, 234, 0.14), transparent 58%),
+        radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'Fira Code', monospace; }
+    .surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+    }
+    .ox-input {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ox-input:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(54, 188, 247, 0.15);
+    }
+    .btn-primary {
+      background: linear-gradient(110deg, #00BFFF 0%, #2563EB 48%, #9333EA 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.65);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.96; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .ascii-grad {
+      background: var(--ascii-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5">
+
+  <button type="button" onclick="toggleTheme()" id="themeBtn"
+    class="fixed top-4 right-4 text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer"
+    style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+    Day Mode
+  </button>
+
+  <div class="w-full max-w-md surface rounded-2xl p-7 space-y-6">
+    <!-- Header -->
+    <div class="text-center space-y-2">
+<pre class="mono ascii-grad text-[7px] font-bold inline-block select-none">  ___  ____  ____   ___  ____ _____ _   _ _   _ ___ _______   ____  __
+ / _ \|  _ \|  _ \ / _ \|  _ \_   _| | | | \ | |_ _|_   _\ \ / /\ \/ /
+| | | | |_) | |_) | | | | |_) || | | | | |  \| || |  | |  \ V /  \  /
+| |_| |  __/|  __/| |_| |  _ &lt; | | | |_| | |\  || |  | |   | |   /  \
+ \___/|_|   |_|    \___/|_| \_\|_|  \___/|_| \_|___| |_|   |_|  /_/\_\</pre>
+      <h1 class="display text-2xl font-bold tracking-tight">Welcome Back</h1>
+      <p class="text-xs" style="color: var(--text-muted);">Log in with your email and password to launch OpportunityX</p>
+    </div>
+
+    <!-- Alert Box -->
+    <div id="alertBox" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Email ID</label>
+        <input id="emailInput" type="email" required placeholder="you@example.com"
+          class="ox-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Password</label>
+        <div class="relative">
+          <input id="passwordInput" type="password" required placeholder="Enter your password"
+            class="ox-input w-full rounded-xl px-3.5 py-2.5 pr-14 text-sm" />
+          <button type="button" onclick="togglePassword()" id="togglePwBtn"
+            class="mono text-[11px] absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+            style="color: var(--accent-cyan);">Show</button>
+        </div>
+      </div>
+
+      <button id="submitBtn" type="submit"
+        class="btn-primary w-full py-3 rounded-xl font-semibold text-sm cursor-pointer">
+        Log In to Dashboard &rarr;
+      </button>
+    </form>
+
+    <!-- Switch to Sign Up -->
+    <div class="text-center text-xs pt-3 border-t" style="border-color: var(--border-subtle); color: var(--text-muted);">
+      New to OpportunityX?
+      <a href="/signup" class="font-semibold hover:underline" style="color: var(--accent-cyan);">Create an account</a>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = "opportunityx_theme_v2";
+    function applyTheme(mode) {
+      const isDay = mode === "day";
+      document.body.classList.toggle("day-mode", isDay);
+      document.getElementById("themeBtn").textContent = isDay ? "Night Mode" : "Day Mode";
+      localStorage.setItem(THEME_KEY, isDay ? "day" : "night");
+    }
+    function toggleTheme() {
+      applyTheme(document.body.classList.contains("day-mode") ? "night" : "day");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "night");
+
+    function togglePassword() {
+      const input = document.getElementById("passwordInput");
+      const btn = document.getElementById("togglePwBtn");
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "Hide" : "Show";
+    }
+
+    function showAlert(msg, type = "error") {
+      const box = document.getElementById("alertBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      if (type === "success") {
+        box.style.background = "rgba(16, 185, 129, 0.12)";
+        box.style.borderColor = "rgba(16, 185, 129, 0.35)";
+        box.style.color = "#10B981";
+      } else {
+        box.style.background = "rgba(244, 63, 94, 0.12)";
+        box.style.borderColor = "rgba(244, 63, 94, 0.35)";
+        box.style.color = "#FB7185";
+      }
+    }
+
+    // Show confirmation if redirected right after sign-up
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("registered") === "1") {
+      showAlert("Account created! Now enter your email and password to log in.", "success");
+    }
+    if (params.get("email")) {
+      document.getElementById("emailInput").value = params.get("email");
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const payload = {
+        email: document.getElementById("emailInput").value.trim(),
+        password: document.getElementById("passwordInput").value,
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Verifying Credentials...";
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAlert(data.detail || "Invalid email or password.");
+          btn.disabled = false;
+          btn.textContent = "Log In to Dashboard \u2192";
+          return;
+        }
+        window.location.href = "/";
+      } catch (err) {
+        showAlert("Server connection error. Make sure FastAPI is running.");
+        btn.disabled = false;
+        btn.textContent = "Log In to Dashboard \u2192";
+      }
+    });
+  </script>
+</body>
+</html>
