@@ -114,6 +114,9 @@
       </a>
 
       <div class="flex items-center gap-2.5">
+        <a href="/" class="paper-btn text-[13px] font-medium px-4 py-2 rounded-lg">
+       Home
+     </a>
         <button id="savedNavBtn" type="button" onclick="toggleSavedView()"
           class="paper-btn text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">
           Saved
@@ -338,10 +341,10 @@
           class="paper-btn flex-1 py-2.5 rounded-lg text-sm font-medium cursor-pointer">
           Done
         </button>
-        <button type="button" onclick="closeProfileDrawer(); startAgent();"
-          class="paper-btn-blue flex-1 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">
-          Save & search
-        </button>
+        <button type="button" onclick="saveDrawerProfileAndSearch()"
+  class="paper-btn-blue flex-1 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">
+  Save &amp; search
+</button>
       </div>
     </div>
   </div>
@@ -957,43 +960,97 @@ ${(plan.checklist || []).map(c => `[ ] ${c}`).join('\n')}
     }
 
     /* ================= AUTH SESSION ================= */
-    async function loadCurrentUser() {
-      try {
-        const res = await fetch('/api/me');
-        if (!res.ok) {
-          window.location.href = '/login';
-          return;
-        }
-        const data = await res.json();
-        const fullName = (data.user && data.user.name) ? data.user.name.trim() : "Account";
-        const firstName = fullName.split(/\s+/)[0] || fullName;
-        document.getElementById('userMenuBtn').textContent = firstName;
-        document.getElementById('dropdownUserName').textContent = fullName;
-        document.getElementById('dropdownUserEmail').textContent = (data.user && data.user.email) || "";
-      } catch (e) {}
-    }
+   async function saveDrawerProfileAndSearch() {
+   const profile = getUserProfile();
+   try {
+     await fetch('/api/profile', {
+       method: 'POST',
+       headers: { 'Content-Type': 'application/json' },
+       body: JSON.stringify({
+         categories: profile.categories,
+         skills: profile.skills.join(', '),
+         interests: profile.interests.join(', '),
+         preferences: profile.preferences,
+         max_sites: profile.max_sites,
+         custom_urls: (profile.custom_urls || []).join('\n'),
+       }),
+     });
+   } catch (e) {}
+   closeProfileDrawer();
+   startAgent();
+ }
 
-    async function logoutUser() {
-      await fetch('/api/logout', { method: 'POST' });
-      window.location.href = '/login';
-    }
+ function applySavedProfileToDashboard(profile) {
+   if (!profile) return;
+   const cats = Array.isArray(profile.categories) && profile.categories.length
+     ? profile.categories
+     : ["internship", "hackathon"];
+   document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(b => {
+     b.classList.toggle('active', cats.includes(b.dataset.cat));
+   });
+   if (profile.skills) {
+     document.getElementById('mainSkillsInput').value = profile.skills;
+     document.getElementById('skillsInput').value = profile.skills;
+   }
+   if (profile.interests !== undefined) {
+     document.getElementById('interestsInput').value = profile.interests;
+   }
+   if (profile.preferences !== undefined) {
+     document.getElementById('prefsInput').value = profile.preferences;
+   }
+   if (profile.max_sites) {
+     document.getElementById('maxSites').value = String(profile.max_sites);
+   }
+   if (profile.custom_urls !== undefined) {
+     document.getElementById('customUrls').value = profile.custom_urls;
+   }
+ }
 
-    /* ================= BOOTSTRAP ================= */
-    window.addEventListener('DOMContentLoaded', () => {
-      loadCurrentUser();
-      try {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (cached && Array.isArray(cached.opportunities) && cached.opportunities.length) {
-          currentOpportunities = cached.opportunities;
-          navigatedSites = new Set(cached.sites || []);
-          renderOpportunities();
-        } else {
-          renderOpportunities();
-        }
-      } catch (e) {
-        renderOpportunities();
-      }
-    });
+ async function loadCurrentUserAndProfile() {
+   try {
+     const res = await fetch('/api/profile');
+     if (!res.ok) {
+       window.location.href = '/login';
+       return;
+     }
+     const data = await res.json();
+     const fullName = (data.user && data.user.name) ? data.user.name.trim() : "Account";
+     const firstName = fullName.split(/\s+/)[0] || fullName;
+     document.getElementById('userMenuBtn').textContent = firstName;
+     document.getElementById('dropdownUserName').textContent = fullName;
+     document.getElementById('dropdownUserEmail').textContent = (data.user && data.user.email) || "";
+     applySavedProfileToDashboard(data.profile);
+   } catch (e) {}
+ }
+
+ async function logoutUser() {
+   await fetch('/api/logout', { method: 'POST' });
+   window.location.href = '/login';
+ }
+
+ /* ================= BOOTSTRAP ================= */
+ window.addEventListener('DOMContentLoaded', async () => {
+   await loadCurrentUserAndProfile();
+
+   try {
+     const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+     if (cached && Array.isArray(cached.opportunities) && cached.opportunities.length) {
+       currentOpportunities = cached.opportunities;
+       navigatedSites = new Set(cached.sites || []);
+       renderOpportunities();
+     } else {
+       renderOpportunities();
+     }
+   } catch (e) {
+     renderOpportunities();
+   }
+
+   const params = new URLSearchParams(window.location.search);
+   if (params.get('autostart') === '1') {
+     window.history.replaceState({}, '', '/dashboard');
+     startAgent();
+   }
+ });
   </script>
 </body>
 </html>
