@@ -171,6 +171,7 @@ Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in your browser, pick a 
 * **Calendar Sync:** One-click `.ics` / Google Calendar deadline reminders with 48-hour submission buffers.
 
 ---
+If you like my repo then star the repo -----------------------------------------------------------------
 
 ## Author
 
