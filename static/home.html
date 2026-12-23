@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpportunityX — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FFFFFF;
+      --ink-primary: #111827;
+      --ink-secondary: #6B7280;
+      --border-hairline: #E5E7EB;
+      --accent-blue: #2446E6;
+      --accent-blue-hover: #1D3AC8;
+      --surface-subtle: #F9FAFB;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* Subtle Minimalist Animated Background */
+    .ambient-grid {
+      background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 40%, transparent 100%);
+    }
+
+    .ambient-orb {
+      animation: breathe 9s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(-50%, -14px) scale(1.08); opacity: 0.85; }
+    }
+
+    /* Staggered Entrance Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+
+    @keyframes revealUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll-Triggered Reveal for Downside Editor */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Floating Pipeline Cards + Traveling Beam */
+    .pipeline-track {
+      position: relative;
+      overflow: hidden;
+    }
+    .pipeline-beam {
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #2446E6, transparent);
+      animation: travelBeam 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes travelBeam {
+      0% { left: -35%; }
+      100% { left: 115%; }
+    }
+
+    .step-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: #CBD5E1;
+      box-shadow: 0 12px 30px -18px rgba(17, 24, 39, 0.16);
+    }
+
+    .scroll-cue {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* Paper Controls */
+    .paper-btn {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .paper-btn:hover {
+      background-color: var(--surface-subtle);
+      border-color: #D1D5DB;
+    }
+
+    .paper-btn-blue {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .paper-btn-blue:hover:not(:disabled) {
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -12px rgba(36, 70, 230, 0.65);
+    }
+    .paper-btn-blue:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .filter-pill {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: #374151;
+      transition: all 0.16s ease;
+    }
+    .filter-pill:hover {
+      border-color: #9CA3AF;
+      color: var(--ink-primary);
+    }
+    .filter-pill.active {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .paper-input {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .paper-input:focus {
+      outline: none;
+      border-color: var(--ink-primary);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.05);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#111827] selection:bg-[#2446E6]/15 selection:text-[#111827]">
+
+  <!-- Subtle Ambient Backdrop -->
+  <div class="fixed inset-x-0 top-0 h-[560px] pointer-events-none -z-10 overflow-hidden">
+    <div class="ambient-grid absolute inset-0"></div>
+    <div class="ambient-orb absolute top-[-140px] left-1/2 w-[560px] h-[300px] rounded-full blur-[90px]"
+      style="background: radial-gradient(circle, rgba(36, 70, 230, 0.10) 0%, rgba(255, 255, 255, 0) 70%);"></div>
+  </div>
+
+  <div class="max-w-[920px] mx-auto px-6 sm:px-8 pt-7 pb-24">
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="flex items-center justify-between gap-4 mb-20 reveal-up">
+      <a href="/" class="display text-[17px] font-bold tracking-[-0.02em] text-[#111827]">
+        OpportunityX
+      </a>
+
+      <nav class="flex items-center gap-2.5">
+        <a href="#edit-profile" class="paper-btn text-[13px] font-medium px-4 py-2 rounded-lg">
+          Edit profile
+        </a>
+        <a href="/dashboard" class="paper-btn text-[13px] font-medium px-4 py-2 rounded-lg">
+          Dashboard
+        </a>
+
+        <div class="relative" id="userMenuWrapper">
+          <button id="userMenuBtn" type="button" onclick="toggleUserMenu()"
+            class="paper-btn text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">
+            Account
+          </button>
+
+          <div id="userDropdown"
+            class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#E5E7EB] shadow-lg shadow-black/5 py-1.5 z-40">
+            <div class="px-3.5 py-2.5 border-b border-[#E5E7EB]">
+              <div id="dropdownUserName" class="text-[13px] font-semibold text-[#111827] truncate">Signed in</div>
+              <div id="dropdownUserEmail" class="text-[11px] text-[#6B7280] truncate mt-0.5"></div>
+            </div>
+            <a href="/dashboard" class="block px-3.5 py-2 text-[13px] text-[#374151] hover:bg-[#F9FAFB]">
+              Open opportunities feed
+            </a>
+            <div class="border-t border-[#E5E7EB] mt-1 pt-1">
+              <button type="button" onclick="logoutUser()"
+                class="w-full text-left px-3.5 py-2 text-[13px] text-rose-600 hover:bg-rose-50/70 font-medium cursor-pointer">
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= MINIMALIST HERO ================= -->
+    <section class="text-center max-w-2xl mx-auto space-y-6 mb-16">
+      <div class="reveal-up delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white/90 text-[12px] text-[#6B7280]">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2446E6] opacity-60"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#2446E6]"></span>
+        </span>
+        <span id="welcomePill">Autonomous discovery · Ready</span>
+      </div>
+
+      <h1 class="reveal-up delay-2 display text-[40px] sm:text-[54px] font-semibold tracking-[-0.035em] leading-[1.08] text-[#111827]">
+        Your personal radar for live opportunities.
+      </h1>
+
+      <p class="reveal-up delay-3 text-[15px] sm:text-[16px] text-[#6B7280] leading-relaxed max-w-xl mx-auto">
+        Set your skills, focus domains, and constraints once. OpportunityX navigates live portals with TinyFish, scores every match transparently, and builds your next step.
+      </p>
+
+      <div class="reveal-up delay-4 pt-2 flex flex-wrap items-center justify-center gap-3">
+        <a href="#edit-profile"
+          class="paper-btn-blue text-[14px] font-semibold px-6 py-3 rounded-xl inline-flex items-center gap-2">
+          <span>Edit &amp; start search</span>
+          <span class="scroll-cue inline-block">&darr;</span>
+        </a>
+        <a href="/dashboard"
+          class="paper-btn text-[14px] font-medium px-6 py-3 rounded-xl inline-flex items-center gap-1.5">
+          <span>Open dashboard</span>
+          <span class="text-[#6B7280]">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= QUIET ANIMATED 3-STEP PIPELINE ================= -->
+    <section class="reveal-up delay-4 mb-24">
+      <div class="pipeline-track h-[1.5px] bg-[#E5E7EB] w-full mb-7 rounded-full">
+        <div class="pipeline-beam"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="step-card rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[11px] font-medium text-[#2446E6]">01 · DISCOVER</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#2446E6]"></span>
+          </div>
+          <h2 class="display text-[15px] font-semibold text-[#111827]">Live web navigation</h2>
+          <p class="text-[13px] text-[#6B7280] leading-relaxed">
+            Browses real portals on demand to pull verified deadlines, stipends, and direct links.
+          </p>
+        </div>
+
+        <div class="step-card rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[11px] font-medium text-[#2446E6]">02 · RANK</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D1D5DB]"></span>
+          </div>
+          <h2 class="display text-[15px] font-semibold text-[#111827]">Transparent fit score</h2>
+          <p class="text-[13px] text-[#6B7280] leading-relaxed">
+            Scores every opening against your exact skill stack, domain interests, and eligibility.
+          </p>
+        </div>
+
+        <div class="step-card rounded-2xl border border-[#E5E7EB] bg-white p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[11px] font-medium text-[#2446E6]">03 · ACT</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D1D5DB]"></span>
+          </div>
+          <h2 class="display text-[15px] font-semibold text-[#111827]">Clear execution plan</h2>
+          <p class="text-[13px] text-[#6B7280] leading-relaxed">
+            Turns your top picks into a positioning angle, 4-step roadmap, and pre-submission checklist.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOWNSIDE: USER DATA & SEARCH PROFILE EDITOR ================= -->
+    <section id="edit-profile" class="scroll-reveal scroll-mt-10">
+      <div class="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-9 shadow-[0_18px_50px_-34px_rgba(17,24,39,0.18)]">
+
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E7EB]">
+          <div>
+            <span class="mono text-[11px] font-medium uppercase tracking-wider text-[#2446E6]">Your Profile &amp; Criteria</span>
+            <h2 class="display text-2xl font-semibold tracking-[-0.02em] text-[#111827] mt-1">
+              Edit profile
+            </h2>
+            <p class="text-[13px] text-[#6B7280] mt-1">
+              Update your personal details and search preferences. Click <span class="text-[#111827] font-medium">Save &amp; search</span> to launch directly into your feed.
+            </p>
+          </div>
+          <span id="savedStatusBadge" class="text-[12px] text-[#6B7280] shrink-0">Synced with database</span>
+        </div>
+
+        <form id="profileForm" class="pt-7 space-y-7">
+
+          <!-- 1. Personal User Data -->
+          <div class="space-y-3">
+            <div class="text-[12px] font-semibold uppercase tracking-wider text-[#6B7280]">Account details</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Full name</label>
+                <input id="nameInput" type="text" required placeholder="Your name"
+                  class="paper-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Birth date</label>
+                <input id="dobInput" type="date" required
+                  class="paper-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Email ID</label>
+                <input id="emailDisplay" type="email" disabled
+                  class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-[#F9FAFB] border border-[#E5E7EB] text-[#6B7280] cursor-not-allowed" />
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-[#E5E7EB]"></div>
+
+          <!-- 2. Quick Presets & Opportunity Streams -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2.5">
+              <span class="block text-xs font-medium text-[#6B7280]">Quick presets</span>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="applyPreset('ai')" class="filter-pill text-xs font-medium py-2 rounded-lg cursor-pointer">AI / ML</button>
+                <button type="button" onclick="applyPreset('fullstack')" class="filter-pill text-xs font-medium py-2 rounded-lg cursor-pointer">Web</button>
+                <button type="button" onclick="applyPreset('founder')" class="filter-pill text-xs font-medium py-2 rounded-lg cursor-pointer">Founder</button>
+                <button type="button" onclick="applyPreset('student')" class="filter-pill text-xs font-medium py-2 rounded-lg cursor-pointer">Scholar</button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <span class="block text-xs font-medium text-[#6B7280]">Opportunity streams to search</span>
+              <div id="categoryGroup" class="flex flex-wrap gap-2">
+                <button type="button" data-cat="internship" class="filter-pill active text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer">Internships</button>
+                <button type="button" data-cat="hackathon" class="filter-pill active text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer">Hackathons</button>
+                <button type="button" data-cat="scholarship" class="filter-pill text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer">Scholarships</button>
+                <button type="button" data-cat="grant" class="filter-pill text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer">Grants</button>
+                <button type="button" data-cat="startup_program" class="filter-pill text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer">Startups</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Search Profile Inputs -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Technical &amp; core skills</label>
+              <input id="skillsInput" type="text" required
+                placeholder="Python, Machine Learning, FastAPI, React"
+                class="paper-input w-full rounded-xl px-4 py-3 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Interests &amp; focus domains</label>
+                <input id="interestsInput" type="text"
+                  placeholder="Agentic AI, Generative AI, Web Automation, SaaS Startups"
+                  class="paper-input w-full rounded-xl px-4 py-3 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Preferences &amp; constraints</label>
+                <input id="prefsInput" type="text"
+                  placeholder="Remote or India, paid stipend or cash prizes"
+                  class="paper-input w-full rounded-xl px-4 py-3 text-sm" />
+              </div>
+            </div>
+
+            <!-- 4. Advanced Scan Depth & Direct URLs -->
+            <details class="pt-3 border-t border-[#E5E7EB]">
+              <summary class="text-xs font-medium text-[#6B7280] hover:text-[#111827] cursor-pointer select-none">
+                Scan depth &amp; direct URLs
+              </summary>
+              <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-[#6B7280] mb-1.5">Live portals to scan</label>
+                  <select id="maxSites" class="paper-input w-full rounded-xl px-3.5 py-2.5 text-xs">
+                    <option value="1">1 site — Fast (~25s)</option>
+                    <option value="2" selected>2 sites — Balanced (~50s)</option>
+                    <option value="3">3 sites — Deep (~75s)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-[#6B7280] mb-1.5">Direct target URLs (optional, one per line)</label>
+                  <textarea id="customUrls" rows="2" placeholder="https://devpost.com/hackathons?status[]=open"
+                    class="paper-input w-full rounded-xl px-3.5 py-2 mono text-xs"></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="pt-5 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-[12px] text-[#6B7280]">
+              Changes are saved to your account before launching the live agent.
+            </p>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button id="saveOnlyBtn" type="button" onclick="handleSave(false)"
+                class="paper-btn text-[13px] font-medium px-5 py-2.5 rounded-xl cursor-pointer">
+                Save changes
+              </button>
+              <button id="saveSearchBtn" type="submit"
+                class="paper-btn-blue text-[13px] font-semibold px-6 py-2.5 rounded-xl cursor-pointer">
+                Save &amp; search &rarr;
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MINIMAL TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 px-4 py-2.5 rounded-lg bg-[#111827] text-white text-xs font-medium shadow-lg">
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <script>
+    const PROFILE_CACHE_KEY = "opportunityx_profile_v1";
+
+    const PRESETS = {
+      ai: {
+        cats: ["internship", "hackathon"],
+        skills: "Python, Machine Learning, FastAPI, React",
+        interests: "Agentic AI, Generative AI, Web Automation, SaaS Startups",
+        prefs: "Remote or India, paid stipend or cash prizes, student/fresher friendly"
+      },
+      fullstack: {
+        cats: ["internship", "hackathon", "grant"],
+        skills: "React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL",
+        interests: "Developer Tools, Web3, Open Source, Consumer Apps",
+        prefs: "Global remote, high cash prizes or paid engineering internships"
+      },
+      founder: {
+        cats: ["startup_program", "grant", "hackathon"],
+        skills: "Product Strategy, AI Systems, Full-Stack Prototyping, Growth",
+        interests: "AI Agents, B2B SaaS, Accelerators, Non-Dilutive Startup Grants",
+        prefs: "Early-stage funding, mentorship, cloud credits, global accelerators"
+      },
+      student: {
+        cats: ["scholarship", "internship", "hackathon"],
+        skills: "Python, C++, Data Structures, Web Development, SQL",
+        interests: "Computer Science, AI Research, Global Fellowships, Summer Internships",
+        prefs: "Undergraduate eligible, funded travel or tuition grants, India or global"
+      }
+    };
+
+    /* ================= USER DROPDOWN ================= */
+    function toggleUserMenu() {
+      document.getElementById("userDropdown").classList.toggle("hidden");
+    }
+    function closeUserMenu() {
+      document.getElementById("userDropdown").classList.add("hidden");
+    }
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("userMenuWrapper");
+      if (wrap && !wrap.contains(e.target)) closeUserMenu();
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      el.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => el.classList.add("translate-y-20", "opacity-0"), 2200);
+    }
+
+    /* ================= CATEGORY PILLS & PRESETS ================= */
+    document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(btn => {
+      btn.addEventListener('click', () => btn.classList.toggle('active'));
+    });
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(b => {
+        b.classList.toggle('active', p.cats.includes(b.dataset.cat));
+      });
+      document.getElementById("skillsInput").value = p.skills;
+      document.getElementById("interestsInput").value = p.interests;
+      document.getElementById("prefsInput").value = p.prefs;
+      showToast(`Loaded ${key.toUpperCase()} preset`);
+    }
+
+    function collectFormPayload() {
+      const categories = [...document.querySelectorAll('#categoryGroup .filter-pill[data-cat].active')].map(b => b.dataset.cat);
+      return {
+        name: document.getElementById("nameInput").value.trim(),
+        birth_date: document.getElementById("dobInput").value,
+        categories: categories.length ? categories : ["internship", "hackathon"],
+        skills: document.getElementById("skillsInput").value.trim(),
+        interests: document.getElementById("interestsInput").value.trim(),
+        preferences: document.getElementById("prefsInput").value.trim(),
+        max_sites: parseInt(document.getElementById("maxSites").value, 10) || 2,
+        custom_urls: document.getElementById("customUrls").value.trim(),
+      };
+    }
+
+    function applyProfileToUI(user, profile) {
+      if (user) {
+        const fullName = (user.name || "Account").trim();
+        const firstName = fullName.split(/\s+/)[0] || fullName;
+        document.getElementById("userMenuBtn").textContent = firstName;
+        document.getElementById("dropdownUserName").textContent = fullName;
+        document.getElementById("dropdownUserEmail").textContent = user.email || "";
+        document.getElementById("welcomePill").textContent = `Welcome back, ${firstName} · Ready to search`;
+        document.getElementById("nameInput").value = user.name || "";
+        document.getElementById("dobInput").value = user.birth_date || "";
+        document.getElementById("emailDisplay").value = user.email || "";
+      }
+
+      if (profile) {
+        const cats = Array.isArray(profile.categories) && profile.categories.length
+          ? profile.categories
+          : ["internship", "hackathon"];
+        document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(b => {
+          b.classList.toggle('active', cats.includes(b.dataset.cat));
+        });
+        document.getElementById("skillsInput").value = profile.skills || "";
+        document.getElementById("interestsInput").value = profile.interests || "";
+        document.getElementById("prefsInput").value = profile.preferences || "";
+        document.getElementById("maxSites").value = String(profile.max_sites || 2);
+        document.getElementById("customUrls").value = profile.custom_urls || "";
+      }
+    }
+
+    async function loadUserAndProfile() {
+      try {
+        const res = await fetch("/api/profile");
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+        const data = await res.json();
+        applyProfileToUI(data.user, data.profile);
+        localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(data.profile));
+      } catch (e) {}
+    }
+
+    async function handleSave(andSearch) {
+      const saveOnlyBtn = document.getElementById("saveOnlyBtn");
+      const saveSearchBtn = document.getElementById("saveSearchBtn");
+      const payload = collectFormPayload();
+
+      if (!payload.skills) {
+        showToast("Please enter at least one skill");
+        document.getElementById("skillsInput").focus();
+        return;
+      }
+
+      saveOnlyBtn.disabled = true;
+      saveSearchBtn.disabled = true;
+      saveSearchBtn.textContent = andSearch ? "Saving & launching..." : "Save & search \u2192";
+
+      try {
+        const res = await fetch("/api/profile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+        const data = await res.json();
+        applyProfileToUI(data.user, data.profile);
+        localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(data.profile));
+        document.getElementById("savedStatusBadge").textContent = "Saved just now";
+
+        if (andSearch) {
+          window.location.href = "/dashboard?autostart=1";
+          return;
+        }
+        showToast("Profile updated");
+      } catch (err) {
+        showToast("Could not save profile. Check server.");
+      } finally {
+        saveOnlyBtn.disabled = false;
+        saveSearchBtn.disabled = false;
+        saveSearchBtn.textContent = "Save & search \u2192";
+      }
+    }
+
+    document.getElementById("profileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleSave(true);
+    });
+
+    async function logoutUser() {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.href = "/login";
+    }
+
+    /* ================= SCROLL REVEAL OBSERVER ================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".scroll-reveal").forEach(el => observer.observe(el));
+      loadUserAndProfile();
+    });
+  </script>
+</body>
+</html>

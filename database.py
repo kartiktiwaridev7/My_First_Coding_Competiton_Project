@@ -1,11 +1,21 @@
+import json
 import sqlite3
 import hashlib
 import hmac
 import secrets
 from datetime import datetime, timezone
-from typing import Optional, Tuple, Dict, Any
+from typing import Optional, Tuple, Dict, Any, List
 
 DB_PATH = "opportunityx.db"
+
+DEFAULT_PROFILE = {
+    "categories": ["internship", "hackathon"],
+    "skills": "Python, Machine Learning, FastAPI, React",
+    "interests": "Agentic AI, Generative AI, Web Automation, SaaS Startups",
+    "preferences": "Remote or India, paid stipend or cash prizes, student/fresher friendly",
+    "max_sites": 2,
+    "custom_urls": "",
+}
 
 
 def get_connection() -> sqlite3.Connection:
@@ -15,7 +25,7 @@ def get_connection() -> sqlite3.Connection:
 
 
 def init_db() -> None:
-    """Creates the users and sessions tables automatically on server startup."""
+    """Creates users, sessions, and user_profiles tables on startup."""
     with get_connection() as conn:
         conn.execute(
             """
@@ -39,11 +49,25 @@ def init_db() -> None:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS user_profiles (
+                user_id INTEGER PRIMARY KEY,
+                categories TEXT NOT NULL,
+                skills TEXT NOT NULL,
+                interests TEXT NOT NULL,
+                preferences TEXT NOT NULL,
+                max_sites INTEGER NOT NULL DEFAULT 2,
+                custom_urls TEXT NOT NULL DEFAULT '',
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+            )
+            """
+        )
         conn.commit()
 
 
 def hash_password(password: str) -> str:
-    """Salts and hashes passwords using PBKDF2-HMAC-SHA256 (never stores plain text)."""
     salt = secrets.token_hex(16)
     dk = hashlib.pbkdf2_hmac(
         "sha256",
@@ -55,7 +79,6 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, stored_hash: str) -> bool:
-    """Checks a login password against the stored salted hash."""
     try:
         salt, expected_dk = stored_hash.split("$", 1)
     except ValueError:
@@ -70,7 +93,6 @@ def verify_password(password: str, stored_hash: str) -> bool:
 
 
 def create_user(name: str, birth_date: str, email: str, password: str) -> Tuple[bool, str]:
-    """Inserts a new user into SQLite. Rejects duplicate email addresses."""
     clean_email = email.strip().lower()
     clean_name = name.strip()
     clean_dob = birth_date.strip()
@@ -93,7 +115,6 @@ def create_user(name: str, birth_date: str, email: str, password: str) -> Tuple[
 
 
 def authenticate_user(email: str, password: str) -> Optional[Dict[str, Any]]:
-    """Finds user by email and checks if the password matches."""
     clean_email = email.strip().lower()
     with get_connection() as conn:
         row = conn.execute(
@@ -101,9 +122,7 @@ def authenticate_user(email: str, password: str) -> Optional[Dict[str, Any]]:
             (clean_email,),
         ).fetchone()
 
-    if not row:
-        return None
-    if not verify_password(password, row["password_hash"]):
+    if not row or not verify_password(password, row["password_hash"]):
         return None
 
     return {
@@ -115,7 +134,6 @@ def authenticate_user(email: str, password: str) -> Optional[Dict[str, Any]]:
 
 
 def create_session(user_id: int) -> str:
-    """Generates a secure random login token stored in the database."""
     token = secrets.token_urlsafe(32)
     now = datetime.now(timezone.utc).isoformat()
     with get_connection() as conn:
@@ -128,7 +146,6 @@ def create_session(user_id: int) -> str:
 
 
 def get_user_by_session(token: Optional[str]) -> Optional[Dict[str, Any]]:
-    """Returns the logged-in user for a valid session cookie, or None."""
     if not token:
         return None
     with get_connection() as conn:
@@ -152,9 +169,99 @@ def get_user_by_session(token: Optional[str]) -> Optional[Dict[str, Any]]:
 
 
 def delete_session(token: Optional[str]) -> None:
-    """Deletes a session token when the user logs out."""
     if not token:
         return
     with get_connection() as conn:
         conn.execute("DELETE FROM sessions WHERE token = ?", (token,))
         conn.commit()
+
+
+def get_user_profile(user_id: int) -> Dict[str, Any]:
+    """Returns the user's saved search profile, or sensible defaults."""
+    with get_connection() as conn:
+        row = conn.execute(
+            """
+            SELECT categories, skills, interests, preferences, max_sites, custom_urls
+            FROM user_profiles
+            WHERE user_id = ?
+            """,
+            (user_id,),
+        ).fetchone()
+
+    if not row:
+        return dict(DEFAULT_PROFILE)
+
+    try:
+        categories = json.loads(row["categories"])
+        if not isinstance(categories, list) or not categories:
+            categories = list(DEFAULT_PROFILE["categories"])
+    except Exception:
+        categories = list(DEFAULT_PROFILE["categories"])
+
+    return {
+        "categories": categories,
+        "skills": row["skills"],
+        "interests": row["interests"],
+        "preferences": row["preferences"],
+        "max_sites": row["max_sites"],
+        "custom_urls": row["custom_urls"],
+    }
+
+
+def save_user_profile(
+    user_id: int,
+    categories: List[str],
+    skills: str,
+    interests: str,
+    preferences: str,
+    max_sites: int = 2,
+    custom_urls: str = "",
+    name: Optional[str] = None,
+    birth_date: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Updates user account fields (optional) and saves search criteria in SQLite."""
+    now = datetime.now(timezone.utc).isoformat()
+    clean_cats = categories if categories else list(DEFAULT_PROFILE["categories"])
+    safe_sites = max(1, min(3, int(max_sites or 2)))
+
+    with get_connection() as conn:
+        if name is not None and name.strip():
+            conn.execute(
+                "UPDATE users SET name = ? WHERE id = ?",
+                (name.strip(), user_id),
+            )
+        if birth_date is not None and birth_date.strip():
+            conn.execute(
+                "UPDATE users SET birth_date = ? WHERE id = ?",
+                (birth_date.strip(), user_id),
+            )
+
+        conn.execute(
+            """
+            INSERT INTO user_profiles (
+                user_id, categories, skills, interests, preferences, max_sites, custom_urls, updated_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id) DO UPDATE SET
+                categories = excluded.categories,
+                skills = excluded.skills,
+                interests = excluded.interests,
+                preferences = excluded.preferences,
+                max_sites = excluded.max_sites,
+                custom_urls = excluded.custom_urls,
+                updated_at = excluded.updated_at
+            """,
+            (
+                user_id,
+                json.dumps(clean_cats),
+                skills.strip(),
+                interests.strip(),
+                preferences.strip(),
+                safe_sites,
+                custom_urls.strip(),
+                now,
+            ),
+        )
+        conn.commit()
+
+    return get_user_profile(user_id)

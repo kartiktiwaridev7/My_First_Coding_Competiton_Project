@@ -3,816 +3,496 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpportunityX — Autonomous Opportunity Intelligence</title>
+  <title>OpportunityX — Find your next opportunity</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <style>
-    /* ================= THEME TOKENS (NIGHT DEFAULT) ================= */
-    :root {
-      --bg-page: #03060E;
-      --bg-header: rgba(4, 8, 18, 0.86);
-      --bg-surface: rgba(10, 15, 30, 0.82);
-      --bg-surface-solid: #090E1C;
-      --bg-elevated: rgba(15, 23, 42, 0.78);
-      --bg-inset: #040812;
-      --bg-terminal: #03060D;
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(54, 188, 247, 0.36);
-      --text-primary: #F1F5F9;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --text-dim: #64748B;
-      --accent-cyan: #36BCF7;
-      --accent-purple: #A855F7;
-      --accent-green: #34D399;
-      --accent-amber: #FBBF24;
-      --grid-dot: rgba(54, 188, 247, 0.08);
-      --spotlight: rgba(54, 188, 247, 0.11);
-      --shadow-card: 0 22px 50px -26px rgba(0, 0, 0, 0.9);
-      --ascii-grad: linear-gradient(90deg, #36BCF7 0%, #60A5FA 45%, #C084FC 100%);
-    }
+  
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
-    /* ================= DAY MODE TOKENS (SWISS EDITORIAL WHITE) ================= */
-    body.day-mode {
-      --bg-page: #F4F7FB;
-      --bg-header: rgba(255, 255, 255, 0.90);
-      --bg-surface: rgba(255, 255, 255, 0.94);
-      --bg-surface-solid: #FFFFFF;
-      --bg-elevated: #F1F5F9;
-      --bg-inset: #F8FAFC;
-      --bg-terminal: #0B1120; /* Keep terminal sleek dark even in Day Mode for contrast */
-      --border-subtle: rgba(15, 23, 42, 0.10);
-      --border-strong: rgba(2, 132, 199, 0.40);
-      --text-primary: #0B1120;
-      --text-secondary: #334155;
-      --text-muted: #475569;
-      --text-dim: #64748B;
-      --accent-cyan: #0284C7;
-      --accent-purple: #7E22CE;
-      --accent-green: #059669;
-      --accent-amber: #D97706;
-      --grid-dot: rgba(15, 23, 42, 0.06);
-      --spotlight: rgba(2, 132, 199, 0.08);
-      --shadow-card: 0 14px 36px -18px rgba(15, 23, 42, 0.14);
-      --ascii-grad: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7E22CE 100%);
+  <style>
+    :root {
+      --bg-paper: #FFFFFF;
+      --ink-primary: #111827;
+      --ink-secondary: #6B7280;
+      --border-hairline: #E5E7EB;
+      --accent-blue: #2446E6;
+      --accent-blue-hover: #1D3AC8;
+      --surface-subtle: #F9FAFB;
     }
 
     * { box-sizing: border-box; }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      overflow-x: hidden;
-      transition: background-color 0.28s ease, color 0.28s ease;
-      background-image:
-        radial-gradient(ellipse 75% 45% at 12% -8%, rgba(0, 191, 255, 0.14), transparent 60%),
-        radial-gradient(ellipse 65% 45% at 90% -5%, rgba(147, 51, 234, 0.14), transparent 58%),
-        radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 26px 26px;
-      background-attachment: fixed;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .display { font-family: 'Space Grotesk', sans-serif; }
-    .mono { font-family: 'Fira Code', monospace; }
+    .display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
 
-    /* Semantic Theme Classes */
-    .t-primary { color: var(--text-primary); }
-    .t-secondary { color: var(--text-secondary); }
-    .t-muted { color: var(--text-muted); }
-    .t-dim { color: var(--text-dim); }
-    .t-cyan { color: var(--accent-cyan); }
-    .t-purple { color: var(--accent-purple); }
-    .t-green { color: var(--accent-green); }
-    .t-amber { color: var(--accent-amber); }
-
-    .surface {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(18px);
-      box-shadow: var(--shadow-card);
-      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.22s ease;
+    .paper-btn {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .paper-btn:hover {
+      background-color: var(--surface-subtle);
+      border-color: #D1D5DB;
     }
 
-    .surface-inset {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .surface-elevated {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .header-glass {
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(20px);
-    }
-
-    /* ASCII Gradient Text */
-    .ascii-gradient {
-      background: var(--ascii-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      line-height: 1.12;
-      user-select: none;
-    }
-
-    /* Spotlight Hover Effect on Cards */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
-    }
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 65%);
-    }
-    .spotlight-card:hover::before { opacity: 1; }
-    .spotlight-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    /* Top Pick Animated Conic Accent Border */
-    .top-pick-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 0 0 1px rgba(147, 51, 234, 0.16), 0 24px 60px -24px rgba(0, 191, 255, 0.28);
-    }
-
-    /* Primary Launch Button */
-    .btn-launch {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(110deg, #00BFFF 0%, #2563EB 48%, #9333EA 100%);
-      background-size: 200% 100%;
+    .paper-btn-blue {
+      background-color: var(--accent-blue);
       color: #FFFFFF;
-      transition: all 0.25s ease;
-      box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.65);
+      transition: background-color 0.15s ease;
     }
-    .btn-launch::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.22) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform 0.65s ease;
+    .paper-btn-blue:hover:not(:disabled) {
+      background-color: var(--accent-blue-hover);
     }
-    .btn-launch:hover:not(:disabled)::after { transform: translateX(120%); }
-    .btn-launch:hover:not(:disabled) {
-      background-position: 100% 0;
-      transform: translateY(-1px);
-      box-shadow: 0 16px 34px -8px rgba(147, 51, 234, 0.58);
+    .paper-btn-blue:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
-    .btn-launch:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    /* Form Controls */
-    .ox-input {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    .filter-pill {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: #374151;
+      transition: all 0.15s ease;
     }
-    .ox-input::placeholder { color: var(--text-dim); }
-    .ox-input:focus {
+    .filter-pill:hover {
+      border-color: #D1D5DB;
+      color: var(--ink-primary);
+    }
+    .filter-pill.active {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .paper-input {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      transition: border-color 0.15s ease;
+    }
+    .paper-input:focus {
       outline: none;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 3px rgba(54, 188, 247, 0.14);
+      border-color: var(--ink-primary);
     }
 
-    /* Category Pills */
-    .cat-pill {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      transition: all 0.18s ease;
+    .opp-row {
+      transition: background-color 0.15s ease;
     }
-    .cat-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
-    .cat-pill.active {
-      background: linear-gradient(135deg, rgba(0, 191, 255, 0.16), rgba(147, 51, 234, 0.18));
-      border-color: var(--accent-cyan);
-      color: var(--text-primary);
-      font-weight: 600;
-      box-shadow: 0 0 14px -4px rgba(54, 188, 247, 0.45);
+    .opp-row:hover {
+      background-color: #FAFAFA;
     }
 
-    /* Pipeline Stepper Nodes */
-    .step-node {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      transition: all 0.25s ease;
+    .fade-in {
+      animation: fadeIn 0.2s ease forwards;
     }
-    .step-node.active {
-      border-color: var(--accent-cyan);
-      background: rgba(54, 188, 247, 0.12);
-      color: var(--text-primary);
-      box-shadow: 0 0 22px -8px rgba(54, 188, 247, 0.65);
-    }
-    .step-node.done {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.10);
-      color: var(--accent-green);
-    }
-
-    /* Terminal Styling (Always Crisp Cyber Dark) */
-    .terminal-box {
-      background: var(--bg-terminal);
-      color: #CBD5E1;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
-    }
-
-    /* Subtle Scanline Overlay */
-    .scanline {
-      background: linear-gradient(180deg, transparent 0%, rgba(54, 188, 247, 0.10) 50%, transparent 100%);
-      animation: scan 3.2s linear infinite;
-    }
-    @keyframes scan {
-      0% { transform: translateY(-100%); }
-      100% { transform: translateY(320%); }
-    }
-
-    .fade-up { animation: fadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .kbd-hint {
-      font-family: 'Fira Code', monospace;
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-dim);
-    }
-
-    summary:focus { outline: none; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(54, 188, 247, 0.55); }
+    ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-500/30">
+<body class="min-h-screen bg-white text-[#111827] selection:bg-[#2446E6]/15 selection:text-[#111827]">
 
-  <!-- TOP COMMAND HEADER -->
-  <header class="sticky top-0 z-40 header-glass">
-    <div class="max-w-[1460px] mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#00BFFF] via-[#2563EB] to-[#9333EA] p-[1.5px] shadow-lg shadow-sky-500/20">
-          <div class="w-full h-full rounded-[10px] flex items-center justify-center" style="background: var(--bg-surface-solid);">
-            <svg class="w-5 h-5 t-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="9" opacity="0.32"/>
-              <circle cx="12" cy="12" r="5" opacity="0.72"/>
-              <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
-            </svg>
+  <div class="max-w-[920px] mx-auto px-6 sm:px-8 pt-7 pb-20">
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="flex items-center justify-between gap-4 mb-16">
+      <a href="/" class="display text-[17px] font-bold tracking-[-0.02em] text-[#111827]">
+        OpportunityX
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button id="savedNavBtn" type="button" onclick="toggleSavedView()"
+          class="paper-btn text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">
+          Saved
+        </button>
+
+        <!-- User Account Dropdown Trigger -->
+        <div class="relative" id="userMenuWrapper">
+          <button id="userMenuBtn" type="button" onclick="toggleUserMenu()"
+            class="paper-btn text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">
+            Account
+          </button>
+
+          <div id="userDropdown"
+            class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-[#E5E7EB] shadow-lg shadow-black/5 py-1.5 z-40 fade-in">
+            <div class="px-3.5 py-2.5 border-b border-[#E5E7EB]">
+              <div id="dropdownUserName" class="text-[13px] font-semibold text-[#111827] truncate">Signed in</div>
+              <div id="dropdownUserEmail" class="text-[11px] text-[#6B7280] truncate mt-0.5"></div>
+            </div>
+
+            <button id="menuLiveBtn" type="button" onclick="toggleLivePanel(); closeUserMenu();"
+              class="hidden w-full text-left px-3.5 py-2 text-[13px] text-[#374151] hover:bg-[#F9FAFB] cursor-pointer">
+              Show live browser
+            </button>
+            <button id="menuExportBtn" type="button" onclick="exportMarkdownBrief(); closeUserMenu();"
+              class="hidden w-full text-left px-3.5 py-2 text-[13px] text-[#374151] hover:bg-[#F9FAFB] cursor-pointer">
+              Export Markdown brief
+            </button>
+            <button id="menuClearBtn" type="button" onclick="clearSavedResults(); closeUserMenu();"
+              class="hidden w-full text-left px-3.5 py-2 text-[13px] text-[#6B7280] hover:bg-[#F9FAFB] cursor-pointer">
+              Reset cached results
+            </button>
+
+            <div class="border-t border-[#E5E7EB] mt-1 pt-1">
+              <button type="button" onclick="logoutUser()"
+                class="w-full text-left px-3.5 py-2 text-[13px] text-rose-600 hover:bg-rose-50/70 font-medium cursor-pointer">
+                Log out
+              </button>
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="display text-lg font-bold tracking-tight t-primary">
-              OPPORTUNITY<span class="bg-gradient-to-r from-[#00BFFF] to-[#A855F7] bg-clip-text text-transparent">X</span>
-            </h1>
-            <span class="mono text-[10px] font-semibold px-2 py-0.5 rounded-md border" style="background: rgba(54,188,247,0.10); border-color: rgba(54,188,247,0.28); color: var(--accent-cyan);">
-              AGENTIC v3.0
-            </span>
-          </div>
-          <p class="text-[11px] t-muted">Autonomous Web Discovery, Fit Ranking & Action Synthesis</p>
         </div>
       </div>
+    </header>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" onclick="toggleTheme()" id="themeToggleBtn"
-          class="surface-elevated inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg t-primary hover:opacity-90 transition cursor-pointer"
-          title="Toggle Day / Night Mode (Shortcut: T)">
-          <span id="themeIcon" class="flex items-center"></span>
-          <span id="themeLabel">Day Mode</span>
-          <span class="kbd-hint hidden sm:inline">T</span>
-        </button>
+    <!-- ================= HERO HEADING ================= -->
+    <section class="mb-7">
+      <h1 class="display text-[38px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.12] text-[#111827]">
+        Find your next opportunity.
+      </h1>
+    </section>
 
-        <button onclick="exportMarkdownBrief()" id="exportBtn"
-          class="hidden surface-elevated items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg t-primary hover:opacity-90 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5 t-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-          Export Brief
-        </button>
+    <!-- ================= UNIFIED SEARCH & ACTION BAR ================= -->
+    <section class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-2 pl-4 sm:pl-5 rounded-xl border border-[#E5E7EB] bg-white focus-within:border-[#9CA3AF] transition">
+        <input id="mainSkillsInput" type="text"
+          value="Python, Machine Learning, FastAPI, React"
+          oninput="syncSkillsFromMain()"
+          onkeydown="if(event.key==='Enter'){ startAgent(); }"
+          placeholder="Enter skills (e.g. Python, Machine Learning, FastAPI, React)"
+          class="flex-1 min-w-0 py-2 text-[14px] text-[#111827] placeholder:text-[#9CA3AF] bg-transparent focus:outline-none" />
 
-        
-           <div id="statusPill" class="surface-elevated flex items-center gap-2 mono text-[11px] px-3.5 py-1.5 rounded-full t-secondary">
-          <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="statusText">READY • TINYFISH LIVE ENGINE</span>
-        </div>
-
-        <div id="userChip" class="hidden surface-elevated items-center gap-2 text-xs px-3 py-1.5 rounded-lg">
-          <span id="userNameLabel" class="font-semibold t-primary"></span>
-          <button type="button" onclick="logoutUser()"
-            class="mono text-[10px] font-semibold px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 cursor-pointer">
-            Logout
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="openProfileDrawer()"
+            class="paper-btn text-[13px] font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
+            Edit profile
+          </button>
+          <button id="launchBtn" type="button" onclick="startAgent()"
+            class="paper-btn-blue text-[13px] font-semibold px-5 py-2.5 rounded-lg cursor-pointer">
+            <span id="launchText">Find opportunities</span>
           </button>
         </div>
       </div>
+    </section>
+
+    <!-- ================= CATEGORY PILLS ================= -->
+    <nav id="filterTabs" class="flex items-center gap-2.5 flex-wrap mb-8">
+      <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-pill active text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">All</button>
+      <button type="button" data-filter="internship" onclick="setFilter('internship')" class="filter-pill text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">Internships</button>
+      <button type="button" data-filter="hackathon" onclick="setFilter('hackathon')" class="filter-pill text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">Hackathons</button>
+      <button type="button" data-filter="scholarship" onclick="setFilter('scholarship')" class="filter-pill text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">Scholarships</button>
+      <button type="button" data-filter="grant" onclick="setFilter('grant')" class="filter-pill text-[13px] font-medium px-4 py-2 rounded-lg cursor-pointer">Grants</button>
+    </nav>
+
+    <!-- ================= COLLAPSIBLE TINYFISH LIVE BROWSER PANEL ================= -->
+    <section id="liveAgentPanel" class="hidden mb-8 rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] overflow-hidden fade-in">
+      <div class="px-4 py-3 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 bg-white">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="liveDot" class="w-2 h-2 rounded-full bg-[#2446E6] animate-pulse shrink-0"></span>
+          <span class="text-[13px] font-semibold text-[#111827]">TinyFish Live Agent</span>
+          <span id="stageLabel" class="text-[12px] text-[#6B7280] truncate">Initializing...</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a id="openStreamLink" href="#" target="_blank"
+            class="hidden text-[12px] font-medium text-[#2446E6] hover:underline">
+            Pop out ↗
+          </a>
+          <button type="button" onclick="toggleLivePanel(false)"
+            class="text-[12px] text-[#6B7280] hover:text-[#111827] cursor-pointer">
+            Hide
+          </button>
+        </div>
       </div>
-    
 
-
-    
-    <!-- 4-STAGE PIPELINE STEPPER -->
-    <div class="border-t" style="border-color: var(--border-subtle); background: var(--bg-inset);">
-      <div class="max-w-[1460px] mx-auto px-5 py-2 grid grid-cols-2 md:grid-cols-4 gap-2.5">
-        <div id="step-1" class="step-node flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs">
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded surface-elevated">01</span>
-          <span class="font-medium truncate">TinySearch Discovery</span>
-        </div>
-        <div id="step-2" class="step-node flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs">
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded surface-elevated">02</span>
-          <span class="font-medium truncate">Live Browser Extraction</span>
-        </div>
-        <div id="step-3" class="step-node flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs">
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded surface-elevated">03</span>
-          <span class="font-medium truncate">Personalized Fit Ranking</span>
-        </div>
-        <div id="step-4" class="step-node flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs">
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded surface-elevated">04</span>
-          <span class="font-medium truncate">Action Plan Synthesis</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN WORKSPACE GRID -->
-  <main class="max-w-[1460px] mx-auto px-5 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-    <!-- LEFT SIDEBAR: MISSION CONFIG + LIVE TELEMETRY -->
-    <aside class="lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-[126px]">
-
-      <!-- Mission Config Panel -->
-      <div class="surface rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 t-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-            <h2 class="display text-xs font-bold uppercase tracking-widest t-primary">Mission Config</h2>
+      <div class="p-4 space-y-3">
+        <div class="relative w-full aspect-[16/8.2] rounded-lg overflow-hidden bg-[#111827] border border-[#E5E7EB] flex items-center justify-center">
+          <div id="browserPlaceholder" class="px-6 text-center space-y-1.5">
+            <p class="text-[13px] font-medium text-white">Launching TinyFish remote browser...</p>
+            <p id="currentSiteLabel" class="mono text-[11px] text-[#9CA3AF]">Discovering active portals for your skills</p>
           </div>
-          <span class="mono text-[10px] font-semibold px-2 py-0.5 rounded-full border" style="background: rgba(168,85,247,0.12); border-color: rgba(168,85,247,0.3); color: var(--accent-purple);">
-            AUTONOMOUS
-          </span>
+          <iframe id="liveBrowserFrame" class="hidden w-full h-full border-0 bg-[#111827]" allow="fullscreen"></iframe>
         </div>
 
-        <!-- Persona Presets -->
-        <div>
-          <span class="block text-[11px] font-medium t-muted mb-1.5">1-Click Persona Presets</span>
-          <div class="grid grid-cols-4 gap-1.5">
-            <button type="button" onclick="applyPreset('ai')" class="cat-pill text-[11px] py-1.5 px-1.5 rounded-lg cursor-pointer text-center">AI/ML</button>
-            <button type="button" onclick="applyPreset('fullstack')" class="cat-pill text-[11px] py-1.5 px-1.5 rounded-lg cursor-pointer text-center">Web</button>
-            <button type="button" onclick="applyPreset('founder')" class="cat-pill text-[11px] py-1.5 px-1.5 rounded-lg cursor-pointer text-center">Founder</button>
-            <button type="button" onclick="applyPreset('student')" class="cat-pill text-[11px] py-1.5 px-1.5 rounded-lg cursor-pointer text-center">Scholar</button>
+        <details open>
+          <summary class="text-[12px] text-[#6B7280] hover:text-[#111827] cursor-pointer select-none flex items-center justify-between">
+            <span>Activity log</span>
+            <span id="stepCount" class="mono text-[11px]">0 events</span>
+          </summary>
+          <div id="logBox" class="mt-2 mono text-[11px] leading-relaxed max-h-32 overflow-y-auto rounded-lg bg-white border border-[#E5E7EB] p-3 text-[#6B7280] space-y-1">
+            <div>Ready to scan live portals.</div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= OPPORTUNITY LIST ================= -->
+    <main id="resultsList" class="divide-y divide-[#E5E7EB] border-b border-[#E5E7EB]">
+      <div class="py-16 text-center space-y-2">
+        <p class="text-[14px] font-medium text-[#111827]">No opportunities loaded yet</p>
+        <p class="text-[13px] text-[#6B7280]">
+          Enter your skills above and click <span class="text-[#111827] font-medium">Find opportunities</span> to start a live search.
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= SLIDE-OVER DRAWER 1: EDIT PROFILE ================= -->
+  <div id="profileDrawer" class="hidden fixed inset-0 z-50 bg-black/25 backdrop-blur-[1px] flex justify-end">
+    <div onclick="closeProfileDrawer()" class="flex-1"></div>
+    <div class="w-full max-w-md h-full bg-white border-l border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto fade-in">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between pb-4 border-b border-[#E5E7EB]">
+          <div>
+            <h2 class="display text-lg font-semibold text-[#111827]">Edit profile</h2>
+            <p class="text-xs text-[#6B7280] mt-0.5">Configure your search criteria for TinyFish</p>
+          </div>
+          <button type="button" onclick="closeProfileDrawer()"
+            class="paper-btn w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#111827] cursor-pointer">&times;</button>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="space-y-2">
+          <span class="block text-xs font-medium text-[#6B7280]">Quick presets</span>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="applyPreset('ai')" class="filter-pill text-xs py-1.5 rounded-lg cursor-pointer">AI / ML</button>
+            <button type="button" onclick="applyPreset('fullstack')" class="filter-pill text-xs py-1.5 rounded-lg cursor-pointer">Web</button>
+            <button type="button" onclick="applyPreset('founder')" class="filter-pill text-xs py-1.5 rounded-lg cursor-pointer">Founder</button>
+            <button type="button" onclick="applyPreset('student')" class="filter-pill text-xs py-1.5 rounded-lg cursor-pointer">Scholar</button>
           </div>
         </div>
 
         <!-- Target Opportunity Streams -->
-        <div>
-          <label class="block text-[11px] font-medium t-muted mb-1.5">Target Opportunity Streams</label>
-          <div id="categoryGroup" class="flex flex-wrap gap-1.5">
-            <button type="button" data-cat="hackathon" class="cat-pill active text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Hackathons</button>
-            <button type="button" data-cat="internship" class="cat-pill active text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Internships</button>
-            <button type="button" data-cat="scholarship" class="cat-pill text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Scholarships</button>
-            <button type="button" data-cat="grant" class="cat-pill text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Grants</button>
-            <button type="button" data-cat="startup_program" class="cat-pill text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Startups</button>
+        <div class="space-y-2">
+          <span class="block text-xs font-medium text-[#6B7280]">Opportunity streams to search</span>
+          <div id="categoryGroup" class="flex flex-wrap gap-2">
+            <button type="button" data-cat="internship" class="filter-pill active text-xs px-3 py-1.5 rounded-lg cursor-pointer">Internships</button>
+            <button type="button" data-cat="hackathon" class="filter-pill active text-xs px-3 py-1.5 rounded-lg cursor-pointer">Hackathons</button>
+            <button type="button" data-cat="scholarship" class="filter-pill text-xs px-3 py-1.5 rounded-lg cursor-pointer">Scholarships</button>
+            <button type="button" data-cat="grant" class="filter-pill text-xs px-3 py-1.5 rounded-lg cursor-pointer">Grants</button>
+            <button type="button" data-cat="startup_program" class="filter-pill text-xs px-3 py-1.5 rounded-lg cursor-pointer">Startups</button>
           </div>
         </div>
 
         <!-- Inputs -->
-        <div class="space-y-3">
+        <div class="space-y-4">
           <div>
-            <label class="block text-[11px] font-medium t-muted mb-1">Technical & Core Skills</label>
-            <input id="skillsInput" oninput="renderSkillTags()" type="text"
-              value="Python, Machine Learning, FastAPI, React, JavaScript, Data Analytics"
-              class="ox-input w-full rounded-xl px-3 py-2 text-xs" />
-            <div id="skillPreviewTags" class="flex flex-wrap gap-1 mt-1.5"></div>
+            <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Technical & core skills</label>
+            <input id="skillsInput" type="text"
+              value="Python, Machine Learning, FastAPI, React"
+              oninput="syncSkillsFromDrawer()"
+              class="paper-input w-full rounded-lg px-3.5 py-2.5 text-sm" />
           </div>
 
           <div>
-            <label class="block text-[11px] font-medium t-muted mb-1">Interests & Focus Domains</label>
+            <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Interests & focus domains</label>
             <input id="interestsInput" type="text"
               value="Agentic AI, Generative AI, Web Automation, SaaS Startups"
-              class="ox-input w-full rounded-xl px-3 py-2 text-xs" />
+              class="paper-input w-full rounded-lg px-3.5 py-2.5 text-sm" />
           </div>
 
           <div>
-            <label class="block text-[11px] font-medium t-muted mb-1">Preferences & Constraints</label>
+            <label class="block text-xs font-medium text-[#6B7280] mb-1.5">Preferences & constraints</label>
             <input id="prefsInput" type="text"
               value="Remote or India, paid stipend or cash prizes, student/fresher friendly"
-              class="ox-input w-full rounded-xl px-3 py-2 text-xs" />
+              class="paper-input w-full rounded-lg px-3.5 py-2.5 text-sm" />
           </div>
+
+          <details class="pt-3 border-t border-[#E5E7EB]">
+            <summary class="text-xs font-medium text-[#6B7280] hover:text-[#111827] cursor-pointer select-none">
+              Scan depth & direct URLs
+            </summary>
+            <div class="mt-3 space-y-3">
+              <div>
+                <label class="block text-xs text-[#6B7280] mb-1">Live portals to scan</label>
+                <select id="maxSites" class="paper-input w-full rounded-lg px-3 py-2 text-xs">
+                  <option value="1">1 site — Fast (~25s)</option>
+                  <option value="2" selected>2 sites — Balanced (~50s)</option>
+                  <option value="3">3 sites — Deep (~75s)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[#6B7280] mb-1">Direct target URLs (optional)</label>
+                <textarea id="customUrls" rows="2" placeholder="https://devpost.com/hackathons?status[]=open"
+                  class="paper-input w-full rounded-lg px-3 py-2 mono text-xs"></textarea>
+              </div>
+            </div>
+          </details>
         </div>
+      </div>
 
-        <!-- Advanced Options -->
-        <details class="group surface-inset rounded-xl px-3 py-2 text-xs">
-          <summary class="cursor-pointer t-muted group-open:t-cyan font-medium flex items-center justify-between list-none select-none">
-            <span>Scan Depth & Direct URLs</span>
-            <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
-          </summary>
-          <div class="mt-3 space-y-2.5 pt-2.5 border-t" style="border-color: var(--border-subtle);">
-            <div>
-              <label class="block text-[11px] t-muted mb-1">Live Portals to Navigate</label>
-              <select id="maxSites" class="ox-input w-full rounded-lg px-2.5 py-1.5 text-xs">
-                <option value="1">1 Site — Fast Demo (~25s)</option>
-                <option value="2" selected>2 Sites — Balanced (~50s)</option>
-                <option value="3">3 Sites — Deep Scan (~75s)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] t-muted mb-1">Direct Target URLs (optional override)</label>
-              <textarea id="customUrls" rows="2" placeholder="https://devpost.com/hackathons?status[]=open"
-                class="ox-input w-full rounded-lg px-2.5 py-1.5 mono text-[11px]"></textarea>
-            </div>
-          </div>
-        </details>
-
-        <!-- Deploy Button -->
-        <button id="launchBtn" onclick="startAgent()"
-          class="btn-launch w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
-          <svg id="launchIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <span id="launchText">Deploy Autonomous Agent</span>
+      <div class="pt-5 mt-6 border-t border-[#E5E7EB] flex items-center gap-2.5">
+        <button type="button" onclick="closeProfileDrawer()"
+          class="paper-btn flex-1 py-2.5 rounded-lg text-sm font-medium cursor-pointer">
+          Done
+        </button>
+        <button type="button" onclick="closeProfileDrawer(); startAgent();"
+          class="paper-btn-blue flex-1 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">
+          Save & search
         </button>
       </div>
+    </div>
+  </div>
 
-      <!-- Live Telemetry Terminal (Always Sleek Cyber Shell) -->
-      <div class="surface rounded-2xl overflow-hidden">
-        <div class="px-4 py-2.5 flex items-center justify-between" style="background: #070C18;">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/85"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/85"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/85"></span>
-            <span class="mono text-[10px] uppercase tracking-wider text-slate-400 ml-1">tinyfish.shell</span>
-          </div>
-          <span id="stepCount" class="mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-[#36BCF7] border border-slate-800">0 events</span>
-        </div>
-        <div id="logBox" class="terminal-box mono text-[11px] leading-relaxed h-52 overflow-y-auto p-3.5 space-y-1.5">
-<pre class="text-[9.5px] leading-tight text-sky-400/85 mb-2 select-none">┌───────────────────────────────────┐
-│ &gt;&lt;(((º&gt; TINYFISH AGENT TELEMETRY  │
-└───────────────────────────────────┘</pre>
-          <div class="text-slate-400"><span class="text-emerald-400">$</span> System armed. Ready to deploy live autonomous browser...</div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- RIGHT WORKSPACE: ASCII HERO + KPI BENTO + LIVE BROWSER + RANKED CARDS -->
-    <section class="lg:col-span-8 xl:col-span-9 space-y-5">
-
-      <!-- ASCII HERO BANNER CARD -->
-      <div class="surface spotlight-card rounded-2xl px-5 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4 overflow-hidden">
-        <div class="overflow-x-auto">
-<pre class="mono ascii-gradient text-[7.5px] sm:text-[9px] md:text-[10px] font-bold tracking-tight">  ___  ____  ____   ___  ____ _____ _   _ _   _ ___ _______   ____  __
- / _ \|  _ \|  _ \ / _ \|  _ \_   _| | | | \ | |_ _|_   _\ \ / /\ \/ /
-| | | | |_) | |_) | | | | |_) || | | | | |  \| || |  | |  \ V /  \  / 
-| |_| |  __/|  __/| |_| |  _ &lt; | | | |_| | |\  || |  | |   | |   /  \ 
- \___/|_|   |_|    \___/|_| \_\|_|  \___/|_| \_|___| |_|   |_|  /_/\_\</pre>
-          <div class="flex flex-wrap items-center gap-2 mt-2 mono text-[11px] t-muted">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="asciiTicker">LIVE WEB AGENT // REAL DOM EXTRACTION // ZERO MOCK DATA</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Compact ASCII Signal Box -->
-        <div class="surface-inset rounded-xl px-3.5 py-2.5 shrink-0 mono text-[10px] t-muted hidden md:block">
-<pre class="leading-snug t-cyan">╔══════════════════════════╗
-║ ENGINE : TINYFISH SSE    ║
-║ MODE   : AUTONOMOUS WEB  ║
-║ STATUS : <span id="asciiMiniStatus" class="t-green font-semibold">ONLINE • READY </span> ║
-╚══════════════════════════╝</pre>
-        </div>
-      </div>
-
-      <!-- KPI BENTO STRIP -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div class="surface spotlight-card rounded-2xl p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-medium t-muted">Live Extracted</span>
-            <span class="mono text-[9px] px-1.5 py-0.5 rounded surface-inset t-cyan">VERIFIED</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span id="kpiCount" class="display text-2xl font-bold t-primary">0</span>
-            <span class="mono text-[10px] t-dim">opps</span>
-          </div>
-        </div>
-
-        <div class="surface spotlight-card rounded-2xl p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-medium t-muted">Top Match Fit</span>
-            <span class="mono text-[9px] px-1.5 py-0.5 rounded surface-inset t-green">RANK #1</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span id="kpiTopScore" class="display text-2xl font-bold t-green">—</span>
-            <span id="kpiAsciiBar" class="mono text-[10px] t-dim hidden sm:inline">[░░░░░]</span>
-          </div>
-        </div>
-
-        <div class="surface spotlight-card rounded-2xl p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-medium t-muted">Portals Scanned</span>
-            <span class="mono text-[9px] px-1.5 py-0.5 rounded surface-inset t-purple">TINYFISH</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span id="kpiSites" class="display text-2xl font-bold t-purple">0</span>
-            <span class="mono text-[10px] t-dim">live sites</span>
-          </div>
-        </div>
-
-        <div class="surface spotlight-card rounded-2xl p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-medium t-muted">Shortlisted</span>
-            <span class="mono text-[9px] px-1.5 py-0.5 rounded surface-inset t-amber">SAVED</span>
-          </div>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span id="kpiSaved" class="display text-2xl font-bold t-amber">0</span>
-            <span class="mono text-[10px] t-dim">starred</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- LIVE TINYFISH BROWSER STAGE WITH ANIMATED ASCII RADAR -->
-      <div class="surface rounded-2xl overflow-hidden">
-        <div class="px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-subtle); background: var(--bg-inset);">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
-            <h2 class="display text-sm font-bold t-primary shrink-0">TinyFish Live Browser Stage</h2>
-            <span id="currentSiteLabel" class="mono text-[11px] px-2.5 py-0.5 rounded-md surface-elevated t-cyan truncate max-w-[260px] hidden"></span>
-          </div>
-          <div class="flex items-center gap-2">
-            <a id="openStreamLink" href="#" target="_blank"
-              class="hidden text-xs font-semibold px-2.5 py-1 rounded-lg border transition"
-              style="background: rgba(54,188,247,0.10); border-color: rgba(54,188,247,0.30); color: var(--accent-cyan);">
-              Pop Out ↗
-            </a>
-            <button type="button" onclick="toggleBrowserStage()" id="collapseBrowserBtn"
-              class="surface-elevated text-xs font-semibold px-2.5 py-1 rounded-lg t-secondary hover:t-primary transition cursor-pointer">
-              Collapse
-            </button>
-          </div>
-        </div>
-
-        <div id="browserStageBody" class="p-3" style="background: #040710;">
-          <div class="relative w-full aspect-[16/7.6] rounded-xl overflow-hidden bg-[#03060D] border border-slate-800/90 flex items-center justify-center">
-            <!-- Animated ASCII Radar Standby Screen -->
-            <div id="browserPlaceholder" class="relative z-10 w-full h-full flex flex-col items-center justify-center p-4 text-center">
-              <pre id="asciiRadarCanvas" class="mono text-[10px] sm:text-[11.5px] leading-snug text-sky-400/90 select-none"></pre>
-              <p class="display text-sm font-bold text-white mt-3">Real-Time Autonomous Browser Viewport</p>
-              <p class="text-xs text-slate-400 mt-1 max-w-md">
-                Hit <span class="text-[#36BCF7] font-semibold">Deploy Autonomous Agent</span> to hand off from ASCII standby to TinyFish's live interactive browser stream.
-              </p>
-            </div>
-            <div id="scanOverlay" class="hidden pointer-events-none absolute inset-0 scanline z-20"></div>
-            <iframe id="liveBrowserFrame" class="hidden w-full h-full border-0 bg-slate-950" allow="fullscreen"></iframe>
-          </div>
-        </div>
-      </div>
-
-      <!-- FILTER, SORT, VIEW MODE & SEARCH BAR -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
-        <div class="flex items-center gap-1.5 flex-wrap" id="filterTabs"></div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="relative">
-            <svg class="w-3.5 h-3.5 t-dim absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input id="searchFilter" oninput="renderOpportunities()" type="text" placeholder="Filter title, org, skill..."
-              class="ox-input pl-8 pr-9 py-1.5 text-xs rounded-lg w-48 sm:w-56" />
-            <span class="kbd-hint absolute right-2 top-1/2 -translate-y-1/2">/</span>
-          </div>
-
-          <select id="sortSelect" onchange="renderOpportunities()" class="ox-input text-xs rounded-lg px-2.5 py-1.5 cursor-pointer">
-            <option value="score">Sort: Best Fit</option>
-            <option value="saved">Sort: Shortlisted First</option>
-            <option value="category">Sort: Category</option>
-          </select>
-
-          <div class="surface-elevated rounded-lg p-0.5 inline-flex items-center">
-            <button type="button" id="viewGridBtn" onclick="setViewMode('grid')" title="Grid View"
-              class="px-2 py-1 rounded-md text-xs font-medium cursor-pointer transition">⊞</button>
-            <button type="button" id="viewListBtn" onclick="setViewMode('list')" title="Compact List View"
-              class="px-2 py-1 rounded-md text-xs font-medium cursor-pointer transition">☰</button>
-          </div>
-
-          <button onclick="clearSavedResults()" id="clearBtn" title="Clear cached results"
-            class="hidden surface-elevated text-xs px-2.5 py-1.5 rounded-lg t-muted hover:text-rose-400 transition cursor-pointer">
-            Reset
-          </button>
-        </div>
-      </div>
-
-      <!-- RANKED OPPORTUNITIES GRID -->
-      <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="md:col-span-2 surface rounded-2xl p-12 text-center">
-          <pre class="mono text-[11px] t-cyan mb-3 select-none">   [  &gt;&lt;(((º&gt;   AWAITING MISSION DEPLOYMENT  ]</pre>
-          <p class="display text-base font-bold t-primary">No Live Opportunities Discovered Yet</p>
-          <p class="text-xs t-muted mt-1.5 max-w-md mx-auto">
-            Click <span class="t-cyan font-semibold">Deploy Autonomous Agent</span> on the left to stream live opportunities directly from the web.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- SLIDE-OVER ACTION PLAN DRAWER -->
-  <div id="planModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end">
+  <!-- ================= SLIDE-OVER DRAWER 2: ACTION PLAN ================= -->
+  <div id="planModal" class="hidden fixed inset-0 z-50 bg-black/25 backdrop-blur-[1px] flex justify-end">
     <div onclick="closePlanModal()" class="flex-1"></div>
-    <div id="modalDrawer" class="w-full max-w-xl h-full overflow-y-auto p-6 flex flex-col justify-between shadow-2xl fade-up border-l"
-      style="background: var(--bg-surface-solid); border-color: var(--border-strong);">
-      <div class="space-y-5">
-        <div class="flex items-start justify-between gap-4 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="modalCategory" class="mono text-[10px] uppercase font-semibold px-2.5 py-0.5 rounded-full border"
-                style="background: rgba(54,188,247,0.12); border-color: rgba(54,188,247,0.3); color: var(--accent-cyan);"></span>
-              <span id="modalMatchBadge" class="mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border"
-                style="background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.3); color: var(--accent-green);"></span>
+    <div class="w-full max-w-xl h-full bg-white border-l border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto fade-in">
+      <div class="space-y-6">
+        <div class="flex items-start justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 text-xs">
+              <span id="modalMatchBadge" class="font-bold text-[#2446E6]"></span>
+              <span class="text-[#D1D5DB]">·</span>
+              <span id="modalCategory" class="text-[#6B7280] font-medium"></span>
             </div>
-            <h3 id="modalTitle" class="display text-xl font-bold t-primary mt-2 leading-tight"></h3>
-            <p id="modalOrg" class="text-xs t-muted mt-1"></p>
+            <h3 id="modalTitle" class="display text-xl font-semibold text-[#111827] leading-snug"></h3>
+            <p id="modalOrg" class="text-xs text-[#6B7280]"></p>
           </div>
-          <button onclick="closePlanModal()" class="surface-elevated w-8 h-8 rounded-lg t-muted hover:t-primary flex items-center justify-center cursor-pointer" title="Close (Esc)">&times;</button>
+          <button type="button" onclick="closePlanModal()"
+            class="paper-btn w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#111827] cursor-pointer shrink-0">&times;</button>
         </div>
 
-        <div id="modalBody" class="space-y-4 text-sm"></div>
+        <div id="modalBody" class="space-y-5 text-sm"></div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-6 border-t sticky bottom-0 pb-1"
-        style="background: var(--bg-surface-solid); border-color: var(--border-subtle);">
+      <div class="pt-4 mt-6 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2 bg-white sticky bottom-0">
         <div class="flex items-center gap-2">
-          <button onclick="copyPlanText()" class="surface-elevated text-xs px-3.5 py-2.5 rounded-xl t-primary font-semibold hover:opacity-90 transition cursor-pointer">
-            Copy Plan
+          <button type="button" onclick="copyPlanText()" class="paper-btn text-xs font-medium px-3.5 py-2.5 rounded-lg cursor-pointer">
+            Copy plan
           </button>
-          <button onclick="downloadPlanFile()" class="surface-elevated text-xs px-3.5 py-2.5 rounded-xl t-cyan font-semibold hover:opacity-90 transition cursor-pointer">
+          <button type="button" onclick="downloadPlanFile()" class="paper-btn text-xs font-medium px-3.5 py-2.5 rounded-lg cursor-pointer">
             Download .txt
           </button>
         </div>
         <a id="modalApplyBtn" href="#" target="_blank"
-          class="btn-launch text-xs px-5 py-2.5 rounded-xl font-semibold inline-flex items-center gap-1.5">
-          Open Official Application ↗
+          class="paper-btn-blue text-xs font-semibold px-5 py-2.5 rounded-lg">
+          Apply now ↗
         </a>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-950 border border-sky-400/45 text-xs font-medium text-white shadow-2xl flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+  <!-- MINIMAL TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 px-4 py-2.5 rounded-lg bg-[#111827] text-white text-xs font-medium shadow-lg">
     <span id="toastMsg">Ready</span>
   </div>
 
   <script>
     const STORAGE_KEY = "opportunityx_cached_run_v2";
     const SAVED_KEY = "opportunityx_shortlist_v2";
-    const THEME_KEY = "opportunityx_theme_v2";
-
-    const SUN_SVG = `<svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
-    const MOON_SVG = `<svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
 
     let currentOpportunities = [];
     let savedTitles = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
     let activeFilter = "all";
-    let viewMode = "grid";
     let currentPlanText = "";
     let currentPlanFilename = "opportunityx-plan.txt";
     let eventCounter = 0;
     let navigatedSites = new Set();
-    let browserCollapsed = false;
-    let radarTimer = null;
+    let hasRunLiveSession = false;
 
     const PRESETS = {
       ai: {
-        cats: ["hackathon", "internship"],
-        skills: "Python, Machine Learning, FastAPI, React, JavaScript, Data Analytics",
+        cats: ["internship", "hackathon"],
+        skills: "Python, Machine Learning, FastAPI, React",
         interests: "Agentic AI, Generative AI, Web Automation, SaaS Startups",
         prefs: "Remote or India, paid stipend or cash prizes, student/fresher friendly"
       },
       fullstack: {
-        cats: ["hackathon", "internship", "grant"],
-        skills: "React, Next.js, TypeScript, Node.js, Tailwind CSS, FastAPI, PostgreSQL",
+        cats: ["internship", "hackathon", "grant"],
+        skills: "React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL",
         interests: "Developer Tools, Web3, Open Source, Consumer Apps",
         prefs: "Global remote, high cash prizes or paid engineering internships"
       },
       founder: {
         cats: ["startup_program", "grant", "hackathon"],
-        skills: "Product Strategy, AI Systems, Full-Stack Prototyping, Growth, Pitching",
+        skills: "Product Strategy, AI Systems, Full-Stack Prototyping, Growth",
         interests: "AI Agents, B2B SaaS, Accelerators, Non-Dilutive Startup Grants",
         prefs: "Early-stage funding, mentorship, cloud credits, global accelerators"
       },
       student: {
         cats: ["scholarship", "internship", "hackathon"],
-        skills: "Python, C++, Data Structures, Web Development, Research, SQL",
+        skills: "Python, C++, Data Structures, Web Development, SQL",
         interests: "Computer Science, AI Research, Global Fellowships, Summer Internships",
         prefs: "Undergraduate eligible, funded travel or tuition grants, India or global"
       }
     };
 
-    /* ================= ANIMATED ASCII RADAR ENGINE ================= */
-    function startAsciiRadar() {
-      const el = document.getElementById("asciiRadarCanvas");
-      if (!el || radarTimer) return;
-      let tick = 0;
-      const width = 44;
-      const spinners = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-      const nodes = ["DEVPOST", "UNSTOP", "MLH.IO", "F6S.COM", "GRANTS.GOV", "YC.APPLY"];
-
-      radarTimer = setInterval(() => {
-        const frame = document.getElementById("liveBrowserFrame");
-        if (frame && !frame.classList.contains("hidden")) return;
-
-        const fish = "><(((º>";
-        const pos = tick % (width - fish.length - 2);
-        const left = "~".repeat(pos);
-        const right = "~".repeat(Math.max(0, width - fish.length - 2 - pos));
-        const pulsePos = (tick * 2) % (width - 4);
-        const wave = "·".repeat(pulsePos) + "◉" + "·".repeat(Math.max(0, width - 5 - pulsePos));
-        const sp = spinners[tick % spinners.length];
-        const target = nodes[Math.floor(tick / 6) % nodes.length];
-
-        el.textContent =
-`╭──────────────────────────────────────────────╮
-│ ${sp} TINYFISH AUTONOMOUS RADAR   NODE: ${target.padEnd(10)}│
-├──────────────────────────────────────────────┤
-│  ${wave}  │
-│  ${left}${fish}${right}  │
-│  ${"~".repeat(width - 2)}  │
-╰──────────────────────────────────────────────╯`;
-        tick++;
-      }, 170);
+    /* ================= SYNC SKILLS BETWEEN SEARCH BAR & DRAWER ================= */
+    function syncSkillsFromMain() {
+      document.getElementById("skillsInput").value = document.getElementById("mainSkillsInput").value;
+    }
+    function syncSkillsFromDrawer() {
+      document.getElementById("mainSkillsInput").value = document.getElementById("skillsInput").value;
     }
 
-    /* ================= MOUSE SPOTLIGHT DELEGATION ================= */
-    document.addEventListener("mousemove", (e) => {
-      const card = e.target.closest(".spotlight-card");
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    /* ================= MENUS & DRAWERS ================= */
+    function openProfileDrawer() {
+      document.getElementById("profileDrawer").classList.remove("hidden");
+    }
+    function closeProfileDrawer() {
+      document.getElementById("profileDrawer").classList.add("hidden");
+    }
+    function closePlanModal() {
+      document.getElementById("planModal").classList.add("hidden");
+    }
+    function toggleUserMenu() {
+      document.getElementById("userDropdown").classList.toggle("hidden");
+    }
+    function closeUserMenu() {
+      document.getElementById("userDropdown").classList.add("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrapper = document.getElementById("userMenuWrapper");
+      if (wrapper && !wrapper.contains(e.target)) closeUserMenu();
     });
 
-    /* ================= KEYBOARD SHORTCUTS ================= */
     document.addEventListener("keydown", (e) => {
-      const tag = (e.target.tagName || "").toLowerCase();
-      const typing = tag === "input" || tag === "textarea" || tag === "select";
-      if (e.key === "Escape") closePlanModal();
-      if (!typing && e.key === "/") {
-        e.preventDefault();
-        document.getElementById("searchFilter").focus();
-      }
-      if (!typing && (e.key === "t" || e.key === "T")) {
-        toggleTheme();
+      if (e.key === "Escape") {
+        closePlanModal();
+        closeProfileDrawer();
+        closeUserMenu();
       }
     });
 
-    /* ================= THEME ENGINE ================= */
-    function applyTheme(mode) {
-      const isDay = mode === "day";
-      document.body.classList.toggle("day-mode", isDay);
-      document.getElementById("themeIcon").innerHTML = isDay ? MOON_SVG : SUN_SVG;
-      document.getElementById("themeLabel").textContent = isDay ? "Night Mode" : "Day Mode";
-      localStorage.setItem(THEME_KEY, isDay ? "day" : "night");
+    function toggleLivePanel(forceShow = null) {
+      const panel = document.getElementById("liveAgentPanel");
+      const menuBtn = document.getElementById("menuLiveBtn");
+      const show = forceShow !== null ? forceShow : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !show);
+      menuBtn.classList.remove("hidden");
+      menuBtn.textContent = show ? "Hide live browser" : "Show live browser";
     }
 
-    function toggleTheme() {
-      const next = document.body.classList.contains("day-mode") ? "night" : "day";
-      applyTheme(next);
-      showToast(next === "day" ? "Switched to Day Mode" : "Switched to Night Mode");
-    }
-
-    /* ================= SKILL CHIP PREVIEW ================= */
-    function renderSkillTags() {
-      const box = document.getElementById("skillPreviewTags");
-      const skills = document.getElementById("skillsInput").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 6);
-      box.innerHTML = skills.map(s =>
-        `<span class="mono text-[9.5px] px-1.5 py-0.5 rounded surface-inset t-cyan">${escapeHtml(s)}</span>`
-      ).join("");
-    }
-
-    /* ================= PRESETS & CATEGORY TOGGLES ================= */
-    document.querySelectorAll('.cat-pill[data-cat]').forEach(btn => {
+    /* ================= PRESETS & CATEGORY STREAM SELECTION ================= */
+    document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(btn => {
       btn.addEventListener('click', () => btn.classList.toggle('active'));
     });
 
     function applyPreset(key) {
       const p = PRESETS[key];
       if (!p) return;
-      document.querySelectorAll('.cat-pill[data-cat]').forEach(b => {
+      document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(b => {
         b.classList.toggle('active', p.cats.includes(b.dataset.cat));
       });
       document.getElementById('skillsInput').value = p.skills;
+      document.getElementById('mainSkillsInput').value = p.skills;
       document.getElementById('interestsInput').value = p.interests;
       document.getElementById('prefsInput').value = p.prefs;
-      renderSkillTags();
-      showToast(`Loaded ${key.toUpperCase()} persona preset`);
+      showToast(`Loaded ${key.toUpperCase()} profile`);
     }
 
     function showToast(msg) {
@@ -822,109 +502,57 @@
       setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2200);
     }
 
-    function setPipelineStage(stageNum) {
-      for (let i = 1; i <= 4; i++) {
-        const node = document.getElementById(`step-${i}`);
-        node.classList.remove('active', 'done');
-        if (i < stageNum) node.classList.add('done');
-        else if (i === stageNum) node.classList.add('active');
-      }
-    }
-
-    function completeAllStages() {
-      for (let i = 1; i <= 4; i++) {
-        const node = document.getElementById(`step-${i}`);
-        node.classList.remove('active');
-        node.classList.add('done');
-      }
-    }
-
-    function toggleBrowserStage(forceState = null) {
-      browserCollapsed = forceState !== null ? forceState : !browserCollapsed;
-      document.getElementById('browserStageBody').classList.toggle('hidden', browserCollapsed);
-      document.getElementById('collapseBrowserBtn').textContent = browserCollapsed ? "Expand Live View" : "Collapse";
-    }
-
-    function setViewMode(mode) {
-      viewMode = mode;
-      const gBtn = document.getElementById("viewGridBtn");
-      const lBtn = document.getElementById("viewListBtn");
-      gBtn.style.background = mode === "grid" ? "rgba(54,188,247,0.16)" : "transparent";
-      gBtn.style.color = mode === "grid" ? "var(--accent-cyan)" : "var(--text-muted)";
-      lBtn.style.background = mode === "list" ? "rgba(54,188,247,0.16)" : "transparent";
-      lBtn.style.color = mode === "list" ? "var(--accent-cyan)" : "var(--text-muted)";
-      renderOpportunities();
-    }
-
-    function addLog(msg, tone = "slate", tag = "INFO") {
+    function addLog(msg, tag = "INFO") {
       eventCounter++;
       document.getElementById('stepCount').textContent = `${eventCounter} events`;
       const box = document.getElementById('logBox');
       const div = document.createElement('div');
-      const colors = {
-        cyan: "text-[#36BCF7] font-medium",
-        purple: "text-purple-300",
-        green: "text-emerald-400 font-medium",
-        red: "text-rose-400",
-        slate: "text-slate-300"
-      };
-      div.className = colors[tone] || colors.slate;
       const ts = new Date().toLocaleTimeString([], { hour12: false });
-      div.innerHTML = `<span class="text-slate-600">[${ts}]</span> <span class="text-slate-500">[${tag}]</span> ${escapeHtml(msg)}`;
+      div.innerHTML = `<span class="text-[#9CA3AF]">[${ts}]</span> <span class="text-[#111827] font-medium">${escapeHtml(tag)}</span> ${escapeHtml(msg)}`;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
 
-    function setStatus(text, state = "ready") {
-      document.getElementById('statusText').textContent = text;
-      const mini = document.getElementById('asciiMiniStatus');
-      const dot = document.getElementById('statusDot');
-      const liveDot = document.getElementById('liveDot');
-      if (state === "live") {
-        dot.className = "w-2 h-2 rounded-full bg-[#36BCF7] animate-ping";
-        liveDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0";
-        if (mini) mini.textContent = "SCANNING LIVE  ";
-      } else if (state === "error") {
-        dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        liveDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0";
-        if (mini) mini.textContent = "CHECK TELEMETRY";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        liveDot.className = "w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0";
-        if (mini) mini.textContent = "ONLINE • READY ";
-      }
-    }
-
     function getUserProfile() {
-      const categories = [...document.querySelectorAll('.cat-pill[data-cat].active')].map(b => b.dataset.cat);
-      const skills = document.getElementById('skillsInput').value.split(',').map(s => s.trim()).filter(Boolean);
+      const categories = [...document.querySelectorAll('#categoryGroup .filter-pill[data-cat].active')].map(b => b.dataset.cat);
+      const skills = document.getElementById('mainSkillsInput').value.split(',').map(s => s.trim()).filter(Boolean);
       const interests = document.getElementById('interestsInput').value.split(',').map(s => s.trim()).filter(Boolean);
       const preferences = document.getElementById('prefsInput').value.trim();
       const customUrls = document.getElementById('customUrls').value.split('\n').map(s => s.trim()).filter(Boolean);
       const maxSites = parseInt(document.getElementById('maxSites').value, 10);
-      return { categories: categories.length ? categories : ['hackathon'], skills, interests, preferences, custom_urls: customUrls, max_sites: maxSites };
+      return {
+        categories: categories.length ? categories : ['internship', 'hackathon'],
+        skills,
+        interests,
+        preferences,
+        custom_urls: customUrls,
+        max_sites: maxSites
+      };
     }
 
-    /* ================= CORE SSE LIVE DISCOVERY (LOGIC UNCHANGED) ================= */
+    /* ================= CORE SSE LIVE DISCOVERY ================= */
     async function startAgent() {
       const btn = document.getElementById('launchBtn');
       const profile = getUserProfile();
 
       btn.disabled = true;
-      document.getElementById('launchText').textContent = "Agent Navigating Live Web...";
-      document.getElementById('logBox').innerHTML =
-        `<pre class="text-[9.5px] leading-tight text-sky-400/85 mb-2 select-none">┌───────────────────────────────────┐\n│ &gt;&lt;(((º&gt; TINYFISH LIVE SESSION     │\n└───────────────────────────────────┘</pre>`;
-      document.getElementById('scanOverlay').classList.remove('hidden');
-      toggleBrowserStage(false);
+      document.getElementById('launchText').textContent = "Searching...";
+      document.getElementById('logBox').innerHTML = "";
+      document.getElementById('browserPlaceholder').classList.remove('hidden');
+      document.getElementById('liveBrowserFrame').classList.add('hidden');
+      document.getElementById('openStreamLink').classList.add('hidden');
+      document.getElementById('liveDot').className = "w-2 h-2 rounded-full bg-[#2446E6] animate-pulse shrink-0";
+      hasRunLiveSession = true;
+      toggleLivePanel(true);
 
       eventCounter = 0;
       navigatedSites = new Set();
       currentOpportunities = [];
       activeFilter = "all";
-      updateKPIs();
-      setPipelineStage(1);
-      setStatus("LIVE • TINYFISH AUTONOMOUS RUN", "live");
-      addLog("Initializing OpportunityX autonomous pipeline...", "cyan", "BOOT");
+      updateFilterStyles();
+
+      document.getElementById('stageLabel').textContent = "Discovering live portals...";
+      addLog("Deploying TinyFish autonomous discovery...", "BOOT");
 
       try {
         const response = await fetch('/api/discover', {
@@ -932,6 +560,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(profile),
         });
+
+        if (response.status === 401) {
+          window.location.href = '/login';
+          return;
+        }
 
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
@@ -952,34 +585,29 @@
           }
         }
       } catch (err) {
-        addLog(`Connection error: ${err.message}`, "red", "ERR");
-        setStatus("CONNECTION ERROR", "error");
+        addLog(`Connection error: ${err.message}`, "ERR");
+        document.getElementById('stageLabel').textContent = "Connection error";
+        document.getElementById('liveDot').className = "w-2 h-2 rounded-full bg-rose-500 shrink-0";
       } finally {
         btn.disabled = false;
-        document.getElementById('launchText').textContent = "Deploy Autonomous Agent";
-        document.getElementById('scanOverlay').classList.add('hidden');
+        document.getElementById('launchText').textContent = "Find opportunities";
       }
     }
 
     function handleEvent(p) {
       if (p.event === "stage") {
-        if (p.stage === "DISCOVERY") setPipelineStage(1);
-        if (p.stage === "NAVIGATING") setPipelineStage(2);
-        if (p.stage === "PLANNING") setPipelineStage(4);
-        addLog(p.message, "cyan", p.stage || "STEP");
+        document.getElementById('stageLabel').textContent = p.stage || "Running";
+        addLog(p.message, p.stage || "STEP");
       } else if (p.event === "targets") {
-        addLog(p.message, "purple", "FIND");
+        addLog(p.message, "FIND");
         (p.targets || []).forEach(t => {
           navigatedSites.add(t.url);
-          addLog(`Queued target: ${t.url}`, "slate", "URL");
+          addLog(t.url, "URL");
         });
-        updateKPIs();
       } else if (p.event === "streaming_url") {
-        setPipelineStage(2);
         const frame = document.getElementById('liveBrowserFrame');
         const placeholder = document.getElementById('browserPlaceholder');
         const link = document.getElementById('openStreamLink');
-        const label = document.getElementById('currentSiteLabel');
         frame.src = p.url;
         frame.classList.remove('hidden');
         placeholder.classList.add('hidden');
@@ -987,31 +615,27 @@
         link.classList.remove('hidden');
         if (p.target_site) {
           navigatedSites.add(p.target_site);
-          label.textContent = p.target_site.replace(/^https?:\/\//, '');
-          label.classList.remove('hidden');
+          document.getElementById('stageLabel').textContent = p.target_site.replace(/^https?:\/\//, '');
         }
-        updateKPIs();
-        addLog("Live TinyFish browser feed connected!", "green", "LIVE");
+        addLog("Live browser feed connected.", "LIVE");
       } else if (p.event === "log") {
-        addLog(p.message, "slate", "AGENT");
+        addLog(p.message, "AGENT");
       } else if (p.event === "results") {
-        setPipelineStage(3);
         currentOpportunities = p.opportunities || [];
         persistRun();
-        rebuildCategoryFilters();
         renderOpportunities();
       } else if (p.event === "done") {
         currentOpportunities = p.opportunities || [];
         persistRun();
-        rebuildCategoryFilters();
         renderOpportunities();
-        completeAllStages();
-        addLog(p.message, "green", "DONE");
-        setStatus(`COMPLETED • ${currentOpportunities.length} RANKED`, "ready");
-        showToast(`Mission complete! ${currentOpportunities.length} live opportunities ranked.`);
+        addLog(p.message, "DONE");
+        document.getElementById('stageLabel').textContent = `Completed · ${currentOpportunities.length} found`;
+        document.getElementById('liveDot').className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+        showToast(`Found ${currentOpportunities.length} live opportunities`);
       } else if (p.event === "error") {
-        addLog(p.message, "red", "ERR");
-        setStatus("AGENT ERROR", "error");
+        addLog(p.message, "ERR");
+        document.getElementById('stageLabel').textContent = "Agent error";
+        document.getElementById('liveDot').className = "w-2 h-2 rounded-full bg-rose-500 shrink-0";
       }
     }
 
@@ -1028,223 +652,151 @@
       localStorage.removeItem(STORAGE_KEY);
       currentOpportunities = [];
       navigatedSites = new Set();
-      rebuildCategoryFilters();
       renderOpportunities();
-      showToast("Cleared cached mission data");
+      showToast("Cleared cached results");
     }
 
-    function makeAsciiBar(score, slots = 5) {
-      const filled = Math.round((Math.min(100, Math.max(0, score)) / 100) * slots);
-      return `[${"█".repeat(filled)}${"░".repeat(Math.max(0, slots - filled))}]`;
-    }
-
-    function updateKPIs() {
-      document.getElementById('kpiCount').textContent = currentOpportunities.length;
-      const topScore = currentOpportunities.length ? currentOpportunities[0].match_score : null;
-      document.getElementById('kpiTopScore').textContent = topScore !== null ? `${topScore}%` : "—";
-      document.getElementById('kpiAsciiBar').textContent = topScore !== null ? makeAsciiBar(topScore, 5) : "[░░░░░]";
-      document.getElementById('kpiSites').textContent = navigatedSites.size || (currentOpportunities.length ? new Set(currentOpportunities.map(o => o.source_url)).size : 0);
-      document.getElementById('kpiSaved').textContent = savedTitles.size;
-
-      const hasData = currentOpportunities.length > 0;
-      document.getElementById('exportBtn').classList.toggle('hidden', !hasData);
-      document.getElementById('exportBtn').classList.toggle('inline-flex', hasData);
-      document.getElementById('clearBtn').classList.toggle('hidden', !hasData);
-    }
-
-    function rebuildCategoryFilters() {
-      const container = document.getElementById('filterTabs');
-      const cats = [...new Set(currentOpportunities.map(o => o.category).filter(Boolean))];
-      const pills = [
-        { key: "all", label: `All (${currentOpportunities.length})` },
-        ...cats.map(c => ({ key: c.toLowerCase(), label: c })),
-        { key: "saved", label: `★ Shortlisted (${savedTitles.size})` }
-      ];
-
-      container.innerHTML = pills.map(p => {
-        const isActive = activeFilter === p.key;
-        return `<button onclick="setFilter('${escapeHtml(p.key)}')"
-          class="cat-pill ${isActive ? 'active' : ''} text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">${escapeHtml(p.label)}</button>`;
-      }).join('');
-    }
-
+    /* ================= FILTERING & SAVED TOGGLE ================= */
     function setFilter(key) {
       activeFilter = key;
-      rebuildCategoryFilters();
+      updateFilterStyles();
       renderOpportunities();
+    }
+
+    function toggleSavedView() {
+      activeFilter = activeFilter === "saved" ? "all" : "saved";
+      updateFilterStyles();
+      renderOpportunities();
+    }
+
+    function updateFilterStyles() {
+      document.querySelectorAll('#filterTabs .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === activeFilter);
+      });
+
+      const savedBtn = document.getElementById('savedNavBtn');
+      const isSavedActive = activeFilter === "saved";
+      savedBtn.style.backgroundColor = isSavedActive ? "#111827" : "#FFFFFF";
+      savedBtn.style.borderColor = isSavedActive ? "#111827" : "#E5E7EB";
+      savedBtn.style.color = isSavedActive ? "#FFFFFF" : "#111827";
+      savedBtn.textContent = savedTitles.size > 0 ? `Saved (${savedTitles.size})` : "Saved";
     }
 
     function toggleSave(title) {
       if (savedTitles.has(title)) savedTitles.delete(title);
       else savedTitles.add(title);
       localStorage.setItem(SAVED_KEY, JSON.stringify([...savedTitles]));
-      rebuildCategoryFilters();
+      updateFilterStyles();
       renderOpportunities();
     }
 
-    function buildScoreRing(score) {
-      const radius = 20;
-      const circ = 2 * Math.PI * radius;
-      const offset = circ - (Math.min(100, Math.max(0, score)) / 100) * circ;
-      const stroke = score >= 75 ? "#10B981" : score >= 60 ? "#0EA5E9" : "#9333EA";
-      return `
-        <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
-          <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="${radius}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="3.5"/>
-            <circle cx="24" cy="24" r="${radius}" fill="none" stroke="${stroke}" stroke-width="3.5"
-              stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round"/>
-          </svg>
-          <span class="mono text-[11px] font-bold t-primary absolute">${score}%</span>
-        </div>
-      `;
+    function matchesCategory(oppCat, filterKey) {
+      const cat = (oppCat || "").toLowerCase().trim();
+      if (filterKey === "all") return true;
+      if (filterKey === "internship") return cat.includes("intern");
+      if (filterKey === "hackathon") return cat.includes("hack");
+      if (filterKey === "scholarship") return cat.includes("scholar") || cat.includes("fellow");
+      if (filterKey === "grant") return cat.includes("grant") || cat.includes("startup") || cat.includes("fund");
+      return cat === filterKey;
     }
 
+    /* ================= RENDER PAPER OPPORTUNITY ROWS ================= */
     function renderOpportunities() {
-      updateKPIs();
-      const grid = document.getElementById('resultsGrid');
-      const query = (document.getElementById('searchFilter').value || "").toLowerCase().trim();
-      const sortBy = document.getElementById('sortSelect').value;
+      const list = document.getElementById('resultsList');
+      const hasData = currentOpportunities.length > 0;
 
-      grid.className = viewMode === "list"
-        ? "grid grid-cols-1 gap-3.5"
-        : "grid grid-cols-1 md:grid-cols-2 gap-4";
+      document.getElementById('menuExportBtn').classList.toggle('hidden', !hasData);
+      document.getElementById('menuClearBtn').classList.toggle('hidden', !hasData);
+      updateFilterStyles();
 
-      let filtered = currentOpportunities
+      const filtered = currentOpportunities
         .map((opp, originalIdx) => ({ opp, originalIdx }))
         .filter(({ opp }) => {
-          if (activeFilter === "saved" && !savedTitles.has(opp.title)) return false;
-          if (activeFilter !== "all" && activeFilter !== "saved" && (opp.category || "").toLowerCase() !== activeFilter) return false;
-          if (query) {
-            const hay = `${opp.title} ${opp.organization} ${opp.summary} ${(opp.required_skills || []).join(' ')}`.toLowerCase();
-            if (!hay.includes(query)) return false;
-          }
-          return true;
+          if (activeFilter === "saved") return savedTitles.has(opp.title);
+          return matchesCategory(opp.category, activeFilter);
         });
 
-      if (sortBy === "saved") {
-        filtered.sort((a, b) => (savedTitles.has(b.opp.title) ? 1 : 0) - (savedTitles.has(a.opp.title) ? 1 : 0));
-      } else if (sortBy === "category") {
-        filtered.sort((a, b) => (a.opp.category || "").localeCompare(b.opp.category || ""));
-      }
-
       if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="md:col-span-2 surface rounded-2xl p-10 text-center">
-            <pre class="mono text-[11px] t-cyan mb-2 select-none">[ &gt;&lt;(((º&gt;  NO MATCHING SIGNALS FOUND ]</pre>
-            <p class="display text-sm font-bold t-primary">${currentOpportunities.length ? "No matches for this filter" : "Ready to Discover Live Opportunities"}</p>
-            <p class="text-xs t-muted mt-1">${currentOpportunities.length ? "Try switching back to All or clearing your search box." : "Click Deploy Autonomous Agent on the left to start TinyFish live discovery."}</p>
+        const title = activeFilter === "saved"
+          ? "No saved opportunities yet"
+          : (hasData ? "No opportunities in this category" : "No opportunities loaded yet");
+        const desc = activeFilter === "saved"
+          ? "Click Save on any row to bookmark it here."
+          : (hasData ? "Try selecting All to view every discovered opportunity." : "Enter your skills above and click Find opportunities to start a live search.");
+        list.innerHTML = `
+          <div class="py-16 text-center space-y-1.5">
+            <p class="text-[14px] font-medium text-[#111827]">${title}</p>
+            <p class="text-[13px] text-[#6B7280]">${desc}</p>
           </div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(({ opp, originalIdx }) => {
-        const isTopPick = originalIdx === 0 && viewMode === "grid";
+      list.innerHTML = filtered.map(({ opp, originalIdx }) => {
         const isSaved = savedTitles.has(opp.title);
-        const bd = opp.score_breakdown || { skills: 28, interests: 20, preferences: 10, urgency: 8 };
-        const sPct = Math.min(100, Math.round((bd.skills / 45) * 100));
-        const iPct = Math.min(100, Math.round((bd.interests / 30) * 100));
-        const pPct = Math.min(100, Math.round((bd.preferences / 15) * 100));
+        const subtext = [opp.organization, opp.location || opp.category].filter(Boolean).join(" · ");
 
         return `
-        <article class="spotlight-card fade-up ${isTopPick ? 'top-pick-card md:col-span-2' : 'surface'} rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="space-y-3.5 relative z-10">
-            <div class="flex items-start justify-between gap-3">
-              <div class="space-y-1.5 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${originalIdx === 0
-                    ? `<span class="mono text-[10px] font-bold px-2.5 py-0.5 rounded-full text-white" style="background: linear-gradient(110deg, #0284C7, #7E22CE);">★ #1 TOP AUTONOMOUS PICK</span>`
-                    : `<span class="mono text-[10px] font-semibold px-2 py-0.5 rounded-md surface-elevated t-secondary">#${originalIdx + 1}</span>`}
-                  <span class="mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md border" style="background: rgba(168,85,247,0.12); border-color: rgba(168,85,247,0.28); color: var(--accent-purple);">${escapeHtml(opp.category)}</span>
-                  <span class="mono text-[10px] t-dim hidden sm:inline">${makeAsciiBar(opp.match_score, 6)}</span>
-                </div>
-                <h3 class="display font-bold t-primary ${isTopPick ? 'text-xl' : 'text-base'} leading-snug">${escapeHtml(opp.title)}</h3>
-                <p class="text-xs font-semibold t-cyan">${escapeHtml(opp.organization)}</p>
-              </div>
-
-              <div class="flex items-center gap-2 shrink-0">
-                <button onclick="toggleSave('${escapeJs(opp.title)}')" title="Shortlist opportunity"
-                  class="w-8 h-8 rounded-lg border flex items-center justify-center transition cursor-pointer ${isSaved ? 't-amber' : 'surface-inset t-dim hover:t-amber'}"
-                  style="${isSaved ? 'background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.45);' : ''}">
-                  ${isSaved ? '★' : '☆'}
-                </button>
-                ${buildScoreRing(opp.match_score)}
-              </div>
+        <article class="opp-row py-6 px-2 -mx-2 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 fade-in">
+          <!-- Left: Match % + Title & Org (click to open Action Plan) -->
+          <div onclick="openActionPlan(${originalIdx})" title="Click to generate action plan"
+            class="flex items-start sm:items-center gap-6 min-w-0 flex-1 cursor-pointer group">
+            <span class="display text-[22px] font-bold tracking-[-0.02em] text-[#2446E6] w-14 shrink-0">
+              ${opp.match_score}%
+            </span>
+            <div class="min-w-0 space-y-0.5">
+              <h2 class="text-[15px] font-semibold text-[#111827] group-hover:text-[#2446E6] transition truncate">
+                ${escapeHtml(opp.title)}
+              </h2>
+              <p class="text-[13px] text-[#6B7280] truncate">
+                ${escapeHtml(subtext)}
+              </p>
             </div>
-
-            <p class="text-xs t-secondary leading-relaxed">${escapeHtml(opp.summary || "Live extracted opportunity from verified portal.")}</p>
-
-            <div class="grid grid-cols-1 ${isTopPick || viewMode === 'list' ? 'sm:grid-cols-3' : ''} gap-2.5 text-xs surface-inset rounded-xl p-3">
-              <div class="flex flex-col gap-0.5">
-                <span class="mono text-[10px] uppercase t-dim">Deadline</span>
-                <span class="t-amber font-semibold">${escapeHtml(opp.deadline)}</span>
-              </div>
-              <div class="flex flex-col gap-0.5">
-                <span class="mono text-[10px] uppercase t-dim">Rewards / Stipend</span>
-                <span class="t-green font-semibold">${escapeHtml(opp.rewards)}</span>
-              </div>
-              <div class="flex flex-col gap-0.5">
-                <span class="mono text-[10px] uppercase t-dim">Eligibility</span>
-                <span class="t-primary">${escapeHtml(opp.eligibility)}</span>
-              </div>
-            </div>
-
-            <!-- Transparent Fit Breakdown Bars -->
-            <div class="grid grid-cols-3 gap-2.5 pt-0.5">
-              <div>
-                <div class="flex justify-between mono text-[10px] t-muted mb-1"><span>Skills</span><span class="t-cyan">${sPct}%</span></div>
-                <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--border-subtle);"><div class="h-full rounded-full bg-gradient-to-r from-[#00BFFF] to-[#36BCF7]" style="width:${sPct}%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mono text-[10px] t-muted mb-1"><span>Interests</span><span class="t-purple">${iPct}%</span></div>
-                <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--border-subtle);"><div class="h-full rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-400" style="width:${iPct}%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mono text-[10px] t-muted mb-1"><span>Prefs</span><span class="t-green">${pPct}%</span></div>
-                <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--border-subtle);"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" style="width:${pPct}%"></div></div>
-              </div>
-            </div>
-
-            ${(opp.required_skills || []).length ? `
-              <div class="flex flex-wrap gap-1.5">
-                ${opp.required_skills.slice(0, 6).map(s => {
-                  const isMatched = (opp.matched_skills || []).some(m => m.toLowerCase() === s.toLowerCase());
-                  return isMatched
-                    ? `<span class="mono text-[10px] font-medium px-2 py-0.5 rounded-md border" style="background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.32); color: var(--accent-green);">✓ ${escapeHtml(s)}</span>`
-                    : `<span class="mono text-[10px] px-2 py-0.5 rounded-md surface-inset t-muted">${escapeHtml(s)}</span>`;
-                }).join('')}
-              </div>` : ''}
           </div>
 
-          <div class="relative z-10 flex items-center gap-2.5 pt-3 border-t" style="border-color: var(--border-subtle);">
-            <button onclick="openActionPlan(${originalIdx})"
-              class="flex-1 text-xs py-2.5 px-3 rounded-xl font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5"
-              style="background: rgba(54,188,247,0.10); border-color: rgba(54,188,247,0.35); color: var(--accent-cyan);">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-              Generate Action Plan
-            </button>
-            <a href="${escapeHtml(opp.application_link)}" target="_blank"
-              class="flex-1 text-center text-xs py-2.5 px-3 rounded-xl font-semibold btn-launch">
-              Apply Live ↗
-            </a>
+          <!-- Right: Reward & Deadline + Save & Apply -->
+          <div class="flex items-center justify-between sm:justify-end gap-6 pl-[5rem] sm:pl-0 shrink-0">
+            <div class="text-left sm:text-left min-w-[130px] max-w-[175px]">
+              <div class="text-[13px] font-medium text-[#111827] truncate" title="${escapeHtml(opp.rewards)}">
+                ${escapeHtml(opp.rewards)}
+              </div>
+              <div class="text-[13px] text-[#6B7280] truncate mt-0.5" title="${escapeHtml(opp.deadline)}">
+                ${escapeHtml(opp.deadline)}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button type="button" onclick="toggleSave('${escapeJs(opp.title)}')"
+                class="text-[13px] font-medium px-4 py-2 rounded-lg border transition cursor-pointer ${
+                  isSaved
+                    ? 'bg-[#F3F4F6] border-[#111827] text-[#111827]'
+                    : 'bg-white border-[#E5E7EB] text-[#111827] hover:bg-[#F9FAFB] hover:border-[#D1D5DB]'
+                }">
+                ${isSaved ? 'Saved' : 'Save'}
+              </button>
+              <a href="${escapeHtml(opp.application_link)}" target="_blank"
+                class="paper-btn-blue text-[13px] font-semibold px-4 py-2 rounded-lg">
+                Apply
+              </a>
+            </div>
           </div>
         </article>`;
       }).join('');
     }
 
-    /* ================= ACTION PLAN DRAWER (LOGIC UNCHANGED) ================= */
+    /* ================= ACTION PLAN DRAWER ================= */
     async function openActionPlan(idx) {
       const opp = currentOpportunities[idx];
       if (!opp) return;
 
-      document.getElementById('modalCategory').textContent = opp.category;
-      document.getElementById('modalMatchBadge').textContent = `${opp.match_score}% FIT`;
+      document.getElementById('modalMatchBadge').textContent = `${opp.match_score}% match`;
+      document.getElementById('modalCategory').textContent = opp.category || "Opportunity";
       document.getElementById('modalTitle').textContent = opp.title;
-      document.getElementById('modalOrg').textContent = `${opp.organization}  •  Deadline: ${opp.deadline}`;
-      document.getElementById('modalApplyBtn').href = opp.application_link;
+      document.getElementById('modalOrg').textContent = `${opp.organization} · Deadline: ${opp.deadline}`;
+      document.getElementById('modalApplyBtn').href = opp.application_link || "#";
       document.getElementById('modalBody').innerHTML = `
-        <div class="py-14 text-center space-y-3">
-          <div class="w-7 h-7 mx-auto rounded-full border-2 border-[#36BCF7] border-t-transparent animate-spin"></div>
-          <p class="mono text-xs t-muted">Synthesizing personalized strategy &amp; execution plan...</p>
+        <div class="py-16 text-center space-y-2">
+          <div class="w-5 h-5 mx-auto rounded-full border-2 border-[#2446E6] border-t-transparent animate-spin"></div>
+          <p class="text-xs text-[#6B7280]">Building your personalized action plan...</p>
         </div>`;
       document.getElementById('planModal').classList.remove('hidden');
 
@@ -1261,6 +813,10 @@
             preferences: profile.preferences,
           }),
         });
+        if (res.status === 401) {
+          window.location.href = '/login';
+          return;
+        }
         const data = await res.json();
         plan = data.plan;
         opp.action_plan = plan;
@@ -1269,68 +825,79 @@
 
       currentPlanFilename = `${opp.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}-plan.txt`;
       currentPlanText =
-`╔══════════════════════════════════════════════════════════════╗
-║  OPPORTUNITYX // PERSONALIZED EXECUTION BRIEF                ║
-╚══════════════════════════════════════════════════════════════╝
+`OPPORTUNITYX ACTION PLAN
+------------------------
 Opportunity : ${opp.title}
 Organization: ${opp.organization}
-Match Score : ${opp.match_score}% ${makeAsciiBar(opp.match_score, 10)}
+Match Score : ${opp.match_score}%
 Deadline    : ${opp.deadline}
 Apply Link  : ${opp.application_link}
 
-[ WHY IT FITS ]
+WHY IT FITS
 ${plan.why_it_fits}
 
-[ WINNING POSITIONING ANGLE ]
+POSITIONING ANGLE
 ${plan.positioning_angle}
 
-[ EXECUTION ROADMAP ]
-${(plan.action_steps || []).map((s, i) => `0${i + 1}. ${s.phase}\n    -> ${s.task}`).join('\n')}
+ROADMAP
+${(plan.action_steps || []).map((s, i) => `${i + 1}. ${s.phase} — ${s.task}`).join('\n')}
 
-[ PRE-SUBMISSION CHECKLIST ]
+CHECKLIST
 ${(plan.checklist || []).map(c => `[ ] ${c}`).join('\n')}
 `;
 
       document.getElementById('modalBody').innerHTML = `
-        <div class="rounded-xl p-4 border" style="background: rgba(16,185,129,0.09); border-color: rgba(16,185,129,0.28);">
-          <div class="mono text-[10px] font-bold uppercase tracking-wider t-green mb-1">Why This Fits Your Profile</div>
-          <p class="text-xs t-primary leading-relaxed">${escapeHtml(plan.why_it_fits)}</p>
+        ${opp.summary ? `<p class="text-[13px] text-[#374151] leading-relaxed">${escapeHtml(opp.summary)}</p>` : ''}
+
+        <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] text-xs">
+          <div>
+            <div class="text-[#6B7280]">Reward / Stipend</div>
+            <div class="font-semibold text-[#111827] mt-0.5">${escapeHtml(opp.rewards)}</div>
+          </div>
+          <div>
+            <div class="text-[#6B7280]">Eligibility</div>
+            <div class="font-medium text-[#111827] mt-0.5">${escapeHtml(opp.eligibility)}</div>
+          </div>
         </div>
 
-        <div class="rounded-xl p-4 border" style="background: rgba(168,85,247,0.09); border-color: rgba(168,85,247,0.28);">
-          <div class="mono text-[10px] font-bold uppercase tracking-wider t-purple mb-1">Winning Positioning Angle</div>
-          <p class="text-xs t-primary leading-relaxed">${escapeHtml(plan.positioning_angle)}</p>
+        <div class="rounded-xl p-4 bg-[#F9FAFB] border border-[#E5E7EB] space-y-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Why this fits</div>
+          <p class="text-[13px] text-[#111827] leading-relaxed">${escapeHtml(plan.why_it_fits)}</p>
         </div>
 
-        <div>
-          <div class="mono text-[10px] font-bold uppercase tracking-wider t-cyan mb-2.5">Actionable Execution Roadmap</div>
-          <div class="space-y-2.5">
+        <div class="rounded-xl p-4 border border-[#E5E7EB] space-y-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#2446E6]">Positioning angle</div>
+          <p class="text-[13px] text-[#111827] leading-relaxed">${escapeHtml(plan.positioning_angle)}</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Execution roadmap</div>
+          <div class="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
             ${(plan.action_steps || []).map((step, i) => `
-              <div class="rounded-xl p-3.5 surface-inset flex gap-3">
-                <span class="mono text-[11px] font-bold w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border"
-                  style="background: rgba(54,188,247,0.12); border-color: rgba(54,188,247,0.3); color: var(--accent-cyan);">0${i + 1}</span>
+              <div class="py-3.5 flex gap-3.5">
+                <span class="mono text-xs font-medium text-[#2446E6] shrink-0">0${i + 1}</span>
                 <div>
-                  <div class="font-semibold t-primary text-xs">${escapeHtml(step.phase)}</div>
-                  <div class="t-secondary text-xs mt-1 leading-relaxed">${escapeHtml(step.task)}</div>
+                  <div class="font-semibold text-[#111827] text-xs">${escapeHtml(step.phase)}</div>
+                  <div class="text-[#6B7280] text-xs mt-1 leading-relaxed">${escapeHtml(step.task)}</div>
                 </div>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="mono text-[10px] font-bold uppercase tracking-wider t-muted">Interactive Pre-Submission Checklist</span>
-            <span id="checklistProgressLabel" class="mono text-[10px] font-semibold t-cyan">0 / ${(plan.checklist || []).length} Done</span>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Pre-submission checklist</span>
+            <span id="checklistProgressLabel" class="mono text-[11px] text-[#6B7280]">0 / ${(plan.checklist || []).length}</span>
           </div>
-          <div class="h-1.5 rounded-full overflow-hidden mb-3" style="background: var(--border-subtle);">
-            <div id="checklistProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#00BFFF] to-[#10B981] transition-all duration-300" style="width: 0%;"></div>
+          <div class="h-1.5 rounded-full bg-[#F3F4F6] overflow-hidden">
+            <div id="checklistProgressBar" class="h-full bg-[#2446E6] transition-all duration-300" style="width: 0%;"></div>
           </div>
-          <div class="space-y-2" id="checklistContainer">
+          <div class="space-y-2 pt-1" id="checklistContainer">
             ${(plan.checklist || []).map(c => `
-              <label class="flex items-start gap-2.5 p-2.5 rounded-lg surface-inset cursor-pointer hover:opacity-90 transition">
-                <input type="checkbox" class="mt-0.5 accent-[#36BCF7] plan-chk" onchange="updateChecklistProgress(this)">
-                <span class="text-xs t-primary transition">${escapeHtml(c)}</span>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[#E5E7EB] hover:bg-[#F9FAFB] cursor-pointer transition">
+                <input type="checkbox" class="mt-0.5 accent-[#2446E6] plan-chk" onchange="updateChecklistProgress(this)">
+                <span class="text-xs text-[#111827] transition">${escapeHtml(c)}</span>
               </label>
             `).join('')}
           </div>
@@ -1341,21 +908,17 @@ ${(plan.checklist || []).map(c => `[ ] ${c}`).join('\n')}
     function updateChecklistProgress(checkbox) {
       const span = checkbox.nextElementSibling;
       span.classList.toggle("line-through", checkbox.checked);
-      span.classList.toggle("opacity-50", checkbox.checked);
+      span.classList.toggle("text-[#9CA3AF]", checkbox.checked);
       const boxes = [...document.querySelectorAll("#checklistContainer .plan-chk")];
       const done = boxes.filter(b => b.checked).length;
       const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
       document.getElementById("checklistProgressBar").style.width = `${pct}%`;
-      document.getElementById("checklistProgressLabel").textContent = `${done} / ${boxes.length} Done (${pct}%)`;
-    }
-
-    function closePlanModal() {
-      document.getElementById('planModal').classList.add('hidden');
+      document.getElementById("checklistProgressLabel").textContent = `${done} / ${boxes.length}`;
     }
 
     function copyPlanText() {
       navigator.clipboard.writeText(currentPlanText);
-      showToast("ASCII-formatted action plan copied!");
+      showToast("Plan copied to clipboard");
     }
 
     function downloadPlanFile() {
@@ -1366,23 +929,23 @@ ${(plan.checklist || []).map(c => `[ ] ${c}`).join('\n')}
       a.download = currentPlanFilename;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Downloaded execution plan (.txt)");
+      showToast("Downloaded plan (.txt)");
     }
 
     function exportMarkdownBrief() {
       if (!currentOpportunities.length) return;
-      const md = `# OpportunityX — Live Autonomous Discovery Report\nGenerated: ${new Date().toLocaleString()}\n\n` +
+      const md = `# OpportunityX — Opportunity Brief\nGenerated: ${new Date().toLocaleString()}\n\n` +
         currentOpportunities.map((o, i) =>
-          `## #${i + 1} ${o.title} (${o.match_score}% Match ${makeAsciiBar(o.match_score, 8)})\n- **Organization:** ${o.organization}\n- **Category:** ${o.category}\n- **Deadline:** ${o.deadline}\n- **Rewards:** ${o.rewards}\n- **Eligibility:** ${o.eligibility}\n- **Apply:** ${o.application_link}\n- **Summary:** ${o.summary}\n`
+          `## #${i + 1} ${o.title} (${o.match_score}% match)\n- **Organization:** ${o.organization}\n- **Category:** ${o.category}\n- **Deadline:** ${o.deadline}\n- **Rewards:** ${o.rewards}\n- **Eligibility:** ${o.eligibility}\n- **Apply:** ${o.application_link}\n- **Summary:** ${o.summary}\n`
         ).join('\n');
       const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'opportunityx-live-report.md';
+      a.download = 'opportunityx-brief.md';
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Exported OpportunityX Markdown report!");
+      showToast("Exported Markdown brief");
     }
 
     function escapeHtml(str) {
@@ -1393,7 +956,8 @@ ${(plan.checklist || []).map(c => `[ ] ${c}`).join('\n')}
       return String(str ?? "").replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
-async function loadCurrentUser() {
+    /* ================= AUTH SESSION ================= */
+    async function loadCurrentUser() {
       try {
         const res = await fetch('/api/me');
         if (!res.ok) {
@@ -1401,10 +965,11 @@ async function loadCurrentUser() {
           return;
         }
         const data = await res.json();
-        document.getElementById('userNameLabel').textContent = data.user.name;
-        const chip = document.getElementById('userChip');
-        chip.classList.remove('hidden');
-        chip.classList.add('inline-flex');
+        const fullName = (data.user && data.user.name) ? data.user.name.trim() : "Account";
+        const firstName = fullName.split(/\s+/)[0] || fullName;
+        document.getElementById('userMenuBtn').textContent = firstName;
+        document.getElementById('dropdownUserName').textContent = fullName;
+        document.getElementById('dropdownUserEmail').textContent = (data.user && data.user.email) || "";
       } catch (e) {}
     }
 
@@ -1413,29 +978,20 @@ async function loadCurrentUser() {
       window.location.href = '/login';
     }
 
-    
     /* ================= BOOTSTRAP ================= */
     window.addEventListener('DOMContentLoaded', () => {
       loadCurrentUser();
-      applyTheme(localStorage.getItem(THEME_KEY) || "night");
-      renderSkillTags();
-      setViewMode("grid");
-      startAsciiRadar();
-
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (cached && Array.isArray(cached.opportunities) && cached.opportunities.length) {
           currentOpportunities = cached.opportunities;
           navigatedSites = new Set(cached.sites || []);
-          rebuildCategoryFilters();
           renderOpportunities();
-          completeAllStages();
-          setStatus(`LOADED • ${currentOpportunities.length} LIVE RANKED`, "ready");
         } else {
-          rebuildCategoryFilters();
+          renderOpportunities();
         }
       } catch (e) {
-        rebuildCategoryFilters();
+        renderOpportunities();
       }
     });
   </script>

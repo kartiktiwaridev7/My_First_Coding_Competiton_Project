@@ -15,6 +15,8 @@ from database import (
     create_session,
     get_user_by_session,
     delete_session,
+    get_user_profile,
+    save_user_profile,
 )
 
 load_dotenv()
@@ -37,6 +39,17 @@ class SignupRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: str
     password: str
+
+
+class ProfileUpdateRequest(BaseModel):
+    name: Optional[str] = None
+    birth_date: Optional[str] = None
+    categories: List[str] = ["internship", "hackathon"]
+    skills: str = ""
+    interests: str = ""
+    preferences: str = ""
+    max_sites: int = 2
+    custom_urls: str = ""
 
 
 class DiscoverRequest(BaseModel):
@@ -68,8 +81,14 @@ def _read_html(path: str) -> HTMLResponse:
 # ---------------- PAGE ROUTES ----------------
 @app.get("/")
 async def serve_home(ox_session: Optional[str] = Cookie(default=None)):
-    user = get_user_by_session(ox_session)
-    if not user:
+    if not get_user_by_session(ox_session):
+        return RedirectResponse(url="/login", status_code=302)
+    return _read_html("static/home.html")
+
+
+@app.get("/dashboard")
+async def serve_dashboard(ox_session: Optional[str] = Cookie(default=None)):
+    if not get_user_by_session(ox_session):
         return RedirectResponse(url="/login", status_code=302)
     return _read_html("static/index.html")
 
@@ -88,7 +107,7 @@ async def serve_signup(ox_session: Optional[str] = Cookie(default=None)):
     return _read_html("static/signup.html")
 
 
-# ---------------- AUTH API ROUTES ----------------
+# ---------------- AUTH & PROFILE API ROUTES ----------------
 @app.post("/api/signup")
 async def api_signup(req: SignupRequest):
     if not req.name.strip():
@@ -103,7 +122,6 @@ async def api_signup(req: SignupRequest):
     ok, message = create_user(req.name, req.birth_date, req.email, req.password)
     if not ok:
         raise HTTPException(status_code=400, detail=message)
-
     return {"ok": True, "message": message}
 
 
@@ -122,7 +140,7 @@ async def api_login(req: LoginRequest, response: Response):
         value=token,
         httponly=True,
         samesite="lax",
-        max_age=60 * 60 * 24 * 7,  # 7 days
+        max_age=60 * 60 * 24 * 7,
     )
     return {"ok": True, "user": user}
 
@@ -140,6 +158,38 @@ async def api_me(ox_session: Optional[str] = Cookie(default=None)):
     if not user:
         raise HTTPException(status_code=401, detail="Not logged in")
     return {"user": user}
+
+
+@app.get("/api/profile")
+async def api_get_profile(ox_session: Optional[str] = Cookie(default=None)):
+    user = get_user_by_session(ox_session)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not logged in")
+    profile = get_user_profile(user["id"])
+    return {"user": user, "profile": profile}
+
+
+@app.post("/api/profile")
+async def api_save_profile(
+    req: ProfileUpdateRequest, ox_session: Optional[str] = Cookie(default=None)
+):
+    user = get_user_by_session(ox_session)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not logged in")
+
+    updated_profile = save_user_profile(
+        user_id=user["id"],
+        categories=req.categories,
+        skills=req.skills,
+        interests=req.interests,
+        preferences=req.preferences,
+        max_sites=req.max_sites,
+        custom_urls=req.custom_urls,
+        name=req.name,
+        birth_date=req.birth_date,
+    )
+    refreshed_user = get_user_by_session(ox_session)
+    return {"ok": True, "user": refreshed_user, "profile": updated_profile}
 
 
 # ---------------- OPPORTUNITYX AGENT ROUTES ----------------

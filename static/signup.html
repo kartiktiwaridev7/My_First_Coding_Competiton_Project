@@ -5,163 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign Up — OpportunityX</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-page: #03060E;
-      --bg-surface: rgba(10, 15, 30, 0.88);
-      --bg-inset: #040812;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --text-primary: #F1F5F9;
-      --text-muted: #94A3B8;
-      --accent-cyan: #36BCF7;
-      --grid-dot: rgba(54, 188, 247, 0.08);
-      --ascii-grad: linear-gradient(90deg, #36BCF7 0%, #60A5FA 45%, #C084FC 100%);
-    }
-    body.day-mode {
-      --bg-page: #F4F7FB;
-      --bg-surface: rgba(255, 255, 255, 0.96);
-      --bg-inset: #F8FAFC;
-      --border-subtle: rgba(15, 23, 42, 0.12);
-      --text-primary: #0B1120;
-      --text-muted: #475569;
-      --accent-cyan: #0284C7;
-      --grid-dot: rgba(15, 23, 42, 0.06);
-      --ascii-grad: linear-gradient(90deg, #0284C7 0%, #2563EB 50%, #7E22CE 100%);
-    }
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      background-image:
-        radial-gradient(ellipse 75% 45% at 15% -8%, rgba(0, 191, 255, 0.15), transparent 60%),
-        radial-gradient(ellipse 65% 45% at 88% 0%, rgba(147, 51, 234, 0.14), transparent 58%),
-        radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 26px 26px;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    .display { font-family: 'Space Grotesk', sans-serif; }
-    .mono { font-family: 'Fira Code', monospace; }
-    .surface {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
-    }
-    .ox-input {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .ox-input:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 3px rgba(54, 188, 247, 0.15);
-    }
-    .btn-primary {
-      background: linear-gradient(110deg, #00BFFF 0%, #2563EB 48%, #9333EA 100%);
-      color: #FFFFFF;
-      box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.65);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.96; }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .ascii-grad {
-      background: var(--ascii-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      line-height: 1.1;
-    }
+    body { font-family: 'Inter', sans-serif; background: #F7F3EE; color: #1F1D1B; -webkit-font-smoothing: antialiased; }
+    .display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .ql-input { background: #F7F3EE; border: 1px solid #C9BFB4; color: #1F1D1B; transition: border-color 0.18s ease; }
+    .ql-input:focus { outline: none; border-color: #1F1D1B; background: #FAF7F4; }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-5">
+<body class="min-h-screen flex flex-col lg:flex-row">
 
-  <button type="button" onclick="toggleTheme()" id="themeBtn"
-    class="fixed top-4 right-4 text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer"
-    style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
-    Day Mode
-  </button>
-
-  <div class="w-full max-w-md surface rounded-2xl p-7 space-y-6">
-    <!-- Header -->
-    <div class="text-center space-y-2">
-<pre class="mono ascii-grad text-[7px] font-bold inline-block select-none">  ___  ____  ____   ___  ____ _____ _   _ _   _ ___ _______   ____  __
- / _ \|  _ \|  _ \ / _ \|  _ \_   _| | | | \ | |_ _|_   _\ \ / /\ \/ /
-| | | | |_) | |_) | | | | |_) || | | | | |  \| || |  | |  \ V /  \  /
-| |_| |  __/|  __/| |_| |  _ &lt; | | | |_| | |\  || |  | |   | |   /  \
- \___/|_|   |_|    \___/|_| \_\|_|  \___/|_| \_|___| |_|   |_|  /_/\_\</pre>
-      <h1 class="display text-2xl font-bold tracking-tight">Create Your Account</h1>
-      <p class="text-xs" style="color: var(--text-muted);">Sign up once to access your autonomous opportunity dashboard</p>
+  <!-- Left Minimal Anchor -->
+  <aside class="lg:w-[40%] bg-[#1F1D1B] text-[#F7F3EE] p-8 lg:p-14 flex flex-col justify-between">
+    <span class="display text-lg font-semibold tracking-tight">OpportunityX</span>
+    <div class="my-12 lg:my-0 space-y-3 max-w-sm">
+      <p class="text-xs uppercase tracking-widest text-[#C9BFB4]">Create account</p>
+      <h1 class="display text-3xl lg:text-4xl font-medium leading-tight tracking-tight">
+        Focus on what actually fits.
+      </h1>
+      <p class="text-sm text-[#C9BFB4] leading-relaxed">
+        Sign up once to save your profile, shortlist opportunities, and generate personalized action plans.
+      </p>
     </div>
+    <p class="text-xs text-[#6B625B]">Quiet Linen · Minimal Focus</p>
+  </aside>
 
-    <!-- Alert Box -->
-    <div id="alertBox" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border"></div>
-
-    <!-- Sign-Up Form -->
-    <form id="signupForm" class="space-y-4">
-      <div>
-        <label class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Full Name</label>
-        <input id="nameInput" type="text" required placeholder="e.g. Kartik Tiwari"
-          class="ox-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+  <!-- Right Sign-Up Form -->
+  <main class="flex-1 flex items-center justify-center p-6 sm:p-12">
+    <div class="w-full max-w-sm space-y-7">
+      <div class="space-y-1.5">
+        <h2 class="display text-2xl font-semibold tracking-tight text-[#1F1D1B]">Create your account</h2>
+        <p class="text-sm text-[#6B625B]">All fields are stored securely in your local database.</p>
       </div>
 
-      <div>
-        <label class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Birth Date</label>
-        <input id="dobInput" type="date" required
-          class="ox-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
-      </div>
+      <div id="alertBox" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
 
-      <div>
-        <label class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Email ID</label>
-        <input id="emailInput" type="email" required placeholder="you@example.com"
-          class="ox-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
-      </div>
-
-      <div>
-        <label class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Password (min 6 characters)</label>
-        <div class="relative">
-          <input id="passwordInput" type="password" required minlength="6" placeholder="Create a strong password"
-            class="ox-input w-full rounded-xl px-3.5 py-2.5 pr-14 text-sm" />
-          <button type="button" onclick="togglePassword()" id="togglePwBtn"
-            class="mono text-[11px] absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
-            style="color: var(--accent-cyan);">Show</button>
+      <form id="signupForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Full name</label>
+          <input id="nameInput" type="text" required placeholder="Kartik Tiwari"
+            class="ql-input w-full rounded-xl px-3.5 py-3 text-sm" />
         </div>
-      </div>
 
-      <button id="submitBtn" type="submit"
-        class="btn-primary w-full py-3 rounded-xl font-semibold text-sm cursor-pointer">
-        Create Account &rarr;
-      </button>
-    </form>
+        <div>
+          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Birth date</label>
+          <input id="dobInput" type="date" required
+            class="ql-input w-full rounded-xl px-3.5 py-3 text-sm" />
+        </div>
 
-    <!-- Switch to Login -->
-    <div class="text-center text-xs pt-3 border-t" style="border-color: var(--border-subtle); color: var(--text-muted);">
-      Already have an account?
-      <a href="/login" class="font-semibold hover:underline" style="color: var(--accent-cyan);">Log in here</a>
+        <div>
+          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Email</label>
+          <input id="emailInput" type="email" required placeholder="you@example.com"
+            class="ql-input w-full rounded-xl px-3.5 py-3 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Password (min 6 characters)</label>
+          <div class="relative">
+            <input id="passwordInput" type="password" required minlength="6" placeholder="Create a password"
+              class="ql-input w-full rounded-xl px-3.5 py-3 pr-14 text-sm" />
+            <button type="button" onclick="togglePassword()" id="togglePwBtn"
+              class="text-xs text-[#6B625B] hover:text-[#1F1D1B] absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button id="submitBtn" type="submit"
+          class="w-full py-3.5 rounded-xl bg-[#1F1D1B] hover:bg-[#33302D] text-[#F7F3EE] text-sm font-medium transition cursor-pointer disabled:opacity-50">
+          Create account
+        </button>
+      </form>
+
+      <p class="text-xs text-[#6B625B] pt-4 border-t border-[#E6DED4]">
+        Already have an account?
+        <a href="/login" class="text-[#1F1D1B] font-medium underline underline-offset-4">Log in</a>
+      </p>
     </div>
-  </div>
+  </main>
 
   <script>
-    const THEME_KEY = "opportunityx_theme_v2";
-    function applyTheme(mode) {
-      const isDay = mode === "day";
-      document.body.classList.toggle("day-mode", isDay);
-      document.getElementById("themeBtn").textContent = isDay ? "Night Mode" : "Day Mode";
-      localStorage.setItem(THEME_KEY, isDay ? "day" : "night");
-    }
-    function toggleTheme() {
-      applyTheme(document.body.classList.contains("day-mode") ? "night" : "day");
-    }
-    applyTheme(localStorage.getItem(THEME_KEY) || "night");
-
     function togglePassword() {
       const input = document.getElementById("passwordInput");
       const btn = document.getElementById("togglePwBtn");
-      const isHidden = input.type === "password";
-      input.type = isHidden ? "text" : "password";
-      btn.textContent = isHidden ? "Hide" : "Show";
+      const hidden = input.type === "password";
+      input.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "Hide" : "Show";
     }
 
     function showAlert(msg, type = "error") {
@@ -169,13 +98,13 @@
       box.textContent = msg;
       box.classList.remove("hidden");
       if (type === "success") {
-        box.style.background = "rgba(16, 185, 129, 0.12)";
-        box.style.borderColor = "rgba(16, 185, 129, 0.35)";
-        box.style.color = "#10B981";
+        box.style.background = "#E6DED4";
+        box.style.borderColor = "#C9BFB4";
+        box.style.color = "#1F1D1B";
       } else {
-        box.style.background = "rgba(244, 63, 94, 0.12)";
-        box.style.borderColor = "rgba(244, 63, 94, 0.35)";
-        box.style.color = "#FB7185";
+        box.style.background = "#FAF0EE";
+        box.style.borderColor = "#C9BFB4";
+        box.style.color = "#7F1D1D";
       }
     }
 
@@ -188,10 +117,8 @@
         email: document.getElementById("emailInput").value.trim(),
         password: document.getElementById("passwordInput").value,
       };
-
       btn.disabled = true;
-      btn.textContent = "Saving to Database...";
-
+      btn.textContent = "Creating account...";
       try {
         const res = await fetch("/api/signup", {
           method: "POST",
@@ -200,19 +127,19 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          showAlert(data.detail || "Sign up failed. Please try again.");
+          showAlert(data.detail || "Sign up failed.");
           btn.disabled = false;
-          btn.textContent = "Create Account \u2192";
+          btn.textContent = "Create account";
           return;
         }
-        showAlert("Account created! Redirecting to login...", "success");
+        showAlert("Account created. Redirecting to login...", "success");
         setTimeout(() => {
           window.location.href = `/login?registered=1&email=${encodeURIComponent(payload.email)}`;
-        }, 700);
+        }, 650);
       } catch (err) {
         showAlert("Server connection error. Make sure FastAPI is running.");
         btn.disabled = false;
-        btn.textContent = "Create Account \u2192";
+        btn.textContent = "Create account";
       }
     });
   </script>
