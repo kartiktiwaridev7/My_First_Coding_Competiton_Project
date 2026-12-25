@@ -9,60 +9,96 @@
   <style>
     body { font-family: 'Inter', sans-serif; background: #F7F3EE; color: #1F1D1B; -webkit-font-smoothing: antialiased; }
     .display { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .ql-input { background: #F7F3EE; border: 1px solid #C9BFB4; color: #1F1D1B; transition: border-color 0.18s ease; }
+    .ql-input { background: #F7F3EE; border: 1px solid #C9BFB4; color: #1F1D1B; box-shadow: inset 0 2px 4px rgba(31,29,27,.07); transition: border-color .18s ease; }
     .ql-input:focus { outline: none; border-color: #1F1D1B; background: #FAF7F4; }
+
+    .card { background: #FAF7F4; border-radius: 24px; box-shadow: 0 7px 0 -1px #E6DED4, 0 14px 0 -6px #DDD3C7, 0 34px 54px -24px rgba(31,29,27,.35); }
+    .press { box-shadow: 0 5px 0 #000; transition: transform .1s, box-shadow .1s, background-color .2s; }
+    .press:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+
+    /* Character */
+    .stage { perspective: 700px; width: 190px; height: 190px; position: relative; }
+    .buddy { position: absolute; inset: 0 10px 20px; transform-style: preserve-3d; transition: transform .25s ease-out; }
+    .float { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: float 4s ease-in-out infinite; }
+    .head { position: absolute; inset: 0; border-radius: 46% 46% 44% 44%;
+      background: radial-gradient(circle at 32% 26%, #FFFDF9, #E6DED4 45%, #A99C8E);
+      box-shadow: inset -10px -14px 26px rgba(31,29,27,.2); }
+    .face { position: absolute; inset: 48px 24px auto; height: 70px; border-radius: 34px; background: #2B2825;
+      transform: translateZ(22px); display: flex; justify-content: center; align-items: center; gap: 30px; }
+    .eye { width: 14px; height: 20px; border-radius: 10px; background: #FFF4E2; box-shadow: 0 0 10px #FFD9A0;
+      translate: var(--ex, 0px) var(--ey, 0px); animation: blink 4.5s infinite; transition: height .2s; }
+    .hand { position: absolute; width: 48px; height: 48px; border-radius: 50%; top: 150px;
+      background: radial-gradient(circle at 35% 30%, #FFFDF9, #C9BFB4 70%, #A99C8E);
+      box-shadow: 0 8px 14px rgba(0,0,0,.35); transform: translateZ(48px);
+      transition: top .35s cubic-bezier(.3,1.5,.5,1), left .35s, right .35s; }
+    .hand.l { left: -6px; } .hand.r { right: -6px; }
+    .shadow { position: absolute; bottom: 0; left: 40px; right: 40px; height: 14px; border-radius: 50%;
+      background: #000; filter: blur(8px); opacity: .5; animation: shade 4s ease-in-out infinite; }
+
+    .cover .hand, .peek .hand.l { top: 59px; }
+    .cover .hand.l, .peek .hand.l { left: 34px; }
+    .cover .hand.r { right: 34px; }
+    .happy .eye { height: 8px; animation: none; border-radius: 10px 10px 2px 2px; }
+    .happy .float { animation: jump .5s ease 2; }
+    .nope .float { animation: nope .5s ease; }
+
+    @keyframes float { 50% { translate: 0 -10px; } }
+    @keyframes shade { 50% { scale: .8; opacity: .3; } }
+    @keyframes blink { 0%, 94%, 100% { scale: 1; } 97% { scale: 1 .1; } }
+    @keyframes jump { 50% { translate: 0 -22px; } }
+    @keyframes nope { 20%, 60% { translate: -14px 0; rotate: -6deg; } 40%, 80% { translate: 14px 0; rotate: 6deg; } }
+    @media (prefers-reduced-motion: reduce) { .float, .shadow, .eye { animation: none !important; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- Left Minimal Anchor -->
-  <aside class="lg:w-[40%] bg-[#1F1D1B] text-[#F7F3EE] p-8 lg:p-14 flex flex-col justify-between">
-    <span class="display text-lg font-semibold tracking-tight">OpportunityX</span>
-    <div class="my-12 lg:my-0 space-y-3 max-w-sm">
-      <p class="text-xs uppercase tracking-widest text-[#C9BFB4]">Autonomous discovery</p>
-      <h1 class="display text-3xl lg:text-4xl font-medium leading-tight tracking-tight">
-        One clear next step, not eight.
-      </h1>
-      <p class="text-sm text-[#C9BFB4] leading-relaxed">
-        Live internships, hackathons, scholarships, and grants—ranked cleanly against your skills.
-      </p>
+  <aside class="lg:w-[42%] bg-[#1F1D1B] text-[#F7F3EE] p-8 lg:p-14 flex flex-col justify-between items-center gap-8">
+    <span class="display text-lg font-semibold tracking-tight self-start">OpportunityX</span>
+
+    <div id="stage" class="stage" aria-hidden="true">
+      <div id="buddy" class="buddy">
+        <div class="float">
+          <div class="head"></div>
+          <div class="face"><i class="eye"></i><i class="eye"></i></div>
+          <div class="hand l"></div>
+          <div class="hand r"></div>
+        </div>
+      </div>
+      <div class="shadow"></div>
     </div>
-    <p class="text-xs text-[#6B625B]">Quiet Linen · Minimal Focus</p>
+
+    <div class="space-y-3 max-w-sm text-center">
+      <h1 class="display text-3xl lg:text-4xl font-medium leading-tight tracking-tight">One clear next step, not eight.</h1>
+      <p class="text-sm text-[#C9BFB4] leading-relaxed">Live internships, hackathons, scholarships, and grants, ranked against your skills.</p>
+    </div>
   </aside>
 
-  <!-- Right Login Form -->
   <main class="flex-1 flex items-center justify-center p-6 sm:p-12">
-    <div class="w-full max-w-sm space-y-7">
+    <div class="card w-full max-w-sm p-8 space-y-7">
       <div class="space-y-1.5">
-        <h2 class="display text-2xl font-semibold tracking-tight text-[#1F1D1B]">Welcome back</h2>
+        <h2 class="display text-2xl font-semibold tracking-tight">Welcome back</h2>
         <p class="text-sm text-[#6B625B]">Enter your email and password to continue.</p>
       </div>
 
-      <div id="alertBox" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
+      <div id="alertBox" role="alert" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
 
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Email</label>
-          <input id="emailInput" type="email" required placeholder="you@example.com"
+          <label for="emailInput" class="block text-xs font-medium text-[#6B625B] mb-1.5">Email</label>
+          <input id="emailInput" type="email" required autocomplete="email" placeholder="you@example.com"
             class="ql-input w-full rounded-xl px-3.5 py-3 text-sm" />
         </div>
-
         <div>
-          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Password</label>
+          <label for="passwordInput" class="block text-xs font-medium text-[#6B625B] mb-1.5">Password</label>
           <div class="relative">
-            <input id="passwordInput" type="password" required placeholder="Enter your password"
+            <input id="passwordInput" type="password" required autocomplete="current-password" placeholder="Enter your password"
               class="ql-input w-full rounded-xl px-3.5 py-3 pr-14 text-sm" />
             <button type="button" onclick="togglePassword()" id="togglePwBtn"
-              class="text-xs text-[#6B625B] hover:text-[#1F1D1B] absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer">
-              Show
-            </button>
+              class="text-xs text-[#6B625B] hover:text-[#1F1D1B] absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer">Show</button>
           </div>
         </div>
-
         <button id="submitBtn" type="submit"
-          class="w-full py-3.5 rounded-xl bg-[#1F1D1B] hover:bg-[#33302D] text-[#F7F3EE] text-sm font-medium transition cursor-pointer disabled:opacity-50">
-          Log in
-        </button>
+          class="press w-full py-3.5 rounded-xl bg-[#1F1D1B] hover:bg-[#33302D] text-[#F7F3EE] text-sm font-medium cursor-pointer disabled:opacity-50">Log in</button>
       </form>
 
       <p class="text-xs text-[#6B625B] pt-4 border-t border-[#E6DED4]">
@@ -73,12 +109,53 @@
   </main>
 
   <script>
-    function togglePassword() {
-      const input = document.getElementById("passwordInput");
+    /* ===== Character (visual only) ===== */
+    const stage = document.getElementById("stage");
+    const buddy = document.getElementById("buddy");
+    const emailEl = document.getElementById("emailInput");
+    const pwEl = document.getElementById("passwordInput");
+
+    function look(x, y) {
+      stage.style.setProperty("--ex", `${x * 9}px`);
+      stage.style.setProperty("--ey", `${y * 6}px`);
+      buddy.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 14}deg)`;
+    }
+    function updatePose() {
+      const onPassword = [pwEl, document.getElementById("togglePwBtn")].includes(document.activeElement);
+      stage.classList.toggle("cover", onPassword && pwEl.type === "password");
+      stage.classList.toggle("peek", onPassword && pwEl.type === "text");
+      if (onPassword) look(0, 0);
+      else if (document.activeElement === emailEl) look(Math.min(emailEl.value.length / 24, 1) * 1.4 - 0.7, 0.9);
+    }
+    function react(mood) {
+      stage.classList.remove("cover", "peek", "happy", "nope");
+      void stage.offsetWidth;
+      stage.classList.add(mood);
+    }
+    document.addEventListener("focusin", updatePose);
+    document.addEventListener("focusout", () => setTimeout(updatePose));
+    emailEl.addEventListener("input", updatePose);
+    document.addEventListener("pointermove", (e) => {
+      if ([emailEl, pwEl].includes(document.activeElement)) return;
+      const r = stage.getBoundingClientRect();
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+      look(clamp((e.clientX - r.left - r.width / 2) / 350), clamp((e.clientY - r.top - r.height / 2) / 350));
+    });
+
+    /* ===== Login logic ===== */
+    /* ===== Login logic ===== */
+    function setPasswordVisibility(visible) {
       const btn = document.getElementById("togglePwBtn");
-      const hidden = input.type === "password";
-      input.type = hidden ? "text" : "password";
-      btn.textContent = hidden ? "Hide" : "Show";
+      pwEl.type = visible ? "text" : "password";
+      btn.textContent = visible ? "Hide" : "Show";
+      btn.setAttribute("aria-pressed", String(visible));
+    }
+
+    function togglePassword() {
+      const makeVisible = pwEl.type === "password";
+      setPasswordVisibility(makeVisible);
+      document.getElementById("togglePwBtn").focus();
+      updatePose();
     }
 
     function showAlert(msg, type = "error") {
@@ -93,6 +170,7 @@
         box.style.background = "#FAF0EE";
         box.style.borderColor = "#C9BFB4";
         box.style.color = "#7F1D1D";
+        react("nope");
       }
     }
 
@@ -101,33 +179,52 @@
       showAlert("Account created. Enter your email and password to log in.", "success");
     }
     if (params.get("email")) {
-      document.getElementById("emailInput").value = params.get("email");
+      emailEl.value = params.get("email");
+    }
+    // Strip query params so email isn't left sitting in the address bar
+    if (window.location.search) {
+      window.history.replaceState({}, "", "/login");
     }
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
+      setPasswordVisibility(false);
       btn.disabled = true;
       btn.textContent = "Checking...";
+      stage.classList.remove("nope");
+
       try {
         const res = await fetch("/api/login", {
           method: "POST",
+          credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            email: document.getElementById("emailInput").value.trim(),
-            password: document.getElementById("passwordInput").value,
+            email: emailEl.value.trim(),
+            password: pwEl.value,
           }),
         });
-        const data = await res.json();
+
+        let data = {};
+        const contentType = res.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+          data = await res.json();
+        }
+
         if (!res.ok) {
-          showAlert(data.detail || "Invalid email or password.");
+          const fallback = res.status === 429
+            ? "Too many login attempts. Please wait a minute and try again."
+            : "Invalid email or password.";
+          showAlert(data.detail || fallback);
           btn.disabled = false;
           btn.textContent = "Log in";
           return;
         }
-        window.location.href = "/";
+
+        react("happy");
+        setTimeout(() => { window.location.href = "/"; }, 900);
       } catch (err) {
-        showAlert("Server connection error. Make sure FastAPI is running.");
+        showAlert("Unable to reach the server right now. Please try again.");
         btn.disabled = false;
         btn.textContent = "Log in";
       }
