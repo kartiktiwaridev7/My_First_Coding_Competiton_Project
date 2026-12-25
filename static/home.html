@@ -31,7 +31,6 @@
     .display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
     .mono { font-family: 'IBM Plex Mono', monospace; }
 
-    /* Soft Elevated Floating Cards */
     .float-card {
       background: var(--surface-white);
       border: 1px solid rgba(255, 255, 255, 0.9);
@@ -46,12 +45,8 @@
         0 10px 24px -8px rgba(17, 19, 26, 0.07);
     }
 
-    .float-a {
-      animation: floatA 6.5s ease-in-out infinite;
-    }
-    .float-b {
-      animation: floatB 7.4s ease-in-out infinite;
-    }
+    .float-a { animation: floatA 6.5s ease-in-out infinite; }
+    .float-b { animation: floatB 7.4s ease-in-out infinite; }
     @keyframes floatA {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
@@ -61,7 +56,6 @@
       50% { transform: translateY(10px); }
     }
 
-    /* Animated Rotating Blue Word (Vertical Roll) */
     .word-stage {
       position: relative;
       display: inline-flex;
@@ -72,7 +66,6 @@
       min-width: 100%;
       vertical-align: bottom;
     }
-
     .rolling-word {
       display: inline-block;
       color: var(--accent-blue);
@@ -91,7 +84,6 @@
       transition: none;
     }
 
-    /* Entrance & Scroll Reveals */
     .reveal-up {
       opacity: 0;
       transform: translateY(14px);
@@ -115,7 +107,52 @@
       transform: translateY(0);
     }
 
-    /* Buttons & Form Controls */
+    .panel-reveal {
+      animation: panelSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes panelSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Resume Dropzone */
+    .dropzone {
+      background-color: #F8FAFF;
+      border: 1.5px dashed #C7D2EC;
+      transition: all 0.2s ease;
+    }
+    .dropzone:hover, .dropzone.drag-active {
+      background-color: #EFF4FF;
+      border-color: var(--accent-blue);
+    }
+
+    /* Subtle Auto-Fill Flash */
+    .field-detected {
+      animation: fieldPulse 1.6s ease;
+    }
+    @keyframes fieldPulse {
+      0% { background-color: rgba(34, 68, 235, 0.12); border-color: #2244EB; }
+      100% { background-color: #F8FAFF; border-color: #E5E9F4; }
+    }
+
+    /* Scanning Progress Bar */
+    .scan-bar {
+      position: relative;
+      overflow: hidden;
+    }
+    .scan-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, #2244EB, transparent);
+      animation: scanMove 1.1s ease-in-out infinite;
+    }
+    @keyframes scanMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+
     .btn-blue-pill {
       background-color: var(--accent-blue);
       color: #FFFFFF;
@@ -127,10 +164,7 @@
       transform: translateY(-1px);
       box-shadow: 0 16px 30px -10px rgba(34, 68, 235, 0.65);
     }
-    .btn-blue-pill:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .btn-blue-pill:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-outline-pill {
       background-color: transparent;
@@ -138,9 +172,7 @@
       color: var(--ink-primary);
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
-    .btn-outline-pill:hover {
-      background-color: rgba(255, 255, 255, 0.85);
-    }
+    .btn-outline-pill:hover { background-color: rgba(255, 255, 255, 0.85); }
 
     .btn-soft-pill {
       background-color: #FFFFFF;
@@ -182,9 +214,7 @@
       box-shadow: 0 0 0 3px rgba(34, 68, 235, 0.10);
     }
 
-    .scroll-arrow {
-      animation: gentleBob 2.2s ease-in-out infinite;
-    }
+    .scroll-arrow { animation: gentleBob 2.2s ease-in-out infinite; }
     @keyframes gentleBob {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(4px); }
@@ -199,7 +229,18 @@
       OpportunityX
     </a>
 
-    <!-- Pill User Account Dropdown (Matches Mockup) -->
+
+<div class="flex items-center gap-3">
+   <a href="/about"
+     class="btn-soft-pill rounded-full px-5 py-2 text-[14px] font-medium">
+     About Developer
+   </a>
+
+   <div class="relative" id="userMenuWrapper">
+   </div>
+
+
+
     <div class="relative" id="userMenuWrapper">
       <button id="userMenuBtn" type="button" onclick="toggleUserMenu()"
         class="btn-outline-pill rounded-full px-6 py-2 text-[14px] font-medium cursor-pointer">
@@ -213,7 +254,7 @@
           <div id="dropdownUserEmail" class="text-[11px] text-[#5B6170] truncate mt-0.5"></div>
         </div>
         <a href="#edit-profile" onclick="closeUserMenu()" class="block px-4 py-2 text-[13px] text-[#374151] hover:bg-[#F4F7FF]">
-          Edit profile
+          Upload resume / Edit profile
         </a>
         <a href="/dashboard" class="block px-4 py-2 text-[13px] text-[#374151] hover:bg-[#F4F7FF]">
           Open matches dashboard
@@ -231,21 +272,21 @@
   <!-- ================= HERO SECTION WITH FLOATING CARDS ================= -->
   <section class="relative max-w-[1240px] mx-auto px-6 sm:px-12 min-h-[calc(100vh-88px)] flex flex-col items-center justify-center py-16">
 
-    <!-- Floating Card 1: Top-Right (Desktop) -->
+    <!-- Floating Card 1: Top-Right -->
     <button type="button" onclick="focusStreamFromCard('scholarship')"
       class="float-card float-a hidden lg:block text-left rounded-2xl px-6 py-5 w-[245px] absolute top-[18%] right-8 xl:right-12 cursor-pointer">
       <div class="display text-[16px] font-bold text-[#11131A] tracking-[-0.01em]">Scholarships</div>
       <div class="text-[14px] text-[#5B6170] mt-1">For students</div>
     </button>
 
-    <!-- Floating Card 2: Bottom-Left (Desktop) -->
+    <!-- Floating Card 2: Bottom-Left -->
     <button type="button" onclick="focusStreamFromCard('hackathon')"
       class="float-card float-b hidden lg:block text-left rounded-2xl px-6 py-5 w-[245px] absolute bottom-[16%] left-8 xl:left-12 cursor-pointer">
       <div class="display text-[16px] font-bold text-[#11131A] tracking-[-0.01em]">Hackathons</div>
       <div class="text-[14px] text-[#5B6170] mt-1">Cash prizes</div>
     </button>
 
-    <!-- Centered Minimal Hero Copy -->
+    <!-- Centered Hero Copy -->
     <div class="text-center max-w-2xl mx-auto relative z-10">
       <p class="reveal-up delay-1 text-[15px] sm:text-[16px] font-medium text-[#11131A]/85 mb-5">
         Matched to your skills
@@ -270,13 +311,13 @@
 
         <a href="#edit-profile"
           class="text-[13px] font-medium text-[#5B6170] hover:text-[#11131A] transition inline-flex items-center gap-1.5 mt-1">
-          <span>Edit your profile &amp; search criteria</span>
+          <span>Upload resume to auto-fill your profile</span>
           <span class="scroll-arrow inline-block">&darr;</span>
         </a>
       </div>
     </div>
 
-    <!-- Floating Cards Row for Mobile / Tablet Viewports -->
+    <!-- Mobile / Tablet Floating Cards -->
     <div class="grid grid-cols-2 gap-4 w-full max-w-md mt-12 lg:hidden reveal-up delay-4">
       <button type="button" onclick="focusStreamFromCard('hackathon')"
         class="float-card rounded-2xl px-5 py-4 text-left cursor-pointer">
@@ -291,9 +332,72 @@
     </div>
   </section>
 
-  <!-- ================= DOWNSIDE: MATCHING FLOATING EDIT PROFILE CARD ================= -->
+  <!-- ================= DOWNSIDE: STEP 1 RESUME UPLOAD -> STEP 2 EDIT PROFILE BOX ================= -->
   <section id="edit-profile" class="max-w-[900px] mx-auto px-6 sm:px-8 pb-24 pt-6 scroll-mt-8 scroll-reveal">
-    <div class="float-card rounded-[28px] p-7 sm:p-10">
+
+    <!-- STEP 1: STRICT PDF / WORD RESUME UPLOAD CARD -->
+    <div id="resumeUploadCard" class="float-card rounded-[28px] p-7 sm:p-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E9F4]">
+        <div>
+          <span class="text-[12px] font-semibold uppercase tracking-wider text-[#2244EB]">Step 1 · Smart Resume Scan</span>
+          <h2 class="display text-[26px] font-bold tracking-[-0.025em] text-[#11131A] mt-1">
+            Upload your resume first
+          </h2>
+          <p class="text-[14px] text-[#5B6170] mt-1">
+            We automatically detect your name, email ID, date of birth, and skill set—then open your profile box to review or edit.
+          </p>
+        </div>
+        <span class="text-[12px] font-medium text-[#2244EB] bg-[#EFF4FF] px-3.5 py-1.5 rounded-full shrink-0">
+          PDF or Word (.docx) only
+        </span>
+      </div>
+
+      <!-- Inline Validation Error -->
+      <div id="uploadErrorBox" class="hidden mt-5 rounded-xl px-4 py-3 text-[13px] font-medium bg-rose-50 border border-rose-200 text-rose-700"></div>
+
+      <!-- Drag & Drop / File Picker -->
+      <div id="resumeDropzone"
+        onclick="document.getElementById('resumeFileInput').click()"
+        class="dropzone mt-6 rounded-2xl px-6 py-12 text-center cursor-pointer flex flex-col items-center justify-center gap-3">
+
+        <input id="resumeFileInput" type="file"
+          accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          class="hidden" />
+
+        <div class="w-12 h-12 rounded-2xl bg-white border border-[#E5E9F4] shadow-sm flex items-center justify-center text-[#2244EB]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16.5v1.25A2.25 2.25 0 0 0 6.25 20h11.5A2.25 2.25 0 0 0 20 17.75V16.5" />
+          </svg>
+        </div>
+
+        <div class="space-y-1">
+          <p class="display text-[16px] font-semibold text-[#11131A]">
+            Drop your resume here, or <span class="text-[#2244EB] underline underline-offset-4">browse file</span>
+          </p>
+          <p class="text-[13px] text-[#5B6170]">
+            Accepted formats: <span class="font-medium text-[#11131A]">.pdf</span> and <span class="font-medium text-[#11131A]">.docx</span> (Word) · Max 5 MB
+          </p>
+        </div>
+
+        <!-- Scanning Loader (visible while parsing) -->
+        <div id="parsingState" class="hidden w-full max-w-xs mt-3 space-y-2">
+          <div class="scan-bar h-1.5 w-full rounded-full bg-[#DCE4FA]"></div>
+          <p id="parsingLabel" class="text-[12px] font-medium text-[#2244EB]">Reading resume &amp; extracting details...</p>
+        </div>
+      </div>
+
+      <!-- Quiet Manual Fallback Link -->
+      <div class="mt-6 pt-5 border-t border-[#E5E9F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[#5B6170]">
+        <span>Other formats (images, .txt, .zip, legacy .doc) are blocked automatically.</span>
+        <button type="button" onclick="openProfileBox(false)"
+          class="text-[#11131A] font-medium hover:text-[#2244EB] underline underline-offset-4 transition cursor-pointer shrink-0">
+          Skip &amp; edit profile manually &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: EXACT "EDIT YOUR MATCH PROFILE" BOX (OPENS AFTER RESUME PARSE) -->
+    <div id="profileEditorCard" class="hidden float-card rounded-[28px] p-7 sm:p-10 panel-reveal">
 
       <!-- Card Header -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E9F4]">
@@ -306,14 +410,32 @@
             Update your details, skills, or streams. Click <span class="text-[#11131A] font-medium">Save &amp; search</span> to launch live results.
           </p>
         </div>
-        <span id="savedStatusBadge" class="text-[12px] font-medium text-[#5B6170] bg-[#F4F7FF] px-3.5 py-1.5 rounded-full shrink-0">
-          Synced with database
-        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="showResumeUploadCard()"
+            class="btn-soft-pill text-[12px] font-medium px-3.5 py-1.5 rounded-full cursor-pointer">
+            Upload another resume
+          </button>
+          <span id="savedStatusBadge" class="text-[12px] font-medium text-[#5B6170] bg-[#F4F7FF] px-3.5 py-1.5 rounded-full">
+            Synced with database
+          </span>
+        </div>
       </div>
+
+      <!-- Resume Extraction Summary Banner -->
+      <div id="resumeSummaryBanner" class="hidden mt-5 rounded-2xl px-4 py-3.5 bg-[#EFF4FF] border border-[#D4E0FF] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px]">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-[#2244EB] shrink-0"></span>
+          <span id="resumeSummaryText" class="text-[#11131A] font-medium truncate"></span>
+        </div>
+        <span id="resumeSummaryNote" class="text-[12px] text-[#5B6170] shrink-0">Review or edit any field below</span>
+      </div>
+
+      <!-- Form Error Box -->
+      <div id="profileErrorBox" class="hidden mt-4 rounded-xl px-4 py-3 text-[13px] font-medium bg-rose-50 border border-rose-200 text-rose-700"></div>
 
       <form id="profileForm" class="pt-7 space-y-7">
 
-        <!-- 1. Personal User Data -->
+        <!-- 1. Account Details (All editable after resume auto-detection) -->
         <div class="space-y-3">
           <div class="text-[12px] font-semibold uppercase tracking-wider text-[#5B6170]">Account details</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -329,15 +451,15 @@
             </div>
             <div>
               <label class="block text-xs font-medium text-[#5B6170] mb-1.5">Email ID</label>
-              <input id="emailDisplay" type="email" disabled
-                class="w-full rounded-xl px-4 py-2.5 text-sm bg-[#F4F7FF]/70 border border-[#E5E9F4] text-[#5B6170] cursor-not-allowed" />
+              <input id="emailInput" type="email" required placeholder="you@example.com"
+                class="clean-input w-full rounded-xl px-4 py-2.5 text-sm" />
             </div>
           </div>
         </div>
 
         <div class="border-t border-[#E5E9F4]"></div>
 
-        <!-- 2. Presets & Opportunity Streams -->
+        <!-- 2. Quick Presets & Opportunity Streams -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2.5">
             <span class="block text-xs font-medium text-[#5B6170]">Quick presets</span>
@@ -438,45 +560,191 @@
     const PROFILE_CACHE_KEY = "opportunityx_profile_v1";
 
     /* ================= ANIMATED BLUE ROLLING TEXT ================= */
-    const HERO_WORDS = [
-      "internship.",
-      "hackathon.",
-      "grant.",
-      "scholarship.",
-      "startup."
-    ];
+    const HERO_WORDS = ["internship.", "hackathon.", "grant.", "scholarship.", "startup."];
     let wordIdx = 0;
 
     function startWordRotation() {
       const el = document.getElementById("rotatingWord");
       if (!el) return;
-
       setInterval(() => {
         if (document.hidden) return;
         el.classList.add("exit-up");
-
         setTimeout(() => {
           wordIdx = (wordIdx + 1) % HERO_WORDS.length;
           el.textContent = HERO_WORDS[wordIdx];
           el.classList.remove("exit-up");
           el.classList.add("enter-from-below");
-
-          // Force reflow so browser registers the starting offset before sliding up
           void el.offsetWidth;
           el.classList.remove("enter-from-below");
         }, 380);
       }, 2400);
     }
 
-    /* ================= FLOATING CARD CLICK INTERACTION ================= */
-    function focusStreamFromCard(catKey) {
-      const pill = document.querySelector(`#categoryGroup .filter-pill[data-cat="${catKey}"]`);
-      if (pill && !pill.classList.contains("active")) {
-        pill.classList.add("active");
+    /* ================= STEP 1 <-> STEP 2 TRANSITIONS ================= */
+    function openProfileBox(fromResume = false) {
+      document.getElementById("resumeUploadCard").classList.add("hidden");
+      const editor = document.getElementById("profileEditorCard");
+      editor.classList.remove("hidden");
+      if (!fromResume) {
+        document.getElementById("resumeSummaryBanner").classList.add("hidden");
       }
       document.getElementById("edit-profile").scrollIntoView({ behavior: "smooth" });
-      showToast(`Selected ${catKey}s — click Save & search to run`);
     }
+
+    function showResumeUploadCard() {
+      document.getElementById("profileEditorCard").classList.add("hidden");
+      document.getElementById("resumeUploadCard").classList.remove("hidden");
+      document.getElementById("uploadErrorBox").classList.add("hidden");
+      document.getElementById("resumeFileInput").value = "";
+    }
+
+    function focusStreamFromCard(catKey) {
+      const pill = document.querySelector(`#categoryGroup .filter-pill[data-cat="${catKey}"]`);
+      if (pill && !pill.classList.contains("active")) pill.classList.add("active");
+      document.getElementById("edit-profile").scrollIntoView({ behavior: "smooth" });
+      showToast(`Selected ${catKey}s — upload resume or edit below`);
+    }
+
+    /* ================= RESUME UPLOAD & STRICT FORMAT VALIDATION ================= */
+    function showUploadError(msg) {
+      const box = document.getElementById("uploadErrorBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function flashDetectedField(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("field-detected");
+      void el.offsetWidth;
+      el.classList.add("field-detected");
+    }
+
+    function isAllowedResumeFile(file) {
+      const name = (file.name || "").toLowerCase();
+      if (name.endsWith(".doc")) {
+        return { ok: false, error: "Legacy .doc files are not supported. Please save your resume as .docx (Word) or .pdf." };
+      }
+      if (!name.endsWith(".pdf") && !name.endsWith(".docx")) {
+        return { ok: false, error: "Invalid file format. Only PDF (.pdf) and Word (.docx) resumes are accepted." };
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        return { ok: false, error: "File exceeds the 5 MB limit. Please upload a smaller PDF or .docx file." };
+      }
+      return { ok: true };
+    }
+
+    async function handleResumeFile(file) {
+      if (!file) return;
+      const errBox = document.getElementById("uploadErrorBox");
+      errBox.classList.add("hidden");
+
+      const check = isAllowedResumeFile(file);
+      if (!check.ok) {
+        showUploadError(check.error);
+        document.getElementById("resumeFileInput").value = "";
+        return;
+      }
+
+      const parsingState = document.getElementById("parsingState");
+      const parsingLabel = document.getElementById("parsingLabel");
+      parsingState.classList.remove("hidden");
+      parsingLabel.textContent = `Scanning "${file.name}" for name, email, DOB & skills...`;
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      try {
+        const res = await fetch("/api/parse-resume", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+
+        const data = await res.json();
+        if (!res.ok) {
+          showUploadError(data.detail || "Could not parse this resume file.");
+          return;
+        }
+
+        const ext = data.extracted || {};
+        const detectedLabels = [];
+
+        if (ext.name) {
+          document.getElementById("nameInput").value = ext.name;
+          flashDetectedField("nameInput");
+          detectedLabels.push("Name");
+        }
+        if (ext.email) {
+          document.getElementById("emailInput").value = ext.email;
+          flashDetectedField("emailInput");
+          detectedLabels.push("Email");
+        }
+        if (ext.birth_date) {
+          document.getElementById("dobInput").value = ext.birth_date;
+          flashDetectedField("dobInput");
+          detectedLabels.push("DOB");
+        }
+        if (ext.skills) {
+          document.getElementById("skillsInput").value = ext.skills;
+          flashDetectedField("skillsInput");
+          detectedLabels.push(`${(ext.skills_list || []).length} Skills`);
+        }
+        if (ext.interests) {
+          document.getElementById("interestsInput").value = ext.interests;
+          flashDetectedField("interestsInput");
+        }
+
+        // Open the exact "Edit your match profile" box with a clean summary
+        const banner = document.getElementById("resumeSummaryBanner");
+        const summaryText = document.getElementById("resumeSummaryText");
+        const summaryNote = document.getElementById("resumeSummaryNote");
+
+        summaryText.textContent = `Parsed ${ext.filename} (${ext.file_type}) · Detected: ${detectedLabels.join(", ") || "ready to review"}`;
+        summaryNote.textContent = (ext.missing_fields && ext.missing_fields.length)
+          ? `Not in resume: ${ext.missing_fields.join(", ")} (kept saved values)`
+          : "All key fields detected — edit anything before searching";
+
+        banner.classList.remove("hidden");
+        document.getElementById("savedStatusBadge").textContent = "Unsaved resume edits";
+        openProfileBox(true);
+        showToast("Resume scanned! Review your profile below.");
+      } catch (err) {
+        showUploadError("Server connection error while parsing resume. Make sure FastAPI is running.");
+      } finally {
+        parsingState.classList.add("hidden");
+        document.getElementById("resumeFileInput").value = "";
+      }
+    }
+
+    const fileInput = document.getElementById("resumeFileInput");
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleResumeFile(e.target.files[0]);
+      }
+    });
+
+    const dropzone = document.getElementById("resumeDropzone");
+    ["dragenter", "dragover"].forEach(ev => {
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("drag-active");
+      });
+    });
+    ["dragleave", "drop"].forEach(ev => {
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("drag-active");
+      });
+    });
+    dropzone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleResumeFile(file);
+    });
 
     /* ================= PRESETS & CATEGORY PILLS ================= */
     const PRESETS = {
@@ -541,7 +809,7 @@
       const el = document.getElementById("toast");
       document.getElementById("toastMsg").textContent = msg;
       el.classList.remove("translate-y-20", "opacity-0");
-      setTimeout(() => el.classList.add("translate-y-20", "opacity-0"), 2200);
+      setTimeout(() => el.classList.add("translate-y-20", "opacity-0"), 2400);
     }
 
     /* ================= PROFILE SYNC WITH FASTAPI / SQLITE ================= */
@@ -550,6 +818,7 @@
       return {
         name: document.getElementById("nameInput").value.trim(),
         birth_date: document.getElementById("dobInput").value,
+        email: document.getElementById("emailInput").value.trim(),
         categories: categories.length ? categories : ["internship", "hackathon"],
         skills: document.getElementById("skillsInput").value.trim(),
         interests: document.getElementById("interestsInput").value.trim(),
@@ -568,7 +837,7 @@
         document.getElementById("dropdownUserEmail").textContent = user.email || "";
         document.getElementById("nameInput").value = user.name || "";
         document.getElementById("dobInput").value = user.birth_date || "";
-        document.getElementById("emailDisplay").value = user.email || "";
+        document.getElementById("emailInput").value = user.email || "";
       }
 
       if (profile) {
@@ -602,8 +871,10 @@
     async function handleSave(andSearch) {
       const saveOnlyBtn = document.getElementById("saveOnlyBtn");
       const saveSearchBtn = document.getElementById("saveSearchBtn");
-      const payload = collectFormPayload();
+      const errBox = document.getElementById("profileErrorBox");
+      errBox.classList.add("hidden");
 
+      const payload = collectFormPayload();
       if (!payload.skills) {
         showToast("Please enter at least one skill");
         document.getElementById("skillsInput").focus();
@@ -625,6 +896,12 @@
           return;
         }
         const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.detail || "Could not save profile.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
         applyProfileToUI(data.user, data.profile);
         localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(data.profile));
         document.getElementById("savedStatusBadge").textContent = "Saved just now";
@@ -635,7 +912,8 @@
         }
         showToast("Profile updated");
       } catch (err) {
-        showToast("Could not save profile. Check server.");
+        errBox.textContent = "Server connection error. Make sure FastAPI is running.";
+        errBox.classList.remove("hidden");
       } finally {
         saveOnlyBtn.disabled = false;
         saveSearchBtn.disabled = false;

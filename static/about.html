@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Developer — Kartik Tiwari · OpportunityX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F4F7FF;
+      --surface-white: #FFFFFF;
+      --ink-primary: #11131A;
+      --ink-secondary: #5B6170;
+      --border-soft: #E5E9F4;
+      --accent-blue: #2244EB;
+      --accent-blue-hover: #1A37CC;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* Matching Floating Cards */
+    .float-card {
+      background: var(--surface-white);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 20px 50px -14px rgba(34, 68, 235, 0.10),
+        0 6px 18px -6px rgba(17, 19, 26, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .float-card.interactive:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 28px 58px -14px rgba(34, 68, 235, 0.16),
+        0 10px 24px -8px rgba(17, 19, 26, 0.06);
+    }
+
+    /* Subtle Ambient Glow */
+    .ambient-orb {
+      animation: breathe 9s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(-50%, -12px) scale(1.06); opacity: 0.85; }
+    }
+
+    /* Entrance & Scroll Reveals */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.30s; }
+    @keyframes revealUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons & Pills */
+    .btn-blue-pill {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px -10px rgba(34, 68, 235, 0.55);
+      transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-blue-pill:hover {
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px -10px rgba(34, 68, 235, 0.65);
+    }
+
+    .btn-soft-pill {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      color: var(--ink-primary);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .btn-soft-pill:hover {
+      background-color: #F8FAFF;
+      border-color: #C7D2EC;
+      transform: translateY(-1px);
+    }
+
+    .nav-pill {
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      transition: all 0.16s ease;
+    }
+    .nav-pill:hover {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-color: var(--border-soft);
+      color: var(--ink-primary);
+    }
+    .nav-pill.active {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .stack-tab {
+      background-color: #F8FAFF;
+      border: 1px solid var(--border-soft);
+      color: #475063;
+      transition: all 0.16s ease;
+    }
+    .stack-tab:hover {
+      border-color: #B8C4E0;
+      color: var(--ink-primary);
+    }
+    .stack-tab.active {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .skill-chip {
+      background-color: #F4F7FF;
+      border: 1px solid #E2E8F8;
+      color: #1E2433;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .skill-chip:hover {
+      background-color: #EFF4FF;
+      border-color: #2244EB;
+      color: #2244EB;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#2244EB]/15 selection:text-[#11131A]">
+
+  <!-- Subtle Ambient Top Glow -->
+  <div class="fixed inset-x-0 top-0 h-[480px] pointer-events-none -z-10 overflow-hidden">
+    <div class="ambient-orb absolute top-[-160px] left-1/2 w-[620px] h-[320px] rounded-full blur-[95px]"
+      style="background: radial-gradient(circle, rgba(34, 68, 235, 0.13) 0%, rgba(244, 247, 255, 0) 70%);"></div>
+  </div>
+
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="max-w-[1100px] mx-auto px-6 sm:px-10 pt-7 pb-4 flex items-center justify-between gap-4 reveal-up">
+    <a href="/" class="display text-[19px] font-bold tracking-[-0.025em] text-[#11131A]">
+      OpportunityX
+    </a>
+
+    <nav class="flex items-center gap-1.5 sm:gap-2">
+      <a href="/" class="nav-pill rounded-full px-4 py-2 text-[13px] font-medium">Home</a>
+      <a href="/dashboard" class="nav-pill rounded-full px-4 py-2 text-[13px] font-medium">Matches</a>
+      <a href="/about" class="nav-pill active rounded-full px-4 py-2 text-[13px] font-medium">About Developer</a>
+    </nav>
+  </header>
+
+  <main class="max-w-[1100px] mx-auto px-6 sm:px-10 pt-10 pb-24 space-y-12">
+
+    <!-- ================= HERO PROFILE CARD ================= -->
+    <section class="float-card rounded-[32px] p-8 sm:p-12 reveal-up delay-1">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+
+        <div class="space-y-5 max-w-2xl">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF4FF] border border-[#D7E2FF] text-[12px] font-medium text-[#2244EB]">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2244EB] opacity-65"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#2244EB]"></span>
+            </span>
+            <span>Creator of OpportunityX · Open to AI, ML &amp; Data Roles</span>
+          </div>
+
+          <!-- Name & Headline -->
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#11131A] text-white flex items-center justify-center display text-xl font-bold tracking-tight shrink-0 shadow-[0_14px_28px_-10px_rgba(17,19,26,0.45)]">
+              KT
+            </div>
+            <div>
+              <h1 class="display text-[34px] sm:text-[44px] font-bold tracking-[-0.035em] leading-[1.06] text-[#11131A]">
+                Kartik Tiwari
+              </h1>
+              <p class="text-[14px] sm:text-[15px] text-[#5B6170] mt-1">
+                Machine Learning, Data Analytics &amp; Frontend Builder · Ghaziabad, India
+              </p>
+            </div>
+          </div>
+
+          <!-- Crisp Bio -->
+          <p class="text-[15px] sm:text-[16px] text-[#3F4554] leading-relaxed">
+            I build practical AI products, end-to-end machine learning web apps, and clean interfaces that remove friction from real workflows. From training predictive models to deploying autonomous browser agents, I care about shipping software that works reliably and feels effortless to use.
+          </p>
+
+          <!-- Primary Links -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://github.com/kartiktiwaridev7" target="_blank" rel="noopener"
+              class="btn-blue-pill rounded-full px-6 py-2.5 text-[14px] font-semibold inline-flex items-center gap-2">
+              <span>GitHub</span>
+              <span class="text-white/80">&#8599;</span>
+            </a>
+            <a href="https://kartiktiwartiportfolio.netlify.app/" target="_blank" rel="noopener"
+              class="btn-soft-pill rounded-full px-6 py-2.5 text-[14px] font-medium inline-flex items-center gap-2">
+              <span>Portfolio</span>
+              <span class="text-[#5B6170]">&#8599;</span>
+            </a>
+            <a href="https://github.com/kartiktiwaridev7/My_First_Coding_Competiton_Project" target="_blank" rel="noopener"
+              class="btn-soft-pill rounded-full px-5 py-2.5 text-[14px] font-medium inline-flex items-center gap-2">
+              <span>OpportunityX Source</span>
+              <span class="text-[#5B6170]">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Quick Facts Column -->
+        <div class="grid grid-cols-2 gap-3.5 lg:w-[320px] shrink-0">
+          <div class="rounded-2xl bg-[#F4F7FF] border border-[#E5E9F4] p-4">
+            <div class="display text-[28px] font-bold tracking-[-0.03em] text-[#2244EB]">400+</div>
+            <div class="text-[12px] text-[#5B6170] mt-0.5 leading-snug">GitHub contributions shipped in 2026</div>
+          </div>
+          <div class="rounded-2xl bg-[#F4F7FF] border border-[#E5E9F4] p-4">
+            <div class="display text-[28px] font-bold tracking-[-0.03em] text-[#11131A]">88.2%</div>
+            <div class="text-[12px] text-[#5B6170] mt-0.5 leading-snug">CardioCore heart-risk model accuracy</div>
+          </div>
+          <div class="rounded-2xl bg-[#F4F7FF] border border-[#E5E9F4] p-4">
+            <div class="display text-[28px] font-bold tracking-[-0.03em] text-[#11131A]">4&times;</div>
+            <div class="text-[12px] text-[#5B6170] mt-0.5 leading-snug">#100DaysOfCode build rounds</div>
+          </div>
+          <div class="rounded-2xl bg-[#F4F7FF] border border-[#E5E9F4] p-4">
+            <div class="display text-[28px] font-bold tracking-[-0.03em] text-[#2244EB]">90m</div>
+            <div class="text-[12px] text-[#5B6170] mt-0.5 leading-snug">Original Prompt Wars build clock</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= WHY I BUILT OPPORTUNITYX ================= -->
+    <section class="scroll-reveal">
+      <div class="float-card rounded-[28px] p-7 sm:p-10 flex flex-col md:flex-row gap-6 md:gap-10 items-start">
+        <div class="md:w-64 shrink-0">
+          <span class="mono text-[11px] font-medium uppercase tracking-wider text-[#2244EB]">Origin Story</span>
+          <h2 class="display text-[24px] font-bold tracking-[-0.025em] text-[#11131A] mt-1 leading-tight">
+            Why I built OpportunityX
+          </h2>
+        </div>
+        <div class="space-y-3 text-[14px] sm:text-[15px] text-[#475063] leading-relaxed">
+          <p>
+            High-impact internships, hackathons, scholarships, and grants are scattered across dozens of fast-changing portals. Static job boards go stale quickly, and generic chatbots hallucinate broken links.
+          </p>
+          <p>
+            OpportunityX started under a 90-minute Prompt Wars competition clock and evolved into a full-stack autonomous web agent. It parses your real PDF or Word resume, deploys a live remote TinyFish browser over FastAPI SSE streaming, ranks verified openings transparently against your skill stack, and turns top matches into an actionable roadmap.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED SHIPPED PROJECTS ================= -->
+    <section class="space-y-5 scroll-reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <span class="mono text-[11px] font-medium uppercase tracking-wider text-[#2244EB]">Selected Work</span>
+          <h2 class="display text-[28px] font-bold tracking-[-0.03em] text-[#11131A] mt-0.5">
+            Shipped projects
+          </h2>
+        </div>
+        <a href="https://github.com/kartiktiwaridev7?tab=repositories" target="_blank" rel="noopener"
+          class="text-[13px] font-medium text-[#5B6170] hover:text-[#2244EB] transition">
+          View all repositories &#8599;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Project 1: OpportunityX -->
+        <article class="float-card interactive rounded-[26px] p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono text-[11px] font-medium px-3 py-1 rounded-full bg-[#EFF4FF] text-[#2244EB]">
+                Agentic AI · Flagship
+              </span>
+              <span class="text-[12px] text-[#5B6170]">2026</span>
+            </div>
+            <h3 class="display text-[20px] font-bold text-[#11131A] tracking-[-0.02em]">
+              OpportunityX
+            </h3>
+            <p class="text-[13.5px] text-[#5B6170] leading-relaxed">
+              Autonomous opportunity discovery agent with live TinyFish browser streaming, PBKDF2-secured SQLite authentication, PDF/Word resume parsing, transparent 100-point fit scoring, and interactive action plans.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">FastAPI SSE</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">TinyFish</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">SQLite</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">Tailwind CSS</span>
+            </div>
+            <div class="pt-3 border-t border-[#E5E9F4] flex items-center justify-between text-[13px]">
+              <a href="/dashboard" class="font-semibold text-[#2244EB] hover:underline">Open live app &rarr;</a>
+              <a href="https://github.com/kartiktiwaridev7/My_First_Coding_Competiton_Project" target="_blank" rel="noopener"
+                class="text-[#5B6170] hover:text-[#11131A]">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: CardioCore -->
+        <article class="float-card interactive rounded-[26px] p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono text-[11px] font-medium px-3 py-1 rounded-full bg-[#F4F7FF] text-[#11131A]">
+                Machine Learning · Healthcare
+              </span>
+              <span class="text-[12px] text-[#2244EB] font-semibold">88.20% accuracy</span>
+            </div>
+            <h3 class="display text-[20px] font-bold text-[#11131A] tracking-[-0.02em]">
+              CardioCore
+            </h3>
+            <p class="text-[13.5px] text-[#5B6170] leading-relaxed">
+              Full-stack heart disease risk prediction platform backed by a trained Logistic Regression model, FastAPI inference API, and SQLAlchemy persistence—built and deployed as a major BCA capstone system.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">Python</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">Scikit-learn</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">FastAPI</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">SQLAlchemy</span>
+            </div>
+            <div class="pt-3 border-t border-[#E5E9F4] flex items-center justify-between text-[13px]">
+              <a href="https://cardiocore-kartik.netlify.app/" target="_blank" rel="noopener"
+                class="font-semibold text-[#2244EB] hover:underline">Live demo &#8599;</a>
+              <a href="https://github.com/kartiktiwaridev7" target="_blank" rel="noopener"
+                class="text-[#5B6170] hover:text-[#11131A]">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: DataSight -->
+        <article class="float-card interactive rounded-[26px] p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono text-[11px] font-medium px-3 py-1 rounded-full bg-[#F4F7FF] text-[#11131A]">
+                Data Analytics · Visualization
+              </span>
+              <span class="text-[12px] text-[#5B6170]">Auto EDA</span>
+            </div>
+            <h3 class="display text-[20px] font-bold text-[#11131A] tracking-[-0.02em]">
+              DataSight
+            </h3>
+            <p class="text-[13.5px] text-[#5B6170] leading-relaxed">
+              Automated Exploratory Data Analysis engine and interactive visualization dashboard allowing users to upload datasets, auto-generate multi-format Plotly charts, inspect metrics, and export visuals cleanly.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">Python</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">Plotly</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">JavaScript ES6+</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">HTML5 / CSS3</span>
+            </div>
+            <div class="pt-3 border-t border-[#E5E9F4] flex items-center justify-between text-[13px]">
+              <a href="https://kartiktiwaridev7.github.io/Dashboard/" target="_blank" rel="noopener"
+                class="font-semibold text-[#2244EB] hover:underline">Live dashboard &#8599;</a>
+              <a href="https://github.com/kartiktiwaridev7" target="_blank" rel="noopener"
+                class="text-[#5B6170] hover:text-[#11131A]">GitHub &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Smart Desk Monitor -->
+        <article class="float-card interactive rounded-[26px] p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono text-[11px] font-medium px-3 py-1 rounded-full bg-[#F4F7FF] text-[#11131A]">
+                Computer Vision · Real-Time
+              </span>
+              <span class="text-[12px] text-[#5B6170]">YOLO</span>
+            </div>
+            <h3 class="display text-[20px] font-bold text-[#11131A] tracking-[-0.02em]">
+              Smart Desk Monitor
+            </h3>
+            <p class="text-[13.5px] text-[#5B6170] leading-relaxed">
+              Real-time computer vision focus assistant using webcam object detection to spot cell-phone distractions during deep study or coding sessions—built for instant local inference.
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">Python</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">OpenCV</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">YOLO</span>
+              <span class="skill-chip text-[11px] font-medium px-2.5 py-1 rounded-full">NumPy</span>
+            </div>
+            <div class="pt-3 border-t border-[#E5E9F4] flex items-center justify-between text-[13px]">
+              <a href="https://github.com/kartiktiwaridev7" target="_blank" rel="noopener"
+                class="font-semibold text-[#2244EB] hover:underline">Explore on GitHub &#8599;</a>
+              <span class="text-[12px] text-[#5B6170]">Local CV Engine</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE TECH STACK CARD ================= -->
+    <section class="scroll-reveal">
+      <div class="float-card rounded-[28px] p-7 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E5E9F4]">
+          <div>
+            <span class="mono text-[11px] font-medium uppercase tracking-wider text-[#2244EB]">Toolkit</span>
+            <h2 class="display text-[24px] font-bold tracking-[-0.025em] text-[#11131A] mt-1">
+              Technical stack
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="stackTabs">
+            <button type="button" onclick="filterStack('all', this)" class="stack-tab active text-[12px] font-medium px-3.5 py-1.5 rounded-full cursor-pointer">All</button>
+            <button type="button" onclick="filterStack('ml', this)" class="stack-tab text-[12px] font-medium px-3.5 py-1.5 rounded-full cursor-pointer">ML &amp; Data</button>
+            <button type="button" onclick="filterStack('web', this)" class="stack-tab text-[12px] font-medium px-3.5 py-1.5 rounded-full cursor-pointer">Frontend &amp; APIs</button>
+            <button type="button" onclick="filterStack('tools', this)" class="stack-tab text-[12px] font-medium px-3.5 py-1.5 rounded-full cursor-pointer">Automation &amp; Tools</button>
+          </div>
+        </div>
+
+        <div id="stackGrid" class="flex flex-wrap gap-2.5">
+          <!-- ML & Data -->
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Python</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Scikit-learn</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Pandas</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">NumPy</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Matplotlib &amp; Seaborn</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Plotly</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">OpenCV &amp; YOLO</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">SQL</span>
+          <span data-group="ml" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Power BI</span>
+
+          <!-- Frontend & APIs -->
+          <span data-group="web" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">HTML5</span>
+          <span data-group="web" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">CSS3 &amp; Tailwind CSS</span>
+          <span data-group="web" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">JavaScript (ES6+)</span>
+          <span data-group="web" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">FastAPI</span>
+          <span data-group="web" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">SQLAlchemy &amp; SQLite</span>
+          <span data-group="web" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">C / C++</span>
+
+          <!-- Automation & Tools -->
+          <span data-group="tools" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">n8n</span>
+          <span data-group="tools" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Make</span>
+          <span data-group="tools" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Git &amp; GitHub</span>
+          <span data-group="tools" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">Jupyter Notebook</span>
+          <span data-group="tools" class="skill-chip text-[13px] font-medium px-4 py-2 rounded-full">VS Code</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BEYOND CODE: CREATOR, WRITING & COMMUNITY ================= -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5 scroll-reveal">
+      <div class="float-card interactive rounded-[24px] p-6 space-y-2.5">
+        <span class="mono text-[11px] font-medium text-[#2244EB]">YOUTUBE · CREATOR</span>
+        <h3 class="display text-[17px] font-bold text-[#11131A]">GyanSight</h3>
+        <p class="text-[13px] text-[#5B6170] leading-relaxed">
+          Producing clear English-language breakdowns on artificial intelligence, machine learning, coding workflows, and tech business.
+        </p>
+      </div>
+
+      <div class="float-card interactive rounded-[24px] p-6 space-y-2.5">
+        <span class="mono text-[11px] font-medium text-[#2244EB]">MEDIUM · TECHNICAL WRITING</span>
+        <h3 class="display text-[17px] font-bold text-[#11131A]">Architecting Autonomy</h3>
+        <p class="text-[13px] text-[#5B6170] leading-relaxed">
+          Published <em>"Architecting Autonomy: A Deep Dive into Agentic AI"</em>—exploring real-world patterns behind autonomous AI systems.
+        </p>
+      </div>
+
+      <div class="float-card interactive rounded-[24px] p-6 space-y-2.5">
+        <span class="mono text-[11px] font-medium text-[#2244EB]">COMMUNITY · DELHI NCR</span>
+        <h3 class="display text-[17px] font-bold text-[#11131A]">Builder Ecosystem</h3>
+        <p class="text-[13px] text-[#5B6170] leading-relaxed">
+          Active participant across NCR tech events—including ThoughtWorks AI Insights, IIT Delhi, Masters' Union, TERI SAS, and GitHub Copilot Dev Days.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION, EXPERIENCE & CERTIFICATIONS ================= -->
+    <section class="scroll-reveal">
+      <div class="float-card rounded-[28px] p-7 sm:p-10">
+        <div class="pb-5 border-b border-[#E5E9F4]">
+          <span class="mono text-[11px] font-medium uppercase tracking-wider text-[#2244EB]">Background</span>
+          <h2 class="display text-[24px] font-bold tracking-[-0.025em] text-[#11131A] mt-1">
+            Education &amp; credentials
+          </h2>
+        </div>
+
+        <div class="divide-y divide-[#E5E9F4]">
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[15px] font-semibold text-[#11131A]">Bachelor of Computer Applications (BCA)</h3>
+              <p class="text-[13px] text-[#5B6170]">HRIT University · Affiliated with Chaudhary Charan Singh University (CCSU)</p>
+            </div>
+            <span class="mono text-[12px] text-[#5B6170] shrink-0">Class of 2026</span>
+          </div>
+
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[15px] font-semibold text-[#11131A]">Python Development Internship</h3>
+              <p class="text-[13px] text-[#5B6170]">QSkill · Completed remote Python engineering track with certificate</p>
+            </div>
+            <span class="mono text-[12px] text-[#5B6170] shrink-0">Completed</span>
+          </div>
+
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[15px] font-semibold text-[#11131A]">Data Analytics Certification</h3>
+              <p class="text-[13px] text-[#5B6170]">Brain Mentors Pvt. Ltd. · Python, SQL, Power BI &amp; exploratory analytics</p>
+            </div>
+            <span class="mono text-[12px] text-[#5B6170] shrink-0">Jan – Jun 2025</span>
+          </div>
+
+          <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[15px] font-semibold text-[#11131A]">7-Day Python Bootcamp &amp; Cyber Security Seminar</h3>
+              <p class="text-[13px] text-[#5B6170]">HiGen Labs Pvt. Ltd. · HRIT University Ethical Hacking &amp; Security Track</p>
+            </div>
+            <span class="mono text-[12px] text-[#5B6170] shrink-0">Certified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLEAN FOOTER CTA ================= -->
+    <footer class="scroll-reveal pt-2">
+      <div class="float-card rounded-[28px] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div>
+          <h2 class="display text-[20px] font-bold text-[#11131A] tracking-[-0.02em]">
+            Ready to put OpportunityX to work?
+          </h2>
+          <p class="text-[13.5px] text-[#5B6170] mt-1">
+            Upload your resume on Home or jump straight into your live ranked matches.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="/" class="btn-soft-pill rounded-full px-5 py-2.5 text-[13px] font-medium">
+            Back to Home
+          </a>
+          <a href="/dashboard" class="btn-blue-pill rounded-full px-6 py-2.5 text-[13px] font-semibold">
+            Show my matches &rarr;
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    function filterStack(group, clickedBtn) {
+      document.querySelectorAll("#stackTabs .stack-tab").forEach(btn => {
+        btn.classList.toggle("active", btn === clickedBtn);
+      });
+      document.querySelectorAll("#stackGrid [data-group]").forEach(chip => {
+        const visible = group === "all" || chip.dataset.group === group;
+        chip.classList.toggle("hidden", !visible);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".scroll-reveal").forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

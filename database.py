@@ -218,6 +218,7 @@ def save_user_profile(
     custom_urls: str = "",
     name: Optional[str] = None,
     birth_date: Optional[str] = None,
+    email: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Updates user account fields (optional) and saves search criteria in SQLite."""
     now = datetime.now(timezone.utc).isoformat()
@@ -235,6 +236,17 @@ def save_user_profile(
                 "UPDATE users SET birth_date = ? WHERE id = ?",
                 (birth_date.strip(), user_id),
             )
+        if email is not None and email.strip():
+            clean_email = email.strip().lower()
+            if "@" not in clean_email or "." not in clean_email:
+                raise ValueError("Please enter a valid email address.")
+            try:
+                conn.execute(
+                    "UPDATE users SET email = ? WHERE id = ?",
+                    (clean_email, user_id),
+                )
+            except sqlite3.IntegrityError:
+                raise ValueError("That email ID is already registered to another account.")
 
         conn.execute(
             """

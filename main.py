@@ -1,13 +1,14 @@
 import json
 from typing import List, Optional, Dict, Any
 from dotenv import load_dotenv
-from fastapi import FastAPI, Cookie, HTTPException, Response
+from fastapi import FastAPI, Cookie, HTTPException, Response, UploadFile, File
 from fastapi.responses import HTMLResponse, StreamingResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from tinyfish_agent import discover_urls_via_tinysearch, stream_extract_site
 from planner import rank_opportunities, generate_action_plan
+from resume_parser import parse_resume_bytes, ResumeValidationError
 from database import (
     init_db,
     create_user,
@@ -44,6 +45,7 @@ class LoginRequest(BaseModel):
 class ProfileUpdateRequest(BaseModel):
     name: Optional[str] = None
     birth_date: Optional[str] = None
+    email: Optional[str] = None
     categories: List[str] = ["internship", "hackathon"]
     skills: str = ""
     interests: str = ""
@@ -87,6 +89,9 @@ async def serve_home(ox_session: Optional[str] = Cookie(default=None)):
 
 
 @app.get("/dashboard")
+@app.get("/about")
+async def serve_about():
+    return _read_html("static/about.html")
 async def serve_dashboard(ox_session: Optional[str] = Cookie(default=None)):
     if not get_user_by_session(ox_session):
         return RedirectResponse(url="/login", status_code=302)
@@ -107,7 +112,7 @@ async def serve_signup(ox_session: Optional[str] = Cookie(default=None)):
     return _read_html("static/signup.html")
 
 
-# ---------------- AUTH & PROFILE API ROUTES ----------------
+# ---------------- AUTH, PROFILE & RESUME API ROUTES ----------------
 @app.post("/api/signup")
 async def api_signup(req: SignupRequest):
     if not req.name.strip():
@@ -177,19 +182,41 @@ async def api_save_profile(
     if not user:
         raise HTTPException(status_code=401, detail="Not logged in")
 
-    updated_profile = save_user_profile(
-        user_id=user["id"],
-        categories=req.categories,
-        skills=req.skills,
-        interests=req.interests,
-        preferences=req.preferences,
-        max_sites=req.max_sites,
-        custom_urls=req.custom_urls,
-        name=req.name,
-        birth_date=req.birth_date,
-    )
+    try:
+        updated_profile = save_user_profile(
+            user_id=user["id"],
+            categories=req.categories,
+            skills=req.skills,
+            interests=req.interests,
+            preferences=req.preferences,
+            max_sites=req.max_sites,
+            custom_urls=req.custom_urls,
+            name=req.name,
+            birth_date=req.birth_date,
+            email=req.email,
+        )
+    except ValueError as err:
+        raise HTTPException(status_code=400, detail=str(err))
+
     refreshed_user = get_user_by_session(ox_session)
     return {"ok": True, "user": refreshed_user, "profile": updated_profile}
+
+
+@app.post("/api/parse-resume")
+async def api_parse_resume(
+    file: UploadFile = File(...),
+    ox_session: Optional[str] = Cookie(default=None),
+):
+    if not get_user_by_session(ox_session):
+        raise HTTPException(status_code=401, detail="Please log in first.")
+
+    content = await file.read()
+    try:
+        extracted = await parse_resume_bytes(file.filename or "", content)
+    except ResumeValidationError as err:
+        raise HTTPException(status_code=400, detail=str(err))
+
+    return {"ok": True, "extracted": extracted}
 
 
 # ---------------- OPPORTUNITYX AGENT ROUTES ----------------
