@@ -2,101 +2,2227 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta name="theme-color" content="#F7F3EE" />
+
   <title>Sign Up — OpportunityX</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
-    body { font-family: 'Inter', sans-serif; background: #F7F3EE; color: #1F1D1B; -webkit-font-smoothing: antialiased; }
-    .display { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .ql-input { background: #F7F3EE; border: 1px solid #C9BFB4; color: #1F1D1B; transition: border-color 0.18s ease; }
-    .ql-input:focus { outline: none; border-color: #1F1D1B; background: #FAF7F4; }
+
+    /* =====================================================
+       01. DESIGN SYSTEM
+    ===================================================== */
+
+    :root {
+      --linen: #F7F3EE;
+      --paper: #FCFAF7;
+      --charcoal: #1F1D1B;
+      --ink: #211F1D;
+
+      --muted: #706961;
+      --border: #D7CEC4;
+
+      --blue: #3155F5;
+      --blue-dark: #1D39C5;
+
+      --display: "Plus Jakarta Sans", sans-serif;
+      --body: "Inter", sans-serif;
+
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+
+      background: var(--linen);
+      color: var(--ink);
+
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+
+      display: grid;
+      grid-template-columns: 42% 58%;
+
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    ::selection {
+      background: #DCE4FF;
+      color: #1936BD;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================
+       02. LEFT BRAND PANEL
+    ===================================================== */
+
+    .brand-panel {
+      position: relative;
+      isolation: isolate;
+
+      display: flex;
+      flex-direction: column;
+
+      min-width: 0;
+
+      padding:
+        clamp(32px, 5vh, 64px)
+        clamp(32px, 4.5vw, 84px);
+
+      overflow: hidden;
+
+      color: #F7F3EE;
+
+      background:
+        radial-gradient(
+          ellipse at 50% 43%,
+          #302D29 0%,
+          #252320 36%,
+          #1F1D1B 72%
+        );
+    }
+
+    /* Subtle light falling onto the mascot */
+
+    .brand-panel::before {
+      content: "";
+
+      position: absolute;
+      z-index: -1;
+
+      width: 92%;
+      aspect-ratio: 1;
+
+      top: 44%;
+      left: 50%;
+
+      transform: translate(-50%, -50%);
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(255, 239, 214, .055),
+          transparent 67%
+        );
+
+      pointer-events: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+
+      width: fit-content;
+      flex-shrink: 0;
+
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+
+      letter-spacing: -.9px;
+      line-height: 1.3;
+
+      user-select: none;
+    }
+
+    .brand-x {
+      color: #F7F3EE;
+    }
+
+    .brand-content {
+      flex: 1;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      padding: 24px 0 32px;
+
+      text-align: center;
+    }
+
+    /* =====================================================
+       03. MASCOT STAGE
+    ===================================================== */
+
+    .mascot-stage {
+      position: relative;
+
+      width: min(100%, 490px, 55vh);
+      aspect-ratio: 480 / 390;
+
+      flex-shrink: 0;
+
+      user-select: none;
+      pointer-events: none;
+
+      animation: mascotEntrance 1.15s var(--ease) both;
+    }
+
+    .mascot-stage svg {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      overflow: visible;
+    }
+
+    .robot-float {
+      transform-origin: center;
+
+      animation:
+        robotFloat 5.8s ease-in-out infinite;
+    }
+
+    .ground-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+
+      animation:
+        shadowBreath 5.8s ease-in-out infinite;
+    }
+
+    .robot-face {
+      transform:
+        translate(
+          var(--face-x, 0px),
+          var(--face-y, 0px)
+        );
+
+      transition:
+        transform .55s var(--ease);
+    }
+
+    .robot-eyes {
+      transform:
+        translate(
+          var(--eye-x, 0px),
+          var(--eye-y, 0px)
+        );
+
+      transition:
+        transform .35s var(--ease);
+    }
+
+    .eye-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+
+      animation:
+        robotBlink 5.5s ease-in-out infinite;
+    }
+
+    .robot-hand {
+      transition:
+        transform .65s cubic-bezier(.2, .85, .25, 1.2);
+    }
+
+    .paper-plane {
+      transform-box: fill-box;
+      transform-origin: center;
+
+      animation:
+        planeFloat 4.8s ease-in-out infinite;
+    }
+
+    .plane-wrapper {
+      transition:
+        transform .7s var(--ease),
+        opacity .5s ease;
+    }
+
+    .plane-trail {
+      animation:
+        trailEntrance 1.6s ease both;
+    }
+
+    .sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+
+      animation:
+        sparkle 4s ease-in-out infinite;
+    }
+
+    .sparkle-two {
+      animation-delay: -1.8s;
+    }
+
+    /* =====================================================
+       04. PASSWORD PRIVACY INTERACTION
+    ===================================================== */
+
+    .mascot-stage.is-private .hand-left {
+      transform: translate(81px, -114px);
+    }
+
+    .mascot-stage.is-private .hand-right {
+      transform: translate(-87px, -78px);
+    }
+
+    .mascot-stage.is-private .plane-wrapper {
+      transform: translate(12px, -18px);
+      opacity: .65;
+    }
+
+    .mascot-stage.is-private .robot-face {
+      transform: translate(0, 0);
+    }
+
+    .mascot-stage.is-private .robot-eyes {
+      transform: translate(0, 0);
+    }
+
+    /* =====================================================
+       05. LEFT PANEL TYPOGRAPHY
+    ===================================================== */
+
+    .hero-copy {
+      position: relative;
+
+      max-width: 430px;
+
+      margin-top: clamp(18px, 4vh, 48px);
+
+      animation:
+        fadeUp .95s .18s var(--ease) both;
+    }
+
+    .hero-title {
+      font-family: var(--display);
+
+      font-size: clamp(32px, 3.1vw, 52px);
+      font-weight: 600;
+
+      line-height: 1.15;
+      letter-spacing: -.055em;
+
+      color: #F8F5F0;
+    }
+
+    .hero-description {
+      max-width: 365px;
+
+      margin: 18px auto 0;
+
+      font-size: 14px;
+      font-weight: 400;
+
+      line-height: 1.8;
+      letter-spacing: -.15px;
+
+      color: #C5BDB4;
+    }
+
+    /* =====================================================
+       06. RIGHT FORM PANEL
+    ===================================================== */
+
+    .form-panel {
+      position: relative;
+      isolation: isolate;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      min-width: 0;
+
+      padding: 42px;
+
+      background:
+        radial-gradient(
+          ellipse at 50% 38%,
+          #FDFBF8 0%,
+          #F7F3EE 65%
+        );
+    }
+
+    /* Soft ambient illumination */
+
+    .form-panel::before {
+      content: "";
+
+      position: absolute;
+      z-index: -1;
+
+      width: min(90%, 690px);
+      aspect-ratio: 1;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(255, 255, 255, .65),
+          transparent 70%
+        );
+
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       07. 3D SIGNUP CARD
+    ===================================================== */
+
+    .signup-card {
+      position: relative;
+
+      width: 100%;
+      max-width: 460px;
+
+      padding: 38px 38px 34px;
+
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #FFFDFB 0%,
+          #FCFAF7 55%,
+          #FAF7F3 100%
+        );
+
+      box-shadow:
+
+        /* Surface highlight */
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+
+        /* Physical card thickness */
+        0 5px 0 #E9E2D9,
+        0 7px 0 #DED5CA,
+
+        /* Contact shadow */
+        0 12px 20px -12px rgba(59, 45, 31, .20),
+
+        /* Soft ambient shadow */
+        0 32px 65px -25px rgba(53, 40, 25, .24),
+
+        /* Wide diffused shadow */
+        0 55px 100px -45px rgba(53, 40, 25, .13);
+
+      animation:
+        cardEntrance .9s var(--ease) both;
+    }
+
+    /* =====================================================
+       08. FORM HEADING
+    ===================================================== */
+
+    .form-header {
+      margin-bottom: 27px;
+    }
+
+    .form-title {
+      font-family: var(--display);
+      font-size: clamp(26px, 2.2vw, 30px);
+      font-weight: 700;
+
+      line-height: 1.3;
+      letter-spacing: -.05em;
+
+      color: var(--charcoal);
+    }
+
+    .form-description {
+      margin-top: 9px;
+
+      font-size: 13.5px;
+      font-weight: 400;
+
+      line-height: 1.65;
+      letter-spacing: -.15px;
+
+      color: var(--muted);
+    }
+
+    /* =====================================================
+       09. ALERT MESSAGES
+    ===================================================== */
+
+    #alertBox {
+      margin-bottom: 20px;
+      padding: 13px 15px;
+
+      border: 1px solid var(--border);
+      border-radius: 13px;
+
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.55;
+
+      overflow-wrap: anywhere;
+
+      animation:
+        alertEntrance .35s var(--ease);
+    }
+
+    /* =====================================================
+       10. FORM FIELDS
+    ===================================================== */
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+
+      gap: 18px;
+    }
+
+    .form-group {
+      min-width: 0;
+    }
+
+    .field-label {
+      display: block;
+
+      margin-bottom: 8px;
+
+      font-size: 12.5px;
+      font-weight: 500;
+
+      letter-spacing: -.1px;
+
+      color: #554F48;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 8px;
+
+      margin-bottom: 8px;
+    }
+
+    .label-row .field-label {
+      margin: 0;
+    }
+
+    .password-hint {
+      font-size: 11.5px;
+      font-weight: 400;
+
+      color: #766E65;
+    }
+
+    /* Recessed physical input surfaces */
+
+    .ql-input {
+      display: block;
+
+      width: 100%;
+      min-width: 0;
+      height: 50px;
+
+      padding: 0 15px;
+
+      border: 1px solid #D5CCC1;
+      border-radius: 13px;
+
+      outline: none;
+
+      background: #F7F4F0;
+
+      color: var(--charcoal);
+
+      font-size: 14px;
+      font-weight: 400;
+
+      caret-color: var(--blue);
+
+      box-shadow:
+        inset 0 2px 4px rgba(62, 47, 30, .055),
+        inset 0 1px 1px rgba(62, 47, 30, .035),
+        0 1px 0 rgba(255, 255, 255, .95);
+
+      transition:
+        background .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease;
+    }
+
+    .ql-input::placeholder {
+      color: #989087;
+      opacity: 1;
+    }
+
+    .ql-input:hover {
+      border-color: #B9AFA3;
+    }
+
+    .ql-input:focus {
+      border-color: #5573FA;
+
+      background: #FFFFFF;
+
+      box-shadow:
+        0 0 0 4px rgba(49, 85, 245, .09),
+        0 3px 8px rgba(49, 85, 245, .04),
+        inset 0 1px 2px rgba(0, 0, 0, .025);
+    }
+
+    .form-group:focus-within .field-label {
+      color: #2547D9;
+    }
+
+    .field-label {
+      transition: color .2s ease;
+    }
+
+    /* Date picker */
+
+    input[type="date"] {
+      color-scheme: light;
+
+      font-family: var(--body);
+
+      appearance: auto;
+      -webkit-appearance: auto;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+
+      width: 17px;
+      height: 17px;
+
+      opacity: .62;
+
+      transition: opacity .2s ease;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    /* Browser autofill consistency */
+
+    .ql-input:-webkit-autofill {
+      -webkit-text-fill-color: var(--charcoal);
+
+      -webkit-box-shadow:
+        0 0 0 1000px #F7F4F0 inset;
+
+      caret-color: var(--blue);
+    }
+
+    .ql-input:-webkit-autofill:focus {
+      -webkit-box-shadow:
+        0 0 0 1000px #FFFFFF inset,
+        0 0 0 4px rgba(49, 85, 245, .09);
+    }
+
+    /* =====================================================
+       11. PASSWORD FIELD
+    ===================================================== */
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper .ql-input {
+      padding-right: 73px;
+    }
+
+    .password-toggle {
+      position: absolute;
+
+      top: 50%;
+      right: 7px;
+
+      transform: translateY(-50%);
+
+      min-width: 54px;
+      height: 38px;
+
+      padding: 0 9px;
+
+      border: none;
+      border-radius: 9px;
+
+      background: transparent;
+
+      color: #6B625B;
+
+      font-size: 12px;
+      font-weight: 500;
+
+      transition:
+        color .2s ease,
+        background .2s ease;
+    }
+
+    .password-toggle:hover {
+      background: rgba(31, 29, 27, .045);
+      color: var(--charcoal);
+    }
+
+    .password-toggle:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+    }
+
+    /* =====================================================
+       12. TACTILE 3D CTA BUTTON
+    ===================================================== */
+
+    .submit-button {
+      position: relative;
+      isolation: isolate;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 12px;
+
+      width: 100%;
+      min-height: 52px;
+
+      margin-top: 5px;
+      margin-bottom: 4px;
+
+      padding: 15px 22px;
+
+      border: 1px solid #294AE5;
+      border-radius: 14px;
+
+      background:
+        linear-gradient(
+          180deg,
+          #4064FF 0%,
+          #3155F5 48%,
+          #2849DF 100%
+        );
+
+      color: #FFFFFF;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      letter-spacing: -.15px;
+
+      text-shadow:
+        0 1px 1px rgba(15, 32, 132, .2);
+
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, .3),
+        inset 0 -1px 0 rgba(0, 0, 0, .08),
+
+        0 4px 0 #1C36BD,
+
+        0 8px 15px -4px rgba(33, 64, 215, .30),
+
+        0 16px 28px -10px rgba(49, 85, 245, .25);
+
+      transition:
+        transform .2s var(--ease),
+        box-shadow .2s ease,
+        filter .2s ease;
+    }
+
+    /* Arrow remains even when backend updates textContent */
+
+    .submit-button::after {
+      content: "";
+
+      width: 18px;
+      height: 18px;
+
+      flex-shrink: 0;
+
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+
+      transition: transform .25s var(--ease);
+    }
+
+    @media (hover: hover) {
+      .submit-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+
+        filter: brightness(1.035);
+
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, .33),
+          0 6px 0 #1C36BD,
+          0 12px 20px -5px rgba(33, 64, 215, .33),
+          0 22px 35px -12px rgba(49, 85, 245, .28);
+      }
+
+      .submit-button:hover:not(:disabled)::after {
+        transform: translateX(4px);
+      }
+    }
+
+    .submit-button:active:not(:disabled) {
+      transform: translateY(3px);
+
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, .12),
+        0 1px 0 #1C36BD,
+        0 4px 8px rgba(49, 85, 245, .15);
+    }
+
+    .submit-button:focus-visible {
+      outline: 3px solid rgba(49, 85, 245, .4);
+      outline-offset: 6px;
+    }
+
+    /* Automatic loading animation */
+
+    .submit-button:disabled {
+      cursor: wait;
+
+      opacity: .78;
+
+      transform: translateY(2px);
+
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .2),
+        0 2px 0 #1C36BD,
+        0 6px 14px rgba(49, 85, 245, .15);
+    }
+
+    .submit-button:disabled::after {
+      width: 17px;
+      height: 17px;
+
+      background: none;
+
+      border: 2px solid rgba(255, 255, 255, .4);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+
+      animation: loadingSpin .7s linear infinite;
+    }
+
+    /* =====================================================
+       13. LOGIN FOOTER
+    ===================================================== */
+
+    .form-footer {
+      margin-top: 27px;
+      padding-top: 22px;
+
+      border-top: 1px solid #E7E0D8;
+
+      text-align: center;
+
+      font-size: 13px;
+      line-height: 1.6;
+
+      color: var(--muted);
+    }
+
+    .login-link {
+      display: inline-block;
+
+      margin-left: 3px;
+
+      color: var(--charcoal);
+
+      font-weight: 600;
+
+      text-decoration: underline;
+      text-decoration-color: #BDB4AA;
+      text-underline-offset: 4px;
+
+      transition:
+        color .2s ease,
+        text-decoration-color .2s ease;
+    }
+
+    .login-link:hover {
+      color: var(--blue);
+      text-decoration-color: var(--blue);
+    }
+
+    .login-link:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    /* =====================================================
+       14. ANIMATIONS
+    ===================================================== */
+
+    @keyframes robotFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @keyframes shadowBreath {
+      0%, 100% {
+        transform: scaleX(1);
+        opacity: .74;
+      }
+
+      50% {
+        transform: scaleX(.83);
+        opacity: .45;
+      }
+    }
+
+    @keyframes robotBlink {
+      0%, 42%, 46%, 79%, 83%, 100% {
+        transform: scaleY(1);
+      }
+
+      44%, 81% {
+        transform: scaleY(.09);
+      }
+    }
+
+    @keyframes planeFloat {
+      0%, 100% {
+        transform:
+          translateY(0)
+          rotate(-3deg);
+      }
+
+      50% {
+        transform:
+          translateY(-10px)
+          rotate(3deg);
+      }
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        opacity: .25;
+        transform: scale(.75);
+      }
+
+      50% {
+        opacity: .9;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes trailEntrance {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform:
+          perspective(1000px)
+          translateY(28px)
+          rotateX(4deg);
+      }
+
+      to {
+        opacity: 1;
+        transform:
+          perspective(1000px)
+          translateY(0)
+          rotateX(0);
+      }
+    }
+
+    @keyframes mascotEntrance {
+      from {
+        opacity: 0;
+        transform:
+          translateY(18px)
+          scale(.92);
+      }
+
+      to {
+        opacity: 1;
+        transform:
+          translateY(0)
+          scale(1);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes alertEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes loadingSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* =====================================================
+       15. COMPACT DESKTOP / LAPTOP
+    ===================================================== */
+
+    @media (min-width: 901px) and (max-height: 790px) {
+
+      .brand-panel {
+        padding-top: 34px;
+        padding-bottom: 30px;
+      }
+
+      .brand-content {
+        padding: 12px 0 20px;
+      }
+
+      .mascot-stage {
+        width: min(100%, 385px, 51vh);
+      }
+
+      .hero-copy {
+        margin-top: 18px;
+      }
+
+      .hero-title {
+        font-size: clamp(31px, 3vw, 42px);
+      }
+
+      .hero-description {
+        margin-top: 13px;
+        font-size: 13px;
+      }
+
+      .form-panel {
+        padding: 28px;
+      }
+
+      .signup-card {
+        max-width: 435px;
+
+        padding: 30px 34px 27px;
+
+        border-radius: 26px;
+      }
+
+      .form-header {
+        margin-bottom: 22px;
+      }
+
+      .form-title {
+        font-size: 27px;
+      }
+
+      .form-description {
+        margin-top: 6px;
+      }
+
+      .signup-form {
+        gap: 15px;
+      }
+
+      .ql-input {
+        height: 46px;
+      }
+
+      .field-label,
+      .label-row {
+        margin-bottom: 7px;
+      }
+
+      .label-row .field-label {
+        margin: 0;
+      }
+
+      .submit-button {
+        min-height: 48px;
+      }
+
+      .form-footer {
+        margin-top: 23px;
+        padding-top: 18px;
+      }
+    }
+
+    /* =====================================================
+       16. TABLET AND MOBILE
+    ===================================================== */
+
+    @media (max-width: 900px) {
+
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand-panel {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        min-height: 155px;
+
+        padding:
+          12px
+          max(26px, calc((100vw - 460px) / 2))
+          37px;
+
+        background:
+          radial-gradient(
+            ellipse at 75% 40%,
+            #302D29,
+            #1F1D1B 75%
+          );
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .brand-content {
+        flex: none;
+        padding: 0;
+      }
+
+      .mascot-stage {
+        width: 145px;
+      }
+
+      .hero-copy {
+        display: none;
+      }
+
+      .form-panel {
+        flex: 1;
+
+        align-items: flex-start;
+
+        padding: 0 22px 46px;
+
+        background: var(--linen);
+      }
+
+      .signup-card {
+        margin-top: -29px;
+
+        padding: 33px;
+
+        border-radius: 26px;
+      }
+
+      .form-title {
+        font-size: 28px;
+      }
+
+      .ql-input {
+        font-size: 16px;
+      }
+
+      .form-description {
+        font-size: 13.5px;
+      }
+    }
+
+    /* =====================================================
+       17. SMALL MOBILE DEVICES
+    ===================================================== */
+
+    @media (max-width: 480px) {
+
+      .brand-panel {
+        min-height: 139px;
+
+        padding: 10px 23px 32px;
+      }
+
+      .brand {
+        font-size: 19px;
+        letter-spacing: -.8px;
+      }
+
+      .mascot-stage {
+        width: 126px;
+      }
+
+      .form-panel {
+        padding: 0 16px 38px;
+      }
+
+      .signup-card {
+        margin-top: -24px;
+
+        padding: 27px 23px 25px;
+
+        border-radius: 24px;
+
+        box-shadow:
+          inset 0 1px 0 #FFFFFF,
+          0 4px 0 #E9E2D9,
+          0 6px 0 #DED5CA,
+          0 18px 40px -20px rgba(53, 40, 25, .25);
+      }
+
+      .form-title {
+        font-size: 25px;
+      }
+
+      .form-description {
+        margin-top: 7px;
+
+        font-size: 13px;
+      }
+
+      .form-header {
+        margin-bottom: 23px;
+      }
+
+      .signup-form {
+        gap: 17px;
+      }
+
+      .ql-input {
+        height: 49px;
+
+        border-radius: 12px;
+      }
+
+      .submit-button {
+        min-height: 50px;
+
+        border-radius: 13px;
+      }
+
+      .form-footer {
+        margin-top: 24px;
+        padding-top: 19px;
+
+        font-size: 12.5px;
+      }
+
+      .password-hint {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 350px) {
+
+      .brand-panel {
+        padding-inline: 18px;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .mascot-stage {
+        width: 105px;
+      }
+
+      .signup-card {
+        padding: 24px 18px;
+      }
+
+      .form-title {
+        font-size: 23px;
+      }
+    }
+
+    /* =====================================================
+       18. ACCESSIBILITY
+    ===================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+      }
+    }
+
   </style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- Left Minimal Anchor -->
-  <aside class="lg:w-[40%] bg-[#1F1D1B] text-[#F7F3EE] p-8 lg:p-14 flex flex-col justify-between">
-    <span class="display text-lg font-semibold tracking-tight">OpportunityX</span>
-    <div class="my-12 lg:my-0 space-y-3 max-w-sm">
-      <p class="text-xs uppercase tracking-widest text-[#C9BFB4]">Create account</p>
-      <h1 class="display text-3xl lg:text-4xl font-medium leading-tight tracking-tight">
-        Focus on what actually fits.
-      </h1>
-      <p class="text-sm text-[#C9BFB4] leading-relaxed">
-        Sign up once to save your profile, shortlist opportunities, and generate personalized action plans.
-      </p>
+<body>
+
+  <!-- =====================================================
+       LEFT SECTION — BRAND EXPERIENCE
+  ====================================================== -->
+
+  <aside class="brand-panel">
+
+    <div class="brand">
+      Opportunity<span class="brand-x">X</span>
     </div>
-    <p class="text-xs text-[#6B625B]">Quiet Linen · Minimal Focus</p>
-  </aside>
 
-  <!-- Right Sign-Up Form -->
-  <main class="flex-1 flex items-center justify-center p-6 sm:p-12">
-    <div class="w-full max-w-sm space-y-7">
-      <div class="space-y-1.5">
-        <h2 class="display text-2xl font-semibold tracking-tight text-[#1F1D1B]">Create your account</h2>
-        <p class="text-sm text-[#6B625B]">All fields are stored securely in your local database.</p>
+    <div class="brand-content">
+
+      <!-- ===============================================
+           CUSTOM 3D ROBOT + ORIGAMI AIRPLANE
+           No external images required
+      ================================================ -->
+
+      <div
+        class="mascot-stage"
+        id="mascotStage"
+        aria-hidden="true"
+      >
+
+        <svg
+          viewBox="0 0 480 390"
+          xmlns="http://www.w3.org/2000/svg"
+          focusable="false"
+        >
+
+          <defs>
+
+            <!-- Porcelain body material -->
+
+            <radialGradient
+              id="bodyMaterial"
+              cx="31%"
+              cy="20%"
+              r="83%"
+              fx="28%"
+              fy="18%"
+            >
+
+              <stop offset="0%" stop-color="#FFFFFF" />
+
+              <stop offset="25%" stop-color="#F8F5F0" />
+
+              <stop offset="52%" stop-color="#EAE4DC" />
+
+              <stop offset="76%" stop-color="#D3CABF" />
+
+              <stop offset="93%" stop-color="#B5AA9E" />
+
+              <stop offset="100%" stop-color="#A1968A" />
+
+            </radialGradient>
+
+            <!-- Small ceramic hands -->
+
+            <radialGradient
+              id="handMaterial"
+              cx="30%"
+              cy="22%"
+              r="82%"
+            >
+
+              <stop offset="0%" stop-color="#FFFFFF" />
+
+              <stop offset="32%" stop-color="#F5F1EB" />
+
+              <stop offset="65%" stop-color="#DDD5CB" />
+
+              <stop offset="100%" stop-color="#AA9F92" />
+
+            </radialGradient>
+
+            <!-- Robot screen -->
+
+            <linearGradient
+              id="screenMaterial"
+              x1="0%"
+              y1="0%"
+              x2="30%"
+              y2="100%"
+            >
+
+              <stop offset="0%" stop-color="#383532" />
+
+              <stop offset="45%" stop-color="#252321" />
+
+              <stop offset="100%" stop-color="#1C1B1A" />
+
+            </linearGradient>
+
+            <!-- Screen rim -->
+
+            <linearGradient
+              id="screenRim"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop offset="0%" stop-color="#AFA69B" />
+
+              <stop offset="55%" stop-color="#D0C7BC" />
+
+              <stop offset="100%" stop-color="#FFFDF8" />
+
+            </linearGradient>
+
+            <!-- Light reflection -->
+
+            <linearGradient
+              id="bodyReflection"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+
+              <stop
+                offset="0%"
+                stop-color="#FFFFFF"
+                stop-opacity=".75"
+              />
+
+              <stop
+                offset="100%"
+                stop-color="#FFFFFF"
+                stop-opacity="0"
+              />
+
+            </linearGradient>
+
+            <!-- Eye illumination -->
+
+            <radialGradient id="eyeHalo">
+
+              <stop
+                offset="0%"
+                stop-color="#FFE6B9"
+                stop-opacity=".65"
+              />
+
+              <stop
+                offset="52%"
+                stop-color="#FFDC9C"
+                stop-opacity=".2"
+              />
+
+              <stop
+                offset="100%"
+                stop-color="#FFDC9C"
+                stop-opacity="0"
+              />
+
+            </radialGradient>
+
+            <!-- Paper airplane materials -->
+
+            <linearGradient
+              id="planeTop"
+              x1="0%"
+              y1="20%"
+              x2="100%"
+              y2="100%"
+            >
+
+              <stop offset="0%" stop-color="#A6BEFF" />
+
+              <stop offset="45%" stop-color="#6489FF" />
+
+              <stop offset="100%" stop-color="#3051E2" />
+
+            </linearGradient>
+
+            <linearGradient
+              id="planeWing"
+              x1="70%"
+              y1="0%"
+              x2="35%"
+              y2="100%"
+            >
+
+              <stop offset="0%" stop-color="#A0BDFF" />
+
+              <stop offset="55%" stop-color="#6388FF" />
+
+              <stop offset="100%" stop-color="#3155EE" />
+
+            </linearGradient>
+
+            <linearGradient
+              id="planeFold"
+              x1="0%"
+              y1="100%"
+              x2="100%"
+              y2="0%"
+            >
+
+              <stop offset="0%" stop-color="#244AE4" />
+
+              <stop offset="100%" stop-color="#102474" />
+
+            </linearGradient>
+
+            <!-- Ambient shadows -->
+
+            <filter
+              id="groundBlur"
+              x="-60%"
+              y="-200%"
+              width="220%"
+              height="500%"
+            >
+              <feGaussianBlur stdDeviation="11" />
+            </filter>
+
+            <filter
+              id="bodyShadow"
+              x="-40%"
+              y="-40%"
+              width="180%"
+              height="200%"
+            >
+              <feDropShadow
+                dx="0"
+                dy="14"
+                stdDeviation="15"
+                flood-color="#000000"
+                flood-opacity=".25"
+              />
+            </filter>
+
+            <filter
+              id="handShadow"
+              x="-70%"
+              y="-70%"
+              width="240%"
+              height="260%"
+            >
+              <feDropShadow
+                dx="0"
+                dy="8"
+                stdDeviation="8"
+                flood-color="#000000"
+                flood-opacity=".26"
+              />
+            </filter>
+
+            <filter
+              id="eyeGlow"
+              x="-150%"
+              y="-100%"
+              width="400%"
+              height="300%"
+            >
+              <feGaussianBlur
+                stdDeviation="4"
+                result="glow"
+              />
+
+              <feMerge>
+                <feMergeNode in="glow" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <filter
+              id="planeShadow"
+              x="-50%"
+              y="-70%"
+              width="220%"
+              height="250%"
+            >
+              <feDropShadow
+                dx="0"
+                dy="9"
+                stdDeviation="10"
+                flood-color="#1539D5"
+                flood-opacity=".32"
+              />
+            </filter>
+
+          </defs>
+
+          <!-- Soft grounding shadow -->
+
+          <ellipse
+            class="ground-shadow"
+            cx="234"
+            cy="355"
+            rx="109"
+            ry="13"
+            fill="#000000"
+            opacity=".74"
+            filter="url(#groundBlur)"
+          />
+
+          <!-- Subtle paper airplane trail -->
+
+          <g class="plane-trail">
+
+            <path
+              d="
+                M 30 211
+                C 22 150, 66 75, 132 61
+                C 185 49, 199 89, 167 91
+                C 135 93, 130 45, 184 34
+                C 250 19, 299 51, 328 102
+                C 343 128, 352 148, 379 143
+              "
+              fill="none"
+              stroke="#8BA4FF"
+              stroke-opacity=".37"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-dasharray="4 10"
+            />
+
+          </g>
+
+          <!-- Minimal decorative sparkles -->
+
+          <g class="sparkle" opacity=".8">
+
+            <path
+              d="
+                M 75 178
+                Q 76 189 87 190
+                Q 76 191 75 202
+                Q 74 191 63 190
+                Q 74 189 75 178
+              "
+              fill="#F8E7CD"
+            />
+
+          </g>
+
+          <g class="sparkle sparkle-two">
+
+            <path
+              d="
+                M 410 199
+                Q 411 207 419 208
+                Q 411 209 410 217
+                Q 409 209 401 208
+                Q 409 207 410 199
+              "
+              fill="#AFC1FF"
+            />
+
+          </g>
+
+          <!-- Robot assembly -->
+
+          <g class="robot-float">
+
+            <!-- Ceramic body -->
+
+            <g filter="url(#bodyShadow)">
+
+              <rect
+                x="116"
+                y="80"
+                width="224"
+                height="223"
+                rx="101"
+                fill="url(#bodyMaterial)"
+              />
+
+              <!-- Upper surface light -->
+
+              <path
+                d="
+                  M 135 163
+                  C 142 114, 176 84, 225 84
+                  C 257 84, 282 95, 298 111
+                  C 255 93, 168 102, 135 163
+                "
+                fill="url(#bodyReflection)"
+                opacity=".7"
+              />
+
+              <!-- Fine ceramic edge -->
+
+              <rect
+                x="117"
+                y="81"
+                width="222"
+                height="221"
+                rx="100"
+                fill="none"
+                stroke="#FFFDF8"
+                stroke-opacity=".24"
+                stroke-width="1.3"
+              />
+
+            </g>
+
+            <!-- Moving face -->
+
+            <g class="robot-face">
+
+              <!-- Screen bezel -->
+
+              <rect
+                x="143"
+                y="137"
+                width="174"
+                height="103"
+                rx="50"
+                fill="url(#screenRim)"
+              />
+
+              <!-- Screen -->
+
+              <rect
+                x="145"
+                y="139"
+                width="170"
+                height="99"
+                rx="48"
+                fill="url(#screenMaterial)"
+              />
+
+              <!-- Subtle screen reflection -->
+
+              <path
+                d="
+                  M 160 176
+                  C 168 149, 186 144, 209 144
+                  L 269 144
+                  C 285 144, 296 153, 301 158
+                  C 260 149, 195 152, 160 176
+                "
+                fill="#FFFFFF"
+                opacity=".045"
+              />
+
+              <!-- Eye movement -->
+
+              <g class="robot-eyes">
+
+                <!-- Left eye -->
+
+                <g class="eye-blink">
+
+                  <ellipse
+                    cx="204"
+                    cy="188"
+                    rx="27"
+                    ry="29"
+                    fill="url(#eyeHalo)"
+                  />
+
+                  <rect
+                    x="195.5"
+                    y="174"
+                    width="17"
+                    height="28"
+                    rx="8.5"
+                    fill="#FFF0D5"
+                    filter="url(#eyeGlow)"
+                  />
+
+                  <rect
+                    x="197"
+                    y="175"
+                    width="14"
+                    height="25"
+                    rx="7"
+                    fill="#FFF7E9"
+                  />
+
+                </g>
+
+                <!-- Right eye -->
+
+                <g class="eye-blink">
+
+                  <ellipse
+                    cx="264"
+                    cy="188"
+                    rx="27"
+                    ry="29"
+                    fill="url(#eyeHalo)"
+                  />
+
+                  <rect
+                    x="255.5"
+                    y="174"
+                    width="17"
+                    height="28"
+                    rx="8.5"
+                    fill="#FFF0D5"
+                    filter="url(#eyeGlow)"
+                  />
+
+                  <rect
+                    x="257"
+                    y="175"
+                    width="14"
+                    height="25"
+                    rx="7"
+                    fill="#FFF7E9"
+                  />
+
+                </g>
+
+              </g>
+
+            </g>
+
+            <!-- Left hand -->
+
+            <g class="robot-hand hand-left">
+
+              <circle
+                cx="123"
+                cy="302"
+                r="33"
+                fill="url(#handMaterial)"
+                filter="url(#handShadow)"
+              />
+
+              <circle
+                cx="116"
+                cy="292"
+                r="12"
+                fill="#FFFFFF"
+                opacity=".09"
+              />
+
+            </g>
+
+            <!-- Right hand -->
+
+            <g class="robot-hand hand-right">
+
+              <circle
+                cx="351"
+                cy="266"
+                r="33"
+                fill="url(#handMaterial)"
+                filter="url(#handShadow)"
+              />
+
+              <circle
+                cx="344"
+                cy="256"
+                r="12"
+                fill="#FFFFFF"
+                opacity=".09"
+              />
+
+            </g>
+
+          </g>
+
+          <!-- ============================================
+               3D ORIGAMI AIRPLANE
+          ============================================= -->
+
+          <g class="plane-wrapper">
+
+            <g transform="translate(331 85)">
+
+              <g
+                class="paper-plane"
+                filter="url(#planeShadow)"
+              >
+
+                <!-- Lower paper thickness -->
+
+                <path
+                  d="M 2 31 L 41 46 L 49 79 L 118 2 L 2 34 Z"
+                  fill="#2342C6"
+                />
+
+                <!-- Inside fold -->
+
+                <path
+                  d="M 41 46 L 118 2 L 49 77 Z"
+                  fill="url(#planeFold)"
+                />
+
+                <!-- Lower folded surface -->
+
+                <path
+                  d="M 49 77 L 57 51 L 73 57 Z"
+                  fill="#132B91"
+                />
+
+                <!-- Left wing -->
+
+                <path
+                  d="M 2 31 L 118 2 L 41 46 Z"
+                  fill="url(#planeTop)"
+                  stroke="#B7CAFF"
+                  stroke-width=".8"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Right wing depth -->
+
+                <path
+                  d="M 57 51 L 89 78 L 118 2 Z"
+                  fill="#1939BD"
+                />
+
+                <!-- Right wing -->
+
+                <path
+                  d="M 57 51 L 118 2 L 89 75 Z"
+                  fill="url(#planeWing)"
+                  stroke="#A6BDFF"
+                  stroke-width=".9"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Sharp folded edge -->
+
+                <path
+                  d="M 41 46 L 118 2"
+                  fill="none"
+                  stroke="#C5D3FF"
+                  stroke-opacity=".85"
+                  stroke-width=".9"
+                  stroke-linecap="round"
+                />
+
+                <path
+                  d="M 57 51 L 118 2"
+                  fill="none"
+                  stroke="#E1E9FF"
+                  stroke-opacity=".8"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                />
+
+              </g>
+
+            </g>
+
+          </g>
+
+        </svg>
+
       </div>
 
-      <div id="alertBox" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
+      <!-- Marketing copy -->
 
-      <form id="signupForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Full name</label>
-          <input id="nameInput" type="text" required placeholder="Kartik Tiwari"
-            class="ql-input w-full rounded-xl px-3.5 py-3 text-sm" />
+      <div class="hero-copy">
+
+        <h2 class="hero-title">
+          Focus on what
+          <br />
+          actually fits.
+        </h2>
+
+        <p class="hero-description">
+          Discover internships, hackathons, scholarships,
+          and grants matched to your skills.
+        </p>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- =====================================================
+       RIGHT SECTION — SIGNUP EXPERIENCE
+  ====================================================== -->
+
+  <main class="form-panel">
+
+    <section
+      class="signup-card"
+      aria-labelledby="signupTitle"
+    >
+
+      <!-- Form heading -->
+
+      <header class="form-header">
+
+        <h1
+          class="form-title"
+          id="signupTitle"
+        >
+          Create your account
+        </h1>
+
+        <p class="form-description">
+          Save your matches and build a personal action plan.
+        </p>
+
+      </header>
+
+      <!-- Existing alert container -->
+
+      <div
+        id="alertBox"
+        class="hidden"
+        role="alert"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+      <!-- Existing signup form -->
+
+      <form
+        id="signupForm"
+        class="signup-form"
+      >
+
+        <!-- Full name -->
+
+        <div class="form-group">
+
+          <label
+            for="nameInput"
+            class="field-label"
+          >
+            Full name
+          </label>
+
+          <input
+            id="nameInput"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Your full name"
+            class="ql-input"
+          />
+
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Birth date</label>
-          <input id="dobInput" type="date" required
-            class="ql-input w-full rounded-xl px-3.5 py-3 text-sm" />
+        <!-- Birth date -->
+
+        <div class="form-group">
+
+          <label
+            for="dobInput"
+            class="field-label"
+          >
+            Birth date
+          </label>
+
+          <input
+            id="dobInput"
+            type="date"
+            required
+            autocomplete="bday"
+            class="ql-input"
+          />
+
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Email</label>
-          <input id="emailInput" type="email" required placeholder="you@example.com"
-            class="ql-input w-full rounded-xl px-3.5 py-3 text-sm" />
+        <!-- Email -->
+
+        <div class="form-group">
+
+          <label
+            for="emailInput"
+            class="field-label"
+          >
+            Email address
+          </label>
+
+          <input
+            id="emailInput"
+            type="email"
+            required
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="you@example.com"
+            class="ql-input"
+          />
+
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-[#6B625B] mb-1.5">Password (min 6 characters)</label>
-          <div class="relative">
-            <input id="passwordInput" type="password" required minlength="6" placeholder="Create a password"
-              class="ql-input w-full rounded-xl px-3.5 py-3 pr-14 text-sm" />
-            <button type="button" onclick="togglePassword()" id="togglePwBtn"
-              class="text-xs text-[#6B625B] hover:text-[#1F1D1B] absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer">
+        <!-- Password -->
+
+        <div class="form-group">
+
+          <div class="label-row">
+
+            <label
+              for="passwordInput"
+              class="field-label"
+            >
+              Password
+            </label>
+
+            <span
+              id="passwordHint"
+              class="password-hint"
+            >
+              At least 6 characters
+            </span>
+
+          </div>
+
+          <div class="password-wrapper">
+
+            <input
+              id="passwordInput"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              aria-describedby="passwordHint"
+              placeholder="Create a password"
+              class="ql-input"
+            />
+
+            <button
+              type="button"
+              onclick="togglePassword()"
+              id="togglePwBtn"
+              class="password-toggle"
+              aria-controls="passwordInput"
+            >
               Show
             </button>
+
           </div>
+
         </div>
 
-        <button id="submitBtn" type="submit"
-          class="w-full py-3.5 rounded-xl bg-[#1F1D1B] hover:bg-[#33302D] text-[#F7F3EE] text-sm font-medium transition cursor-pointer disabled:opacity-50">
+        <!-- Submit button -->
+
+        <button
+          id="submitBtn"
+          type="submit"
+          class="submit-button"
+        >
           Create account
         </button>
+
       </form>
 
-      <p class="text-xs text-[#6B625B] pt-4 border-t border-[#E6DED4]">
+      <!-- Login navigation -->
+
+      <p class="form-footer">
+
         Already have an account?
-        <a href="/login" class="text-[#1F1D1B] font-medium underline underline-offset-4">Log in</a>
+
+        <a
+          href="/login"
+          class="login-link"
+        >
+          Log in
+        </a>
+
       </p>
-    </div>
+
+    </section>
+
   </main>
 
+  <!-- =====================================================
+       ORIGINAL APPLICATION LOGIC
+
+       Preserved from your existing signup page.
+       No backend endpoint or payload changes.
+  ====================================================== -->
+
   <script>
+
     function togglePassword() {
       const input = document.getElementById("passwordInput");
       const btn = document.getElementById("togglePwBtn");
       const hidden = input.type === "password";
+
       input.type = hidden ? "text" : "password";
       btn.textContent = hidden ? "Hide" : "Show";
     }
 
     function showAlert(msg, type = "error") {
       const box = document.getElementById("alertBox");
+
       box.textContent = msg;
       box.classList.remove("hidden");
+
       if (type === "success") {
         box.style.background = "#E6DED4";
         box.style.borderColor = "#C9BFB4";
@@ -110,38 +2236,259 @@
 
     document.getElementById("signupForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+
       const btn = document.getElementById("submitBtn");
+
       const payload = {
         name: document.getElementById("nameInput").value.trim(),
         birth_date: document.getElementById("dobInput").value,
         email: document.getElementById("emailInput").value.trim(),
         password: document.getElementById("passwordInput").value,
       };
+
       btn.disabled = true;
       btn.textContent = "Creating account...";
+
       try {
         const res = await fetch("/api/signup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
+
         const data = await res.json();
+
         if (!res.ok) {
           showAlert(data.detail || "Sign up failed.");
+
           btn.disabled = false;
           btn.textContent = "Create account";
+
           return;
         }
+
         showAlert("Account created. Redirecting to login...", "success");
+
         setTimeout(() => {
           window.location.href = `/login?registered=1&email=${encodeURIComponent(payload.email)}`;
         }, 650);
+
       } catch (err) {
         showAlert("Server connection error. Make sure FastAPI is running.");
+
         btn.disabled = false;
         btn.textContent = "Create account";
       }
     });
+
   </script>
+
+  <!-- =====================================================
+       FRONTEND ONLY — ROBOT MICRO-INTERACTIONS
+
+       Completely separate from signup application logic.
+       Does not read or transmit password values.
+  ====================================================== -->
+
+  <script>
+
+    (() => {
+
+      const mascot = document.getElementById("mascotStage");
+
+      const passwordInput =
+        document.getElementById("passwordInput");
+
+      const toggleButton =
+        document.getElementById("togglePwBtn");
+
+      const passwordWrapper =
+        document.querySelector(".password-wrapper");
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+      );
+
+      let pointerX = 0;
+      let pointerY = 0;
+      let frameRequested = false;
+
+      /* -----------------------------------------------
+         Robot follows cursor
+      ------------------------------------------------ */
+
+      function updateRobotPosition() {
+
+        frameRequested = false;
+
+        if (
+          reduceMotion.matches ||
+          !finePointer.matches ||
+          mascot.classList.contains("is-private")
+        ) {
+          return;
+        }
+
+        const bounds = mascot.getBoundingClientRect();
+
+        const centerX =
+          bounds.left + bounds.width * .48;
+
+        const centerY =
+          bounds.top + bounds.height * .48;
+
+        const deltaX = pointerX - centerX;
+        const deltaY = pointerY - centerY;
+
+        const distance = Math.hypot(deltaX, deltaY);
+
+        const strength = Math.min(distance / 300, 1);
+
+        const directionX =
+          deltaX / Math.max(distance, 1);
+
+        const directionY =
+          deltaY / Math.max(distance, 1);
+
+        // Small movements keep the interaction natural.
+
+        const eyeX = directionX * strength * 9;
+        const eyeY = directionY * strength * 6;
+
+        const faceX = directionX * strength * 4;
+        const faceY = directionY * strength * 3;
+
+        mascot.style.setProperty(
+          "--eye-x",
+          `${eyeX}px`
+        );
+
+        mascot.style.setProperty(
+          "--eye-y",
+          `${eyeY}px`
+        );
+
+        mascot.style.setProperty(
+          "--face-x",
+          `${faceX}px`
+        );
+
+        mascot.style.setProperty(
+          "--face-y",
+          `${faceY}px`
+        );
+      }
+
+      document.addEventListener(
+        "pointermove",
+        (event) => {
+
+          if (
+            event.pointerType === "touch" ||
+            reduceMotion.matches ||
+            !finePointer.matches
+          ) {
+            return;
+          }
+
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+
+          if (!frameRequested) {
+            frameRequested = true;
+
+            requestAnimationFrame(
+              updateRobotPosition
+            );
+          }
+
+        },
+        { passive: true }
+      );
+
+      /* -----------------------------------------------
+         Return robot to neutral position
+      ------------------------------------------------ */
+
+      function resetRobotPosition() {
+
+        mascot.style.setProperty("--eye-x", "0px");
+        mascot.style.setProperty("--eye-y", "0px");
+
+        mascot.style.setProperty("--face-x", "0px");
+        mascot.style.setProperty("--face-y", "0px");
+
+      }
+
+      document.documentElement.addEventListener(
+        "pointerleave",
+        resetRobotPosition
+      );
+
+      window.addEventListener(
+        "blur",
+        resetRobotPosition
+      );
+
+      /* -----------------------------------------------
+         Password privacy animation
+
+         The robot covers its eyes while the password
+         field is active or the password is visible.
+      ------------------------------------------------ */
+
+      function updatePrivacyState() {
+
+        const interactingWithPassword =
+          passwordWrapper.contains(
+            document.activeElement
+          );
+
+        const passwordVisible =
+          passwordInput.type === "text";
+
+        const shouldCoverEyes =
+          interactingWithPassword || passwordVisible;
+
+        mascot.classList.toggle(
+          "is-private",
+          shouldCoverEyes
+        );
+
+        if (shouldCoverEyes) {
+          resetRobotPosition();
+        }
+
+      }
+
+      passwordWrapper.addEventListener(
+        "focusin",
+        updatePrivacyState
+      );
+
+      passwordWrapper.addEventListener(
+        "focusout",
+        () => {
+          requestAnimationFrame(updatePrivacyState);
+        }
+      );
+
+      toggleButton.addEventListener(
+        "click",
+        () => {
+          requestAnimationFrame(updatePrivacyState);
+        }
+      );
+
+      updatePrivacyState();
+
+    })();
+
+  </script>
+
 </body>
 </html>
