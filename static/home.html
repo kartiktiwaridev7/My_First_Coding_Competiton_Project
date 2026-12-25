@@ -3,973 +3,4959 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>OpportunityX — Home</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <meta
+    name="description"
+    content="Discover internships, hackathons, scholarships, grants and startup opportunities matched to your skills."
+  />
+
+  <!-- ================= TYPOGRAPHY ================= -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
+
+    /* =========================================================
+       01. DESIGN SYSTEM
+    ========================================================= */
+
     :root {
-      --bg-canvas: #F4F7FF;
-      --surface-white: #FFFFFF;
-      --ink-primary: #11131A;
-      --ink-secondary: #5B6170;
-      --border-soft: #E5E9F4;
-      --accent-blue: #2244EB;
-      --accent-blue-hover: #1A37CC;
+      --canvas: #F8FAFF;
+      --white: #FFFFFF;
+
+      --ink: #10131B;
+      --secondary: #626B7C;
+      --muted: #747E91;
+
+      --blue: #2449EF;
+      --blue-dark: #1738D7;
+      --blue-soft: #EDF2FF;
+
+      --border: #E5EAF4;
+      --input: #F8FAFD;
+
+      --danger: #BE3651;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --shadow-card:
+        0 2px 3px rgba(25, 45, 95, 0.025),
+        0 12px 24px -12px rgba(25, 45, 95, 0.09),
+        0 36px 80px -32px rgba(43, 78, 160, 0.13);
+
+      --shadow-floating:
+        0 2px 2px rgba(36, 73, 140, 0.04),
+        0 8px 14px -5px rgba(36, 73, 140, 0.08),
+        0 24px 42px -12px rgba(36, 73, 140, 0.16),
+        0 44px 70px -22px rgba(36, 73, 140, 0.09);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      min-height: 100vh;
       overflow-x: hidden;
+
+      background-color: var(--canvas);
+      color: var(--ink);
+
+      font-family:
+        'Inter',
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    .display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    .mono { font-family: 'IBM Plex Mono', monospace; }
+    ::selection {
+      background: #D9E3FF;
+      color: var(--ink);
+    }
 
-    .float-card {
-      background: var(--surface-white);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      padding: 0;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(36, 73, 239, 0.35);
+      outline-offset: 5px;
+    }
+
+    .display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 112px));
+      margin-inline: auto;
+    }
+
+
+    /* =========================================================
+       02. BACKGROUND
+    ========================================================= */
+
+    .hero-background {
+      position: relative;
+      isolation: isolate;
+
+      background:
+        radial-gradient(
+          ellipse at 76% 47%,
+          rgba(220, 231, 255, 0.67) 0%,
+          rgba(237, 243, 255, 0.4) 30%,
+          transparent 60%
+        ),
+        linear-gradient(
+          180deg,
+          #FFFFFF 0%,
+          #FBFCFF 40%,
+          #F8FAFF 100%
+        );
+    }
+
+
+    /* =========================================================
+       03. NAVIGATION
+    ========================================================= */
+
+    .navbar {
+      position: relative;
+      z-index: 100;
+
+      min-height: 92px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+
+      filter: drop-shadow(
+        0 5px 5px rgba(36, 73, 239, 0.18)
+      );
+
+      transition: transform 0.5s var(--ease);
+    }
+
+    .brand:hover .brand-mark {
+      transform: translate(3px, -3px) rotate(-8deg);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--secondary);
+
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    #userMenuWrapper {
+      position: relative;
+    }
+
+    #userMenuBtn {
+      display: block;
+      position: relative;
+
+      max-width: 190px;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      padding: 12px 39px 12px 20px;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #E3E8F2;
+      border-radius: 100px;
+
       box-shadow:
-        0 20px 50px -14px rgba(34, 68, 235, 0.11),
-        0 6px 18px -6px rgba(17, 19, 26, 0.05);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-    }
-    .float-card:hover {
-      box-shadow:
-        0 26px 56px -14px rgba(34, 68, 235, 0.16),
-        0 10px 24px -8px rgba(17, 19, 26, 0.07);
+        0 2px 3px rgba(20, 32, 64, 0.025),
+        0 6px 15px -7px rgba(20, 32, 64, 0.09);
+
+      transition:
+        transform 0.3s var(--ease),
+        border-color 0.2s ease,
+        box-shadow 0.3s ease;
     }
 
-    .float-a { animation: floatA 6.5s ease-in-out infinite; }
-    .float-b { animation: floatB 7.4s ease-in-out infinite; }
-    @keyframes floatA {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    #userMenuBtn::after {
+      content: "";
+
+      position: absolute;
+      right: 18px;
+      top: 46%;
+
+      width: 6px;
+      height: 6px;
+
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+
+      transform: translateY(-50%) rotate(45deg);
+
+      transition: transform 0.25s ease;
     }
-    @keyframes floatB {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(10px); }
+
+    #userMenuBtn[aria-expanded="true"]::after {
+      transform: translateY(-10%) rotate(225deg);
+    }
+
+    #userMenuBtn:hover {
+      transform: translateY(-2px);
+      border-color: #CDD7EB;
+
+      box-shadow:
+        0 10px 25px -10px rgba(36, 73, 160, 0.18);
+    }
+
+
+    /* ================= USER DROPDOWN ================= */
+
+    #userDropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      z-index: 110;
+
+      width: min(258px, calc(100vw - 32px));
+
+      padding: 7px;
+
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+
+      box-shadow:
+        0 8px 15px -8px rgba(20, 32, 65, 0.08),
+        0 30px 65px -15px rgba(20, 32, 65, 0.17);
+
+      transform-origin: top right;
+      animation: dropdownOpen 0.3s var(--ease);
+    }
+
+    @keyframes dropdownOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-7px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .dropdown-account {
+      padding: 12px 13px 15px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 5px;
+    }
+
+    #dropdownUserName {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #dropdownUserEmail {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    #dropdownUserName,
+    #dropdownUserEmail {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dropdown-link {
+      display: block;
+      width: 100%;
+      padding: 12px 13px;
+
+      border-radius: 12px;
+
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+
+      transition: background-color 0.2s;
+    }
+
+    .dropdown-link:hover {
+      background: var(--canvas);
+    }
+
+    .dropdown-logout {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dropdown-logout button {
+      color: var(--danger);
+    }
+
+    .dropdown-logout button:hover {
+      background: #FFF2F5;
+    }
+
+
+    /* =========================================================
+       04. HERO SECTION
+    ========================================================= */
+
+    .hero {
+      position: relative;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+
+      min-height: clamp(590px, calc(92svh - 92px), 830px);
+
+      padding-top: 20px;
+      padding-bottom: 72px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 5;
+      min-width: 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      margin-bottom: 25px;
+
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .hero-eyebrow svg {
+      color: var(--blue);
+    }
+
+    .hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(55px, 6.1vw, 84px);
+      font-weight: 800;
+      letter-spacing: -0.065em;
+      line-height: 1.1;
+    }
+
+    .hero-title-line {
+      display: block;
+      white-space: nowrap;
     }
 
     .word-stage {
+      display: block;
       position: relative;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
+
+      height: 1.36em;
+      margin-top: -0.025em;
+      margin-bottom: -0.12em;
+
       overflow: hidden;
-      height: 1.18em;
-      min-width: 100%;
-      vertical-align: bottom;
     }
+
     .rolling-word {
       display: inline-block;
-      color: var(--accent-blue);
+      padding-bottom: 0.16em;
+      line-height: 1.23;
+
+      color: var(--blue);
+
+      background: linear-gradient(
+        125deg,
+        #2144E9 10%,
+        #3866FF 95%
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+
       will-change: transform, opacity;
+
       transition:
-        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.42s ease;
+        transform 0.55s var(--ease),
+        opacity 0.45s ease;
     }
+
     .rolling-word.exit-up {
-      transform: translateY(-78%);
+      transform: translateY(-85%);
       opacity: 0;
     }
+
     .rolling-word.enter-from-below {
-      transform: translateY(78%);
+      transform: translateY(85%);
       opacity: 0;
       transition: none;
     }
 
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .hero-description {
+      max-width: 440px;
+
+      margin-top: 26px;
+
+      font-size: 18px;
+      line-height: 1.7;
+      letter-spacing: -0.025em;
+
+      color: var(--secondary);
     }
-    .delay-1 { animation-delay: 0.06s; }
-    .delay-2 { animation-delay: 0.14s; }
-    .delay-3 { animation-delay: 0.22s; }
-    .delay-4 { animation-delay: 0.30s; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 26px;
+
+      margin-top: 37px;
+    }
+
+
+    /* =========================================================
+       05. DIMENSIONAL BUTTONS
+    ========================================================= */
+
+    .btn-blue-pill {
+      position: relative;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+
+      min-height: 54px;
+      padding: 0 27px;
+
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+
+      color: white;
+
+      background: linear-gradient(
+        180deg,
+        #3B60FA 0%,
+        #2449EF 70%,
+        #2143E9 100%
+      );
+
+      border: 1px solid rgba(28, 62, 206, 0.65);
+      border-radius: 100px;
+
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        0 2px 0 #1737C4,
+        0 6px 12px -4px rgba(36, 73, 239, 0.24),
+        0 16px 32px -12px rgba(36, 73, 239, 0.4);
+
+      transition:
+        transform 0.35s var(--ease),
+        box-shadow 0.35s var(--ease),
+        filter 0.2s ease;
+    }
+
+    .btn-blue-pill svg {
+      transition: transform 0.35s var(--ease);
+    }
+
+    .btn-blue-pill:hover:not(:disabled) {
+      transform: translateY(-3px);
+
+      filter: brightness(1.04);
+
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 3px 0 #1737C4,
+        0 8px 16px -4px rgba(36, 73, 239, 0.25),
+        0 22px 35px -12px rgba(36, 73, 239, 0.45);
+    }
+
+    .btn-blue-pill:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-blue-pill:active:not(:disabled) {
+      transform: translateY(2px) scale(0.985);
+
+      box-shadow:
+        inset 0 2px 5px rgba(0, 20, 110, 0.2),
+        0 5px 12px -5px rgba(36, 73, 239, 0.3);
+    }
+
+    .btn-soft-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      min-height: 44px;
+      padding: 0 19px;
+
+      font-size: 13px;
+      font-weight: 500;
+
+      color: var(--ink);
+      background: var(--white);
+
+      border: 1px solid var(--border);
+      border-radius: 100px;
+
+      box-shadow:
+        0 2px 3px rgba(25, 42, 85, 0.03),
+        0 6px 12px -5px rgba(25, 42, 85, 0.06);
+
+      transition:
+        transform 0.3s var(--ease),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .btn-soft-pill:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #CDD7EA;
+
+      box-shadow:
+        0 8px 16px -6px rgba(30, 55, 115, 0.13);
+    }
+
+    .btn-soft-pill:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .resume-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+
+      color: var(--secondary);
+
+      transition: color 0.25s ease;
+    }
+
+    .resume-link svg {
+      transition: transform 0.3s var(--ease);
+    }
+
+    .resume-link:hover {
+      color: var(--blue);
+    }
+
+    .resume-link:hover svg {
+      transform: translateY(-3px);
+    }
+
+
+    /* =========================================================
+       06. CUSTOM 3D HERO SCENE
+    ========================================================= */
+
+    .scene {
+      --rx: 0deg;
+      --ry: 0deg;
+
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 630px;
+      aspect-ratio: 600 / 530;
+
+      margin-inline: auto;
+
+      perspective: 1150px;
+      perspective-origin: 50% 48%;
+
+      isolation: isolate;
+    }
+
+    .scene-glow {
+      position: absolute;
+
+      width: 105%;
+      height: 100%;
+
+      top: 3%;
+      left: -2.5%;
+
+      border-radius: 50%;
+
+      background: radial-gradient(
+        ellipse at center,
+        rgba(179, 203, 255, 0.27) 0%,
+        rgba(218, 231, 255, 0.16) 45%,
+        transparent 72%
+      );
+
+      pointer-events: none;
+    }
+
+    .scene-rig {
+      position: absolute;
+      inset: 0;
+
+      transform-style: preserve-3d;
+
+      transform:
+        rotateX(var(--rx))
+        rotateY(var(--ry));
+
+      transition: transform 0.65s var(--ease);
+
+      will-change: transform;
+    }
+
+    .flight-path {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      transform: translateZ(-30px);
+      pointer-events: none;
+    }
+
+    .airplane-wrapper {
+      position: absolute;
+      inset: 0;
+
+      transform: translateZ(36px);
+      transform-style: preserve-3d;
+
+      pointer-events: none;
+    }
+
+    .paper-plane {
+      width: 100%;
+      height: 100%;
+
+      overflow: visible;
+
+      transform-origin: 50% 50%;
+
+      animation: airplaneFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes airplaneFloat {
+      0%, 100% {
+        transform:
+          translateY(0)
+          rotate(-1deg);
+      }
+
+      50% {
+        transform:
+          translateY(-13px)
+          rotate(1.6deg);
+      }
+    }
+
+    .plane-shadow {
+      position: absolute;
+
+      width: 58%;
+      height: 11%;
+
+      left: 22%;
+      bottom: 17%;
+
+      border-radius: 50%;
+
+      background: radial-gradient(
+        ellipse,
+        rgba(46, 83, 180, 0.22),
+        rgba(66, 111, 211, 0.075) 48%,
+        transparent 73%
+      );
+
+      filter: blur(12px);
+
+      animation: shadowBreathe 7s ease-in-out infinite;
+
+      pointer-events: none;
+    }
+
+    @keyframes shadowBreathe {
+      0%, 100% {
+        opacity: 0.8;
+        transform: scaleX(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scaleX(0.85);
+      }
+    }
+
+
+    /* =========================================================
+       07. FLOATING OPPORTUNITY CARDS
+    ========================================================= */
+
+    .floating-position {
+      position: absolute;
+
+      width: clamp(174px, 16vw, 222px);
+
+      transform-style: preserve-3d;
+    }
+
+    .floating-position.scholarship {
+      top: 7%;
+      left: 5%;
+
+      transform:
+        translateZ(65px)
+        rotateZ(-6deg);
+
+      animation: cardFloatA 6.8s ease-in-out infinite;
+    }
+
+    .floating-position.hackathon {
+      right: 3%;
+      bottom: 5%;
+
+      transform:
+        translateZ(90px)
+        rotateZ(5deg);
+
+      animation: cardFloatB 7.6s ease-in-out infinite;
+    }
+
+    @keyframes cardFloatA {
+      0%, 100% {
+        transform:
+          translate3d(0, 0, 65px)
+          rotateZ(-6deg);
+      }
+
+      50% {
+        transform:
+          translate3d(0, -9px, 65px)
+          rotateZ(-4deg);
+      }
+    }
+
+    @keyframes cardFloatB {
+      0%, 100% {
+        transform:
+          translate3d(0, 0, 90px)
+          rotateZ(5deg);
+      }
+
+      50% {
+        transform:
+          translate3d(0, 8px, 90px)
+          rotateZ(3deg);
+      }
+    }
+
+    .opportunity-card {
+      position: relative;
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      width: 100%;
+      padding: 17px 15px;
+
+      text-align: left;
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF 20%,
+        #F8FAFF 100%
+      );
+
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 21px;
+
+      box-shadow:
+        inset 0 -1px 2px rgba(164, 183, 228, 0.19),
+        0 2px 0 #E2E9F7,
+        var(--shadow-floating);
+
+      transition:
+        transform 0.45s var(--ease),
+        box-shadow 0.45s var(--ease);
+    }
+
+    .opportunity-card:hover {
+      transform: translateY(-8px) scale(1.045);
+
+      box-shadow:
+        inset 0 -1px 2px rgba(164, 183, 228, 0.19),
+        0 3px 0 #E2E9F7,
+        0 15px 30px -9px rgba(36, 73, 140, 0.17),
+        0 35px 58px -15px rgba(36, 73, 140, 0.23);
+    }
+
+    .opportunity-card:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .opportunity-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+
+      width: 43px;
+      height: 43px;
+
+      color: var(--blue);
+
+      background: linear-gradient(
+        145deg,
+        #F3F6FF,
+        #E1EAFF
+      );
+
+      border: 1px solid #E3ECFF;
+      border-radius: 14px;
+
+      box-shadow:
+        inset 0 1px 1px white,
+        0 3px 6px rgba(50, 90, 170, 0.06);
+    }
+
+    .opportunity-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .opportunity-title {
+      display: block;
+
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+
+      color: var(--ink);
+    }
+
+    .opportunity-subtitle {
+      display: block;
+
+      margin-top: 5px;
+
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .opportunity-arrow {
+      color: #A0ABC0;
+
+      transition:
+        color 0.3s ease,
+        transform 0.3s var(--ease);
+    }
+
+    .opportunity-card:hover .opportunity-arrow {
+      transform: translate(2px, -2px);
+      color: var(--blue);
+    }
+
+
+    /* =========================================================
+       08. REVEAL ANIMATIONS
+    ========================================================= */
+
+    .reveal-up {
+      animation: revealUp 0.85s var(--ease) backwards;
+    }
+
+    .delay-1 {
+      animation-delay: 0.08s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.16s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.24s;
+    }
+
+    .delay-4 {
+      animation-delay: 0.32s;
+    }
+
+    .delay-5 {
+      animation-delay: 0.2s;
+    }
+
     @keyframes revealUp {
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .scroll-reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
     }
-    .scroll-reveal.is-visible {
+
+    .js-reveal .scroll-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+
+      transition:
+        opacity 0.8s var(--ease),
+        transform 0.8s var(--ease);
+    }
+
+    .js-reveal .scroll-reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     .panel-reveal {
-      animation: panelSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: panelSlideIn 0.55s var(--ease);
     }
+
     @keyframes panelSlideIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    /* Resume Dropzone */
-    .dropzone {
-      background-color: #F8FAFF;
-      border: 1.5px dashed #C7D2EC;
-      transition: all 0.2s ease;
-    }
-    .dropzone:hover, .dropzone.drag-active {
-      background-color: #EFF4FF;
-      border-color: var(--accent-blue);
+
+    /* =========================================================
+       09. PROFILE SECTION
+    ========================================================= */
+
+    .profile-section {
+      width: min(920px, calc(100% - 64px));
+
+      margin-inline: auto;
+      padding-top: 18px;
+      padding-bottom: 110px;
+
+      scroll-margin-top: 28px;
     }
 
-    /* Subtle Auto-Fill Flash */
-    .field-detected {
-      animation: fieldPulse 1.6s ease;
-    }
-    @keyframes fieldPulse {
-      0% { background-color: rgba(34, 68, 235, 0.12); border-color: #2244EB; }
-      100% { background-color: #F8FAFF; border-color: #E5E9F4; }
-    }
-
-    /* Scanning Progress Bar */
-    .scan-bar {
+    .profile-card {
       position: relative;
-      overflow: hidden;
+
+      padding: 43px;
+
+      background: var(--white);
+
+      border: 1px solid rgba(225, 232, 244, 0.95);
+      border-radius: 32px;
+
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 3px 0 rgba(223, 231, 246, 0.6),
+        var(--shadow-card);
     }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+
+      padding-bottom: 27px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+
+      color: var(--blue);
+    }
+
+    .step-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+
+      margin-right: 3px;
+    }
+
+    .step-indicator i {
+      display: block;
+      width: 19px;
+      height: 4px;
+
+      background: #DEE6F7;
+      border-radius: 10px;
+    }
+
+    .step-indicator i.active {
+      background: var(--blue);
+    }
+
+    .section-title {
+      margin-top: 12px;
+
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1.3;
+    }
+
+    .section-description {
+      max-width: 550px;
+
+      margin-top: 9px;
+
+      font-size: 14px;
+      line-height: 1.7;
+
+      color: var(--secondary);
+    }
+
+    .format-badge,
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 9px 14px;
+
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+
+      border-radius: 100px;
+    }
+
+    .format-badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .status-badge {
+      background: #F3F6FC;
+      color: var(--secondary);
+    }
+
+    .profile-header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+
+      flex-shrink: 0;
+    }
+
+    .profile-header-actions .btn-soft-pill {
+      min-height: 37px;
+      font-size: 12px;
+    }
+
+
+    /* =========================================================
+       10. RESUME UPLOAD
+    ========================================================= */
+
+    .dropzone {
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 17px;
+
+      width: 100%;
+      min-height: 285px;
+
+      margin-top: 28px;
+      padding: 40px 24px;
+
+      text-align: center;
+
+      background:
+        radial-gradient(
+          ellipse at 50% 30%,
+          #F0F5FF,
+          #FAFCFF 80%
+        );
+
+      border: 1.5px dashed #C7D4ED;
+      border-radius: 24px;
+
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-active {
+      border-color: var(--blue);
+
+      background: #F1F5FF;
+
+      box-shadow:
+        inset 0 0 0 5px rgba(36, 73, 239, 0.025);
+    }
+
+    .dropzone.drag-active {
+      box-shadow:
+        inset 0 0 0 6px rgba(36, 73, 239, 0.07);
+    }
+
+    .upload-icon-scene {
+      position: relative;
+
+      display: grid;
+      place-items: center;
+
+      width: 80px;
+      height: 80px;
+
+      perspective: 450px;
+    }
+
+    .upload-icon-back {
+      position: absolute;
+
+      width: 59px;
+      height: 63px;
+
+      background: linear-gradient(
+        145deg,
+        #91ADFF,
+        #365DF6
+      );
+
+      border-radius: 16px;
+
+      transform:
+        rotate(-13deg)
+        translate(-5px, -4px);
+
+      box-shadow:
+        0 10px 15px -5px rgba(36, 73, 239, 0.22);
+
+      transition: transform 0.5s var(--ease);
+    }
+
+    .upload-icon-front {
+      position: relative;
+
+      display: grid;
+      place-items: center;
+
+      width: 62px;
+      height: 65px;
+
+      color: var(--blue);
+
+      background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F4F7FF
+      );
+
+      border: 1px solid white;
+      border-radius: 17px;
+
+      transform:
+        rotate(7deg)
+        translate(4px, 3px);
+
+      box-shadow:
+        0 2px 0 #DFE7FA,
+        0 7px 15px -4px rgba(58, 91, 165, 0.16),
+        0 18px 27px -9px rgba(58, 91, 165, 0.2);
+
+      transition: transform 0.5s var(--ease);
+    }
+
+    .dropzone:hover .upload-icon-front,
+    .dropzone.drag-active .upload-icon-front {
+      transform:
+        translate(5px, -5px)
+        rotate(11deg);
+    }
+
+    .dropzone:hover .upload-icon-back,
+    .dropzone.drag-active .upload-icon-back {
+      transform:
+        translate(-7px, -7px)
+        rotate(-18deg);
+    }
+
+    .upload-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .upload-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.6;
+    }
+
+    .upload-browse {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .upload-description {
+      font-size: 13px;
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+
+    .upload-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+
+      margin-top: 25px;
+
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--secondary);
+    }
+
+    .manual-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      flex-shrink: 0;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      color: var(--ink);
+
+      transition: color 0.25s ease;
+    }
+
+    .manual-link:hover {
+      color: var(--blue);
+    }
+
+    .manual-link svg {
+      transition: transform 0.3s var(--ease);
+    }
+
+    .manual-link:hover svg {
+      transform: translateX(4px);
+    }
+
+
+    /* ================= SCANNING LOADER ================= */
+
+    #parsingState {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      width: 100%;
+      max-width: 340px;
+      margin-top: 10px;
+    }
+
+    #parsingLabel {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--blue);
+      overflow-wrap: anywhere;
+    }
+
+    .scan-bar {
+      display: block;
+      position: relative;
+
+      width: 100%;
+      height: 5px;
+
+      overflow: hidden;
+
+      background: #DCE5FF;
+      border-radius: 100px;
+    }
+
     .scan-bar::after {
       content: "";
       position: absolute;
       inset: 0;
+
       width: 40%;
-      background: linear-gradient(90deg, transparent, #2244EB, transparent);
-      animation: scanMove 1.1s ease-in-out infinite;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--blue),
+        transparent
+      );
+
+      animation: scanMove 1.15s ease-in-out infinite;
     }
+
     @keyframes scanMove {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(300%); }
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(300%);
+      }
     }
 
-    .btn-blue-pill {
-      background-color: var(--accent-blue);
-      color: #FFFFFF;
-      box-shadow: 0 12px 26px -10px rgba(34, 68, 235, 0.55);
-      transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn-blue-pill:hover:not(:disabled) {
-      background-color: var(--accent-blue-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 16px 30px -10px rgba(34, 68, 235, 0.65);
-    }
-    .btn-blue-pill:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-outline-pill {
-      background-color: transparent;
-      border: 1px solid #1E2230;
-      color: var(--ink-primary);
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
-    .btn-outline-pill:hover { background-color: rgba(255, 255, 255, 0.85); }
+    /* =========================================================
+       11. PROFILE EDITOR
+    ========================================================= */
 
-    .btn-soft-pill {
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      color: var(--ink-primary);
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
-    .btn-soft-pill:hover {
-      background-color: #F8FAFF;
-      border-color: #CBD5E1;
+    .error-box {
+      margin-top: 20px;
+      padding: 15px 18px;
+
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.6;
+
+      background: #FFF3F5;
+      border: 1px solid #FFDBE3;
+      border-radius: 15px;
+
+      color: #B82D48;
+
+      overflow-wrap: anywhere;
     }
 
-    .filter-pill {
-      background-color: #F8FAFF;
-      border: 1px solid var(--border-soft);
-      color: #475063;
-      transition: all 0.16s ease;
+    .summary-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+
+      margin-top: 23px;
+      padding: 16px 18px;
+
+      background: #F1F5FF;
+      border: 1px solid #DFE8FF;
+      border-radius: 17px;
+
+      font-size: 13px;
+      line-height: 1.5;
+
+      overflow-wrap: anywhere;
     }
-    .filter-pill:hover {
-      border-color: #B8C4E0;
-      color: var(--ink-primary);
+
+    .summary-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      min-width: 0;
+      font-weight: 500;
     }
-    .filter-pill.active {
-      background-color: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: #FFFFFF;
+
+    .summary-dot {
+      width: 7px;
+      height: 7px;
+
+      flex-shrink: 0;
+
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    #resumeSummaryNote {
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .profile-form {
+      display: flex;
+      flex-direction: column;
+      gap: 29px;
+
+      padding-top: 28px;
+    }
+
+    .form-group-title {
+      margin-bottom: 16px;
+
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+
+      color: var(--secondary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .form-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #4F596C;
+      line-height: 1.5;
     }
 
     .clean-input {
-      background-color: #F8FAFF;
-      border: 1px solid var(--border-soft);
-      color: var(--ink-primary);
-      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .clean-input:focus {
+      display: block;
+
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+
+      padding: 13px 15px;
+
+      font-size: 14px;
+      color: var(--ink);
+
+      background: var(--input);
+
+      border: 1px solid var(--border);
+      border-radius: 14px;
+
+      box-shadow:
+        inset 0 2px 3px rgba(30, 50, 85, 0.015);
+
       outline: none;
-      background-color: #FFFFFF;
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(34, 68, 235, 0.10);
+
+      transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
-    .scroll-arrow { animation: gentleBob 2.2s ease-in-out infinite; }
-    @keyframes gentleBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
+    .clean-input::placeholder {
+      color: #8A95A9;
     }
+
+    .clean-input:hover {
+      border-color: #CFD9EE;
+    }
+
+    .clean-input:focus {
+      background: var(--white);
+      border-color: var(--blue);
+
+      box-shadow:
+        0 0 0 4px rgba(36, 73, 239, 0.09),
+        0 5px 12px -6px rgba(36, 73, 239, 0.13);
+    }
+
+    textarea.clean-input {
+      min-height: 85px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    select.clean-input {
+      cursor: pointer;
+    }
+
+    .field-detected {
+      animation: fieldPulse 1.6s ease;
+    }
+
+    @keyframes fieldPulse {
+      0% {
+        background-color: #DFE9FF;
+        border-color: var(--blue);
+      }
+
+      100% {
+        background-color: var(--input);
+        border-color: var(--border);
+      }
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .filter-pill {
+      min-height: 37px;
+      padding: 9px 15px;
+
+      font-size: 12px;
+      font-weight: 500;
+
+      color: #4C586D;
+
+      background: #F8FAFE;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+
+      transition:
+        transform 0.25s var(--ease),
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .filter-pill:hover {
+      transform: translateY(-2px);
+
+      color: var(--blue);
+      border-color: #B8C9FF;
+
+      box-shadow:
+        0 5px 12px -4px rgba(36, 73, 239, 0.13);
+    }
+
+    .filter-pill:active {
+      transform: translateY(1px);
+    }
+
+    .filter-pill.active {
+      color: #FFFFFF;
+
+      background: linear-gradient(
+        180deg,
+        #262D3E,
+        #151A26
+      );
+
+      border-color: #151A26;
+
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.14),
+        0 2px 0 #080D18,
+        0 5px 10px -5px rgba(10, 18, 35, 0.25);
+    }
+
+    .criteria-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .advanced-settings {
+      padding-top: 21px;
+      border-top: 1px solid var(--border);
+    }
+
+    .advanced-settings summary {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--secondary);
+
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .advanced-settings summary:hover {
+      color: var(--blue);
+    }
+
+    .advanced-settings .grid-2 {
+      margin-top: 20px;
+    }
+
+    .advanced-settings .clean-input {
+      font-size: 12px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-note {
+      max-width: 340px;
+
+      font-size: 12px;
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+
+    .form-buttons {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .form-buttons .btn-blue-pill {
+      min-height: 46px;
+      padding: 0 22px;
+
+      font-size: 13px;
+    }
+
+
+    /* =========================================================
+       12. TOAST NOTIFICATIONS
+    ========================================================= */
+
+    #toast {
+      position: fixed;
+      z-index: 1000;
+
+      bottom: 28px;
+      right: 28px;
+
+      max-width: min(420px, calc(100vw - 40px));
+
+      padding: 15px 23px;
+
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+
+      color: white;
+
+      background: #151A26;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+
+      box-shadow:
+        0 8px 16px -6px rgba(12, 22, 44, 0.18),
+        0 22px 40px -12px rgba(12, 22, 44, 0.22);
+
+      pointer-events: none;
+
+      transition:
+        opacity 0.35s ease,
+        transform 0.45s var(--ease);
+    }
+
+    .translate-y-20 {
+      transform: translateY(85px);
+    }
+
+    .opacity-0 {
+      opacity: 0;
+    }
+
+
+    /* =========================================================
+       13. RESPONSIVE DESIGN
+    ========================================================= */
+
+    @media (max-width: 1100px) {
+
+      .container {
+        width: calc(100% - 80px);
+      }
+
+      .hero-title {
+        font-size: 6.2vw;
+      }
+
+      .hero-actions {
+        gap: 20px;
+      }
+
+      .hero-description {
+        font-size: 17px;
+      }
+
+      .opportunity-card {
+        gap: 10px;
+        padding: 14px 12px;
+        border-radius: 18px;
+      }
+
+      .opportunity-icon {
+        width: 37px;
+        height: 37px;
+        border-radius: 12px;
+      }
+
+      .opportunity-title {
+        font-size: 13px;
+      }
+
+    }
+
+
+    @media (max-width: 880px) {
+
+      .container {
+        width: calc(100% - 64px);
+      }
+
+      .navbar {
+        min-height: 80px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+        padding-top: 75px;
+        padding-bottom: 70px;
+
+        text-align: center;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: clamp(58px, 9.4vw, 78px);
+      }
+
+      .hero-description {
+        max-width: 450px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+        gap: 25px;
+      }
+
+      .scene {
+        width: min(100%, 510px);
+        margin-top: 50px;
+      }
+
+      .floating-position {
+        width: 190px;
+      }
+
+      .floating-position.scholarship {
+        top: 5%;
+        left: 5%;
+      }
+
+      .floating-position.hackathon {
+        bottom: 4%;
+        right: 5%;
+      }
+
+      .profile-card {
+        padding: 34px;
+      }
+
+      .profile-header {
+        flex-wrap: wrap;
+      }
+
+      .profile-header-actions {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+    }
+
+
+    @media (max-width: 620px) {
+
+      .container {
+        width: calc(100% - 42px);
+      }
+
+      .navbar {
+        min-height: 74px;
+        gap: 12px;
+      }
+
+      .brand {
+        gap: 7px;
+        font-size: 18px;
+      }
+
+      .brand-mark {
+        width: 29px;
+        height: 29px;
+      }
+
+      .nav-actions {
+        gap: 17px;
+      }
+
+      .nav-link {
+        font-size: 12px;
+      }
+
+      #userMenuBtn {
+        max-width: 125px;
+
+        font-size: 12px;
+
+        padding: 10px 29px 10px 14px;
+      }
+
+      #userMenuBtn::after {
+        right: 14px;
+      }
+
+      .hero {
+        padding-top: 64px;
+        padding-bottom: 60px;
+      }
+
+      .hero-eyebrow {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      .hero-title {
+        font-size: clamp(38px, 12vw, 65px);
+        letter-spacing: -0.06em;
+      }
+
+      .hero-description {
+        max-width: 330px;
+        margin-top: 21px;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        margin-top: 30px;
+        gap: 22px;
+      }
+
+      .hero-actions .btn-blue-pill {
+        min-height: 52px;
+        font-size: 14px;
+        padding: 0 23px;
+      }
+
+      .resume-link {
+        font-size: 13px;
+      }
+
+      .scene {
+        width: 100%;
+        max-width: 445px;
+
+        margin-top: 50px;
+      }
+
+      .floating-position {
+        width: clamp(138px, 42vw, 180px);
+      }
+
+      .floating-position.scholarship {
+        top: 3%;
+        left: 3%;
+      }
+
+      .floating-position.hackathon {
+        bottom: 2%;
+        right: 4%;
+      }
+
+      .opportunity-card {
+        padding: 12px 10px;
+        gap: 8px;
+        border-radius: 16px;
+      }
+
+      .opportunity-icon {
+        width: 33px;
+        height: 33px;
+        border-radius: 11px;
+      }
+
+      .opportunity-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .opportunity-title {
+        font-size: 12px;
+      }
+
+      .opportunity-subtitle {
+        font-size: 10px;
+        margin-top: 4px;
+      }
+
+      .opportunity-arrow {
+        display: none;
+      }
+
+      .profile-section {
+        width: calc(100% - 36px);
+
+        padding-top: 10px;
+        padding-bottom: 70px;
+      }
+
+      .profile-card {
+        padding: 25px 21px;
+        border-radius: 25px;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        gap: 16px;
+        padding-bottom: 23px;
+      }
+
+      .section-title {
+        font-size: 25px;
+      }
+
+      .section-description {
+        font-size: 13px;
+      }
+
+      .dropzone {
+        min-height: 270px;
+        padding: 30px 15px;
+        border-radius: 20px;
+      }
+
+      .upload-title {
+        font-size: 15px;
+      }
+
+      .upload-description {
+        font-size: 12px;
+      }
+
+      .upload-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .profile-form {
+        gap: 25px;
+      }
+
+      .summary-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .clean-input {
+        font-size: 16px;
+      }
+
+      .advanced-settings .clean-input {
+        font-size: 14px;
+      }
+
+      .form-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .form-buttons button {
+        flex: 1;
+        white-space: nowrap;
+      }
+
+      .form-buttons .btn-blue-pill,
+      .form-buttons .btn-soft-pill {
+        padding-inline: 15px;
+        font-size: 12px;
+      }
+
+      #toast {
+        right: 20px;
+        bottom: 20px;
+      }
+
+    }
+
+
+    @media (max-width: 440px) {
+
+      .developer-label {
+        display: none;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        gap: 23px;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .scene {
+        margin-top: 43px;
+      }
+
+    }
+
+
+    @media (max-width: 350px) {
+
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+      }
+
+      .nav-actions {
+        gap: 10px;
+      }
+
+      #userMenuBtn {
+        max-width: 95px;
+      }
+
+      .hero-title {
+        font-size: 11.8vw;
+      }
+
+      .floating-position {
+        width: 135px;
+      }
+
+      .form-buttons {
+        flex-direction: column;
+      }
+
+      .form-buttons button {
+        width: 100%;
+      }
+
+    }
+
+
+    /* =========================================================
+       14. ACCESSIBILITY — REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .js-reveal .scroll-reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .scene-rig {
+        transform: none;
+      }
+
+    }
+
   </style>
 </head>
-<body class="min-h-screen selection:bg-[#2244EB]/15 selection:text-[#11131A]">
 
-  <!-- ================= TOP BAR ================= -->
-  <header class="max-w-[1280px] mx-auto px-6 sm:px-12 pt-7 flex items-center justify-between reveal-up">
-    <a href="/" class="display text-[19px] font-bold tracking-[-0.025em] text-[#11131A]">
-      OpportunityX
-    </a>
+<body>
+
+  <div class="hero-background">
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="navbar container">
+
+      <a href="/" class="brand" aria-label="OpportunityX home">
+
+        <!-- Custom OpportunityX logo -->
+
+        <svg
+          class="brand-mark"
+          viewBox="0 0 40 40"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="logoBlue"
+              x1="8" y1="6"
+              x2="34" y2="35"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#7298FF"/>
+              <stop offset="1" stop-color="#2449EF"/>
+            </linearGradient>
+          </defs>
+
+          <path
+            d="M3 15.5L36 5L15.5 21L3 15.5Z"
+            fill="url(#logoBlue)"
+          />
+
+          <path
+            d="M15.5 21L36 5L18 34L15.5 21Z"
+            fill="#1537C5"
+          />
+
+          <path
+            d="M18 34L20.2 23.5L36 5L18 34Z"
+            fill="#102B9A"
+          />
+
+          <path
+            d="M20.2 23.5L36 5L29 32L20.2 23.5Z"
+            fill="#315CFF"
+          />
+        </svg>
+
+        <span>OpportunityX</span>
+
+      </a>
 
 
-<div class="flex items-center gap-3">
-   <a href="/about"
-     class="btn-soft-pill rounded-full px-5 py-2 text-[14px] font-medium">
-     About Developer
-   </a>
+      <nav class="nav-actions" aria-label="Primary navigation">
 
-
-
-    <div class="relative" id="userMenuWrapper">
-      <button id="userMenuBtn" type="button" onclick="toggleUserMenu()"
-        class="btn-outline-pill rounded-full px-6 py-2 text-[14px] font-medium cursor-pointer">
-        Account
-      </button>
-
-      <div id="userDropdown"
-        class="hidden absolute right-0 mt-2.5 w-56 rounded-2xl bg-white border border-[#E5E9F4] shadow-[0_18px_45px_-14px_rgba(34,68,235,0.14)] py-1.5 z-40">
-        <div class="px-4 py-2.5 border-b border-[#E5E9F4]">
-          <div id="dropdownUserName" class="text-[13px] font-semibold text-[#11131A] truncate">Signed in</div>
-          <div id="dropdownUserEmail" class="text-[11px] text-[#5B6170] truncate mt-0.5"></div>
-        </div>
-        <a href="#edit-profile" onclick="closeUserMenu()" class="block px-4 py-2 text-[13px] text-[#374151] hover:bg-[#F4F7FF]">
-          Upload resume / Edit profile
+        <a
+          href="/about"
+          class="nav-link"
+          aria-label="About Developer"
+        >
+          About<span class="developer-label"> Developer</span>
         </a>
-        <a href="/dashboard" class="block px-4 py-2 text-[13px] text-[#374151] hover:bg-[#F4F7FF]">
-          Open matches dashboard
-        </a>
-       <div class="border-t border-[#E5E9F4] mt-1 pt-1">
-              <button type="button" onclick="logoutUser()"
-                class="w-full text-left px-4 py-2 text-[13px] text-rose-600 hover:bg-rose-50/70 font-medium cursor-pointer">
+
+
+        <div id="userMenuWrapper">
+
+          <button
+            id="userMenuBtn"
+            type="button"
+            onclick="toggleUserMenu()"
+            aria-expanded="false"
+            aria-controls="userDropdown"
+          >
+            Account
+          </button>
+
+
+          <div id="userDropdown" class="hidden">
+
+            <div class="dropdown-account">
+
+              <div id="dropdownUserName">
+                Signed in
+              </div>
+
+              <div id="dropdownUserEmail"></div>
+
+            </div>
+
+
+            <a
+              href="#edit-profile"
+              onclick="closeUserMenu()"
+              class="dropdown-link"
+            >
+              Upload resume / Edit profile
+            </a>
+
+            <a
+              href="/dashboard"
+              class="dropdown-link"
+            >
+              Open matches dashboard
+            </a>
+
+
+            <div class="dropdown-logout">
+
+              <button
+                type="button"
+                onclick="logoutUser()"
+                class="dropdown-link"
+              >
                 Log out
               </button>
+
             </div>
+
           </div>
+
         </div>
-      </div>
+
+      </nav>
+
     </header>
 
-  <!-- ================= HERO SECTION WITH FLOATING CARDS ================= -->
-  <section class="relative max-w-[1240px] mx-auto px-6 sm:px-12 min-h-[calc(100vh-88px)] flex flex-col items-center justify-center py-16">
 
-    <!-- Floating Card 1: Top-Right -->
-    <button type="button" onclick="focusStreamFromCard('scholarship')"
-      class="float-card float-a hidden lg:block text-left rounded-2xl px-6 py-5 w-[245px] absolute top-[18%] right-8 xl:right-12 cursor-pointer">
-      <div class="display text-[16px] font-bold text-[#11131A] tracking-[-0.01em]">Scholarships</div>
-      <div class="text-[14px] text-[#5B6170] mt-1">For students</div>
-    </button>
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
 
-    <!-- Floating Card 2: Bottom-Left -->
-    <button type="button" onclick="focusStreamFromCard('hackathon')"
-      class="float-card float-b hidden lg:block text-left rounded-2xl px-6 py-5 w-[245px] absolute bottom-[16%] left-8 xl:left-12 cursor-pointer">
-      <div class="display text-[16px] font-bold text-[#11131A] tracking-[-0.01em]">Hackathons</div>
-      <div class="text-[14px] text-[#5B6170] mt-1">Cash prizes</div>
-    </button>
+    <section class="hero container" id="hero">
 
-    <!-- Centered Hero Copy -->
-    <div class="text-center max-w-2xl mx-auto relative z-10">
-      <p class="reveal-up delay-1 text-[15px] sm:text-[16px] font-medium text-[#11131A]/85 mb-5">
-        Matched to your skills
-      </p>
 
-      <h1 class="reveal-up delay-2 display text-[48px] sm:text-[68px] md:text-[76px] font-bold tracking-[-0.04em] leading-[1.04] text-[#11131A]">
-        <span class="block">Find your next</span>
-        <span class="word-stage mt-0.5">
-          <span id="rotatingWord" class="rolling-word">internship.</span>
-        </span>
-      </h1>
+      <!-- ================= LEFT CONTENT ================= -->
 
-      <p class="reveal-up delay-3 text-[16px] sm:text-[18px] text-[#11131A]/85 mt-6 mb-9">
-        Real listings, ranked for you.
-      </p>
+      <div class="hero-copy">
 
-      <div class="reveal-up delay-4 flex flex-col items-center gap-4">
-        <a href="/dashboard"
-          class="btn-blue-pill rounded-full px-8 py-3.5 text-[15px] font-semibold inline-flex items-center justify-center">
-          Show my matches
-        </a>
+        <div class="hero-eyebrow reveal-up delay-1">
 
-        <a href="#edit-profile"
-          class="text-[13px] font-medium text-[#5B6170] hover:text-[#11131A] transition inline-flex items-center gap-1.5 mt-1">
-          <span>Upload resume to auto-fill your profile</span>
-          <span class="scroll-arrow inline-block">&darr;</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Mobile / Tablet Floating Cards -->
-    <div class="grid grid-cols-2 gap-4 w-full max-w-md mt-12 lg:hidden reveal-up delay-4">
-      <button type="button" onclick="focusStreamFromCard('hackathon')"
-        class="float-card rounded-2xl px-5 py-4 text-left cursor-pointer">
-        <div class="display text-[15px] font-bold text-[#11131A]">Hackathons</div>
-        <div class="text-[13px] text-[#5B6170] mt-0.5">Cash prizes</div>
-      </button>
-      <button type="button" onclick="focusStreamFromCard('scholarship')"
-        class="float-card rounded-2xl px-5 py-4 text-left cursor-pointer">
-        <div class="display text-[15px] font-bold text-[#11131A]">Scholarships</div>
-        <div class="text-[13px] text-[#5B6170] mt-0.5">For students</div>
-      </button>
-    </div>
-  </section>
-
-  <!-- ================= DOWNSIDE: STEP 1 RESUME UPLOAD -> STEP 2 EDIT PROFILE BOX ================= -->
-  <section id="edit-profile" class="max-w-[900px] mx-auto px-6 sm:px-8 pb-24 pt-6 scroll-mt-8 scroll-reveal">
-
-    <!-- STEP 1: STRICT PDF / WORD RESUME UPLOAD CARD -->
-    <div id="resumeUploadCard" class="float-card rounded-[28px] p-7 sm:p-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E9F4]">
-        <div>
-          <span class="text-[12px] font-semibold uppercase tracking-wider text-[#2244EB]">Step 1 · Smart Resume Scan</span>
-          <h2 class="display text-[26px] font-bold tracking-[-0.025em] text-[#11131A] mt-1">
-            Upload your resume first
-          </h2>
-          <p class="text-[14px] text-[#5B6170] mt-1">
-            We automatically detect your name, email ID, date of birth, and skill set—then open your profile box to review or edit.
-          </p>
-        </div>
-        <span class="text-[12px] font-medium text-[#2244EB] bg-[#EFF4FF] px-3.5 py-1.5 rounded-full shrink-0">
-          PDF or Word (.docx) only
-        </span>
-      </div>
-
-      <!-- Inline Validation Error -->
-      <div id="uploadErrorBox" class="hidden mt-5 rounded-xl px-4 py-3 text-[13px] font-medium bg-rose-50 border border-rose-200 text-rose-700"></div>
-
-      <!-- Drag & Drop / File Picker -->
-      <div id="resumeDropzone"
-        onclick="document.getElementById('resumeFileInput').click()"
-        class="dropzone mt-6 rounded-2xl px-6 py-12 text-center cursor-pointer flex flex-col items-center justify-center gap-3">
-
-        <input id="resumeFileInput" type="file"
-          accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-          class="hidden" />
-
-        <div class="w-12 h-12 rounded-2xl bg-white border border-[#E5E9F4] shadow-sm flex items-center justify-center text-[#2244EB]">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16.5v1.25A2.25 2.25 0 0 0 6.25 20h11.5A2.25 2.25 0 0 0 20 17.75V16.5" />
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2C12 8 8 12 2 12C8 12 12 16 12 22C12 16 16 12 22 12C16 12 12 8 12 2Z"
+              fill="currentColor"
+            />
           </svg>
+
+          <span>Matched to your skills</span>
+
         </div>
 
-        <div class="space-y-1">
-          <p class="display text-[16px] font-semibold text-[#11131A]">
-            Drop your resume here, or <span class="text-[#2244EB] underline underline-offset-4">browse file</span>
-          </p>
-          <p class="text-[13px] text-[#5B6170]">
-            Accepted formats: <span class="font-medium text-[#11131A]">.pdf</span> and <span class="font-medium text-[#11131A]">.docx</span> (Word) · Max 5 MB
-          </p>
+
+        <h1 class="hero-title reveal-up delay-2">
+
+          <span class="hero-title-line">
+            Find your next
+          </span>
+
+          <span class="word-stage" aria-hidden="true">
+            <span id="rotatingWord" class="rolling-word">
+              internship.
+            </span>
+          </span>
+
+          <span class="sr-only">
+            internship, hackathon, grant, scholarship or startup.
+          </span>
+
+        </h1>
+
+
+        <p class="hero-description reveal-up delay-3">
+          Real opportunities, ranked for you.
+        </p>
+
+
+        <div class="hero-actions reveal-up delay-4">
+
+          <a href="/dashboard" class="btn-blue-pill">
+
+            Show my matches
+
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12H19"/>
+              <path d="M12 5L19 12L12 19"/>
+            </svg>
+
+          </a>
+
+
+          <a href="#edit-profile" class="resume-link">
+
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 16V4"/>
+              <path d="M7 9L12 4L17 9"/>
+              <path d="M4 16V18A2 2 0 0 0 6 20H18A2 2 0 0 0 20 18V16"/>
+            </svg>
+
+            Upload resume
+
+          </a>
+
         </div>
 
-        <!-- Scanning Loader (visible while parsing) -->
-        <div id="parsingState" class="hidden w-full max-w-xs mt-3 space-y-2">
-          <div class="scan-bar h-1.5 w-full rounded-full bg-[#DCE4FA]"></div>
-          <p id="parsingLabel" class="text-[12px] font-medium text-[#2244EB]">Reading resume &amp; extracting details...</p>
-        </div>
       </div>
 
-      <!-- Quiet Manual Fallback Link -->
-      <div class="mt-6 pt-5 border-t border-[#E5E9F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[#5B6170]">
-        <span>Other formats (images, .txt, .zip, legacy .doc) are blocked automatically.</span>
-        <button type="button" onclick="openProfileBox(false)"
-          class="text-[#11131A] font-medium hover:text-[#2244EB] underline underline-offset-4 transition cursor-pointer shrink-0">
-          Skip &amp; edit profile manually &rarr;
-        </button>
+
+      <!-- ===================================================
+           RIGHT SIDE — CUSTOM 3D ILLUSTRATION
+      ==================================================== -->
+
+      <div class="scene reveal-up delay-5" id="heroScene">
+
+        <div class="scene-glow" aria-hidden="true"></div>
+
+        <div class="plane-shadow" aria-hidden="true"></div>
+
+
+        <div class="scene-rig" id="sceneRig">
+
+
+          <!-- Subtle flight trajectory -->
+
+          <svg
+            class="flight-path"
+            viewBox="0 0 600 530"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+
+              <linearGradient
+                id="flightGradient"
+                x1="10" y1="410"
+                x2="244" y2="287"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#A8BEF9" stop-opacity="0.15"/>
+                <stop offset="0.5" stop-color="#91ACF2" stop-opacity="0.67"/>
+                <stop offset="1" stop-color="#7396F4" stop-opacity="0.75"/>
+              </linearGradient>
+
+            </defs>
+
+            <path
+              d="
+                M8 398
+                C74 434 164 397 165 345
+                C166 295 91 293 99 341
+                C107 390 195 368 239 281
+              "
+              stroke="url(#flightGradient)"
+              stroke-width="1.8"
+              stroke-dasharray="5 9"
+              stroke-linecap="round"
+            />
+
+          </svg>
+
+
+          <!-- ===============================================
+               ORIGINAL DIMENSIONAL PAPER AIRPLANE
+          ================================================ -->
+
+          <div class="airplane-wrapper">
+
+            <svg
+              class="paper-plane"
+              viewBox="0 0 600 530"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              aria-hidden="true"
+            >
+
+              <defs>
+
+                <!-- Left wing lighting -->
+
+                <linearGradient
+                  id="leftWing"
+                  x1="100" y1="113"
+                  x2="263" y2="282"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#D0E1FF"/>
+                  <stop offset="0.33" stop-color="#92B2FF"/>
+                  <stop offset="0.7" stop-color="#4F7AFF"/>
+                  <stop offset="1" stop-color="#2047E8"/>
+                </linearGradient>
+
+
+                <!-- Right wing lighting -->
+
+                <linearGradient
+                  id="rightWing"
+                  x1="361" y1="198"
+                  x2="456" y2="329"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#8FB0FF"/>
+                  <stop offset="0.32" stop-color="#5B82FF"/>
+                  <stop offset="0.69" stop-color="#315CFA"/>
+                  <stop offset="1" stop-color="#1F43E5"/>
+                </linearGradient>
+
+
+                <!-- Inner folded surface -->
+
+                <linearGradient
+                  id="innerFace"
+                  x1="214" y1="259"
+                  x2="295" y2="322"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#2248D9"/>
+                  <stop offset="0.48" stop-color="#1739C8"/>
+                  <stop offset="1" stop-color="#10288A"/>
+                </linearGradient>
+
+
+                <!-- Dark fold -->
+
+                <linearGradient
+                  id="innerShadow"
+                  x1="258" y1="358"
+                  x2="441" y2="176"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#112C9B"/>
+                  <stop offset="0.6" stop-color="#0F267F"/>
+                  <stop offset="1" stop-color="#284FD8"/>
+                </linearGradient>
+
+
+                <!-- Thickness of the paper -->
+
+                <linearGradient
+                  id="wingEdge"
+                  x1="285" y1="277"
+                  x2="404" y2="370"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#244BCF"/>
+                  <stop offset="1" stop-color="#1235BE"/>
+                </linearGradient>
+
+
+                <!-- Soft edge highlight -->
+
+                <linearGradient
+                  id="edgeLight"
+                  x1="70" y1="208"
+                  x2="527" y2="91"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#FFFFFF" stop-opacity="0.9"/>
+                  <stop offset="1" stop-color="#E3EEFF" stop-opacity="0.3"/>
+                </linearGradient>
+
+
+                <!-- Reflective light on airplane -->
+
+                <radialGradient
+                  id="planeReflection"
+                  cx="0"
+                  cy="0"
+                  r="1"
+                  gradientTransform="translate(415 190) rotate(112) scale(200 270)"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#FFFFFF" stop-opacity="0.28"/>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+                </radialGradient>
+
+
+                <!-- Realistic ambient shadow -->
+
+                <filter
+                  id="airplaneDepth"
+                  x="-40%"
+                  y="-40%"
+                  width="190%"
+                  height="220%"
+                  color-interpolation-filters="sRGB"
+                >
+
+                  <feDropShadow
+                    dx="0"
+                    dy="31"
+                    stdDeviation="27"
+                    flood-color="#2E58C1"
+                    flood-opacity="0.16"
+                  />
+
+                  <feDropShadow
+                    dx="0"
+                    dy="10"
+                    stdDeviation="7"
+                    flood-color="#3E61C3"
+                    flood-opacity="0.08"
+                  />
+
+                </filter>
+
+              </defs>
+
+
+              <g
+                filter="url(#airplaneDepth)"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+
+                <!-- Rear thickness -->
+
+                <path
+                  d="
+                    M68 207
+                    L68 213
+                    L218 273
+                    L527 91
+                    Z
+                  "
+                  fill="#315DDC"
+                />
+
+
+                <!-- Inner vertical fold thickness -->
+
+                <path
+                  d="
+                    M217 266
+                    L220 274
+                    L244 381
+                    L248 376
+                    L239 316
+                    Z
+                  "
+                  fill="#1A37AB"
+                />
+
+
+                <!-- Rear wing -->
+
+                <path
+                  d="
+                    M68 207
+                    L527 91
+                    L217 266
+                    Z
+                  "
+                  fill="url(#leftWing)"
+                />
+
+
+                <!-- Soft reflected light -->
+
+                <path
+                  d="
+                    M68 207
+                    L527 91
+                    L217 266
+                    Z
+                  "
+                  fill="url(#planeReflection)"
+                />
+
+
+                <!-- Rear edge highlight -->
+
+                <path
+                  d="M69 207L526 91"
+                  stroke="url(#edgeLight)"
+                  stroke-width="2"
+                />
+
+
+                <!-- Inner folded side -->
+
+                <path
+                  d="
+                    M217 266
+                    L527 91
+                    L244 376
+                    Z
+                  "
+                  fill="url(#innerFace)"
+                />
+
+
+                <!-- Inner crease -->
+
+                <path
+                  d="
+                    M244 376
+                    L277 286
+                    L527 91
+                    Z
+                  "
+                  fill="url(#innerShadow)"
+                />
+
+
+                <!-- Fold separating light and shadow -->
+
+                <path
+                  d="M217 266L527 91"
+                  stroke="#B5CBFF"
+                  stroke-opacity="0.72"
+                  stroke-width="1.7"
+                />
+
+
+                <!-- Vertical folded edge -->
+
+                <path
+                  d="M218 267L244 376"
+                  stroke="#567AEB"
+                  stroke-opacity="0.82"
+                  stroke-width="2"
+                />
+
+
+                <!-- Wing depth -->
+
+                <path
+                  d="
+                    M277 286
+                    L397 366
+                    L397 373
+                    L277 292
+                    Z
+                  "
+                  fill="url(#wingEdge)"
+                />
+
+
+                <!-- Outer wing thickness -->
+
+                <path
+                  d="
+                    M397 366
+                    L527 91
+                    L398 373
+                    Z
+                  "
+                  fill="#2145CD"
+                />
+
+
+                <!-- Main front wing -->
+
+                <path
+                  d="
+                    M277 286
+                    L527 91
+                    L397 366
+                    Z
+                  "
+                  fill="url(#rightWing)"
+                />
+
+
+                <!-- Front wing reflection -->
+
+                <path
+                  d="
+                    M277 286
+                    L527 91
+                    L397 366
+                    Z
+                  "
+                  fill="url(#planeReflection)"
+                  opacity="0.75"
+                />
+
+
+                <!-- Bright bevel -->
+
+                <path
+                  d="M277 286L527 91"
+                  stroke="#D5E3FF"
+                  stroke-opacity="0.8"
+                  stroke-width="2"
+                />
+
+
+                <!-- Lower bevel -->
+
+                <path
+                  d="M278 286L397 366"
+                  stroke="#83A1FF"
+                  stroke-opacity="0.65"
+                  stroke-width="1.6"
+                />
+
+
+                <!-- Outer edge reflection -->
+
+                <path
+                  d="M397 366L527 91"
+                  stroke="#A6C0FF"
+                  stroke-opacity="0.7"
+                  stroke-width="1.5"
+                />
+
+              </g>
+
+            </svg>
+
+          </div>
+
+
+          <!-- ===============================================
+               FLOATING SCHOLARSHIPS CARD
+          ================================================ -->
+
+          <div class="floating-position scholarship">
+
+            <button
+              type="button"
+              onclick="focusStreamFromCard('scholarship')"
+              class="opportunity-card"
+              aria-label="Select scholarships"
+            >
+
+              <span class="opportunity-icon">
+
+                <svg
+                  width="23"
+                  height="23"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 9L12 4L22 9L12 14L2 9Z"/>
+                  <path d="M6 11V16C9 19 15 19 18 16V11"/>
+                  <path d="M22 9V15"/>
+                </svg>
+
+              </span>
+
+
+              <span class="opportunity-content">
+
+                <span class="opportunity-title">
+                  Scholarships
+                </span>
+
+                <span class="opportunity-subtitle">
+                  For students
+                </span>
+
+              </span>
+
+
+              <svg
+                class="opportunity-arrow"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7"/>
+                <path d="M7 7H17V17"/>
+              </svg>
+
+            </button>
+
+          </div>
+
+
+          <!-- ===============================================
+               FLOATING HACKATHONS CARD
+          ================================================ -->
+
+          <div class="floating-position hackathon">
+
+            <button
+              type="button"
+              onclick="focusStreamFromCard('hackathon')"
+              class="opportunity-card"
+              aria-label="Select hackathons"
+            >
+
+              <span class="opportunity-icon">
+
+                <svg
+                  width="23"
+                  height="23"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7L2 12L7 17"/>
+                  <path d="M17 7L22 12L17 17"/>
+                  <path d="M14 4L10 20"/>
+                </svg>
+
+              </span>
+
+
+              <span class="opportunity-content">
+
+                <span class="opportunity-title">
+                  Hackathons
+                </span>
+
+                <span class="opportunity-subtitle">
+                  Cash prizes
+                </span>
+
+              </span>
+
+
+              <svg
+                class="opportunity-arrow"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7"/>
+                <path d="M7 7H17V17"/>
+              </svg>
+
+            </button>
+
+          </div>
+
+
+        </div>
+
       </div>
-    </div>
 
-    <!-- STEP 2: EXACT "EDIT YOUR MATCH PROFILE" BOX (OPENS AFTER RESUME PARSE) -->
-    <div id="profileEditorCard" class="hidden float-card rounded-[28px] p-7 sm:p-10 panel-reveal">
+    </section>
 
-      <!-- Card Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E9F4]">
+  </div>
+
+
+  <!-- =====================================================
+       RESUME UPLOAD & PROFILE EDITOR
+  ====================================================== -->
+
+  <main id="edit-profile" class="profile-section scroll-reveal">
+
+
+    <!-- ===================================================
+         STEP 1 — RESUME UPLOAD
+    ==================================================== -->
+
+    <section id="resumeUploadCard" class="profile-card">
+
+      <div class="profile-header">
+
         <div>
-          <span class="text-[12px] font-semibold uppercase tracking-wider text-[#2244EB]">Your Profile</span>
-          <h2 class="display text-[26px] font-bold tracking-[-0.025em] text-[#11131A] mt-1">
+
+          <span class="section-kicker">
+
+            <span class="step-indicator" aria-hidden="true">
+              <i class="active"></i>
+              <i></i>
+            </span>
+
+            Step 1 · Smart resume scan
+
+          </span>
+
+
+          <h2 class="section-title">
+            Upload your resume
+          </h2>
+
+
+          <p class="section-description">
+            We'll detect your name, email, birth date and skills.
+            Review or edit everything before searching.
+          </p>
+
+        </div>
+
+
+        <span class="format-badge">
+          PDF or Word (.docx)
+        </span>
+
+      </div>
+
+
+      <!-- Inline validation error -->
+
+      <div
+        id="uploadErrorBox"
+        class="error-box hidden"
+        role="alert"
+      ></div>
+
+
+      <!-- File input -->
+
+      <input
+        id="resumeFileInput"
+        type="file"
+        accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        class="hidden"
+      />
+
+
+      <!-- Drag and drop area -->
+
+      <button
+        id="resumeDropzone"
+        type="button"
+        onclick="document.getElementById('resumeFileInput').click()"
+        class="dropzone"
+      >
+
+        <!-- Dimensional document icon -->
+
+        <span class="upload-icon-scene" aria-hidden="true">
+
+          <span class="upload-icon-back"></span>
+
+          <span class="upload-icon-front">
+
+            <svg
+              width="29"
+              height="29"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 16V4"/>
+              <path d="M7 9L12 4L17 9"/>
+              <path d="M4 16V18A2 2 0 0 0 6 20H18A2 2 0 0 0 20 18V16"/>
+            </svg>
+
+          </span>
+
+        </span>
+
+
+        <span class="upload-copy">
+
+          <span class="upload-title">
+            Drop your resume here, or
+            <span class="upload-browse">browse file</span>
+          </span>
+
+          <span class="upload-description">
+            PDF or DOCX · Maximum file size 5 MB
+          </span>
+
+        </span>
+
+
+        <!-- Resume parsing progress -->
+
+        <span
+          id="parsingState"
+          class="hidden"
+          role="status"
+          aria-live="polite"
+        >
+
+          <span class="scan-bar"></span>
+
+          <span id="parsingLabel">
+            Reading resume &amp; extracting details...
+          </span>
+
+        </span>
+
+      </button>
+
+
+      <div class="upload-footer">
+
+        <span>
+          Only PDF and modern Word documents are supported.
+        </span>
+
+
+        <button
+          type="button"
+          onclick="openProfileBox(false)"
+          class="manual-link"
+        >
+
+          Edit profile manually
+
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12H19"/>
+            <path d="M12 5L19 12L12 19"/>
+          </svg>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         STEP 2 — PROFILE EDITOR
+    ==================================================== -->
+
+    <section
+      id="profileEditorCard"
+      class="profile-card hidden panel-reveal"
+    >
+
+      <div class="profile-header">
+
+        <div>
+
+          <span class="section-kicker">
+
+            <span class="step-indicator" aria-hidden="true">
+              <i class="active"></i>
+              <i class="active"></i>
+            </span>
+
+            Step 2 · Your profile
+
+          </span>
+
+
+          <h2 class="section-title">
             Edit your match profile
           </h2>
-          <p class="text-[14px] text-[#5B6170] mt-1">
-            Update your details, skills, or streams. Click <span class="text-[#11131A] font-medium">Save &amp; search</span> to launch live results.
+
+
+          <p class="section-description">
+            Update your details, skills and opportunity preferences.
+            Select Save &amp; search to launch live results.
           </p>
+
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="showResumeUploadCard()"
-            class="btn-soft-pill text-[12px] font-medium px-3.5 py-1.5 rounded-full cursor-pointer">
+
+
+        <div class="profile-header-actions">
+
+          <button
+            type="button"
+            onclick="showResumeUploadCard()"
+            class="btn-soft-pill"
+          >
             Upload another resume
           </button>
-          <span id="savedStatusBadge" class="text-[12px] font-medium text-[#5B6170] bg-[#F4F7FF] px-3.5 py-1.5 rounded-full">
+
+
+          <span id="savedStatusBadge" class="status-badge">
             Synced with database
           </span>
+
         </div>
+
       </div>
 
-      <!-- Resume Extraction Summary Banner -->
-      <div id="resumeSummaryBanner" class="hidden mt-5 rounded-2xl px-4 py-3.5 bg-[#EFF4FF] border border-[#D4E0FF] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px]">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-2 h-2 rounded-full bg-[#2244EB] shrink-0"></span>
-          <span id="resumeSummaryText" class="text-[#11131A] font-medium truncate"></span>
+
+      <!-- Resume extraction summary -->
+
+      <div
+        id="resumeSummaryBanner"
+        class="summary-banner hidden"
+      >
+
+        <div class="summary-main">
+
+          <span class="summary-dot"></span>
+
+          <span id="resumeSummaryText"></span>
+
         </div>
-        <span id="resumeSummaryNote" class="text-[12px] text-[#5B6170] shrink-0">Review or edit any field below</span>
+
+
+        <span id="resumeSummaryNote">
+          Review or edit any field below
+        </span>
+
       </div>
 
-      <!-- Form Error Box -->
-      <div id="profileErrorBox" class="hidden mt-4 rounded-xl px-4 py-3 text-[13px] font-medium bg-rose-50 border border-rose-200 text-rose-700"></div>
 
-      <form id="profileForm" class="pt-7 space-y-7">
+      <!-- Profile validation error -->
 
-        <!-- 1. Account Details (All editable after resume auto-detection) -->
-        <div class="space-y-3">
-          <div class="text-[12px] font-semibold uppercase tracking-wider text-[#5B6170]">Account details</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-[#5B6170] mb-1.5">Full name</label>
-              <input id="nameInput" type="text" required placeholder="Your name"
-                class="clean-input w-full rounded-xl px-4 py-2.5 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-[#5B6170] mb-1.5">Birth date</label>
-              <input id="dobInput" type="date" required
-                class="clean-input w-full rounded-xl px-4 py-2.5 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-[#5B6170] mb-1.5">Email ID</label>
-              <input id="emailInput" type="email" required placeholder="you@example.com"
-                class="clean-input w-full rounded-xl px-4 py-2.5 text-sm" />
-            </div>
+      <div
+        id="profileErrorBox"
+        class="error-box hidden"
+        role="alert"
+      ></div>
+
+
+      <!-- ================= PROFILE FORM ================= -->
+
+      <form id="profileForm" class="profile-form">
+
+
+        <!-- Account details -->
+
+        <div>
+
+          <div class="form-group-title">
+            Account details
           </div>
+
+
+          <div class="grid-3">
+
+            <div class="field">
+
+              <label for="nameInput" class="field-label">
+                Full name
+              </label>
+
+              <input
+                id="nameInput"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your name"
+                class="clean-input"
+              />
+
+            </div>
+
+
+            <div class="field">
+
+              <label for="dobInput" class="field-label">
+                Birth date
+              </label>
+
+              <input
+                id="dobInput"
+                type="date"
+                required
+                autocomplete="bday"
+                class="clean-input"
+              />
+
+            </div>
+
+
+            <div class="field">
+
+              <label for="emailInput" class="field-label">
+                Email ID
+              </label>
+
+              <input
+                id="emailInput"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="clean-input"
+              />
+
+            </div>
+
+          </div>
+
         </div>
 
-        <div class="border-t border-[#E5E9F4]"></div>
 
-        <!-- 2. Quick Presets & Opportunity Streams -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="space-y-2.5">
-            <span class="block text-xs font-medium text-[#5B6170]">Quick presets</span>
-            <div class="grid grid-cols-4 gap-2">
-              <button type="button" onclick="applyPreset('ai')" class="filter-pill text-xs font-medium py-2 rounded-full cursor-pointer">AI / ML</button>
-              <button type="button" onclick="applyPreset('fullstack')" class="filter-pill text-xs font-medium py-2 rounded-full cursor-pointer">Web</button>
-              <button type="button" onclick="applyPreset('founder')" class="filter-pill text-xs font-medium py-2 rounded-full cursor-pointer">Founder</button>
-              <button type="button" onclick="applyPreset('student')" class="filter-pill text-xs font-medium py-2 rounded-full cursor-pointer">Scholar</button>
+        <div class="form-divider"></div>
+
+
+        <!-- Quick presets and opportunity streams -->
+
+        <div class="grid-2">
+
+          <div class="field">
+
+            <span class="field-label">
+              Quick presets
+            </span>
+
+
+            <div class="pill-group">
+
+              <button
+                type="button"
+                onclick="applyPreset('ai')"
+                class="filter-pill"
+              >
+                AI / ML
+              </button>
+
+
+              <button
+                type="button"
+                onclick="applyPreset('fullstack')"
+                class="filter-pill"
+              >
+                Web
+              </button>
+
+
+              <button
+                type="button"
+                onclick="applyPreset('founder')"
+                class="filter-pill"
+              >
+                Founder
+              </button>
+
+
+              <button
+                type="button"
+                onclick="applyPreset('student')"
+                class="filter-pill"
+              >
+                Scholar
+              </button>
+
             </div>
+
           </div>
 
-          <div class="space-y-2.5">
-            <span class="block text-xs font-medium text-[#5B6170]">Opportunity streams to search</span>
-            <div id="categoryGroup" class="flex flex-wrap gap-2">
-              <button type="button" data-cat="internship" class="filter-pill active text-xs font-medium px-3.5 py-2 rounded-full cursor-pointer">Internships</button>
-              <button type="button" data-cat="hackathon" class="filter-pill active text-xs font-medium px-3.5 py-2 rounded-full cursor-pointer">Hackathons</button>
-              <button type="button" data-cat="scholarship" class="filter-pill text-xs font-medium px-3.5 py-2 rounded-full cursor-pointer">Scholarships</button>
-              <button type="button" data-cat="grant" class="filter-pill text-xs font-medium px-3.5 py-2 rounded-full cursor-pointer">Grants</button>
-              <button type="button" data-cat="startup_program" class="filter-pill text-xs font-medium px-3.5 py-2 rounded-full cursor-pointer">Startups</button>
+
+          <div class="field">
+
+            <span class="field-label">
+              Opportunity streams to search
+            </span>
+
+
+            <div id="categoryGroup" class="pill-group">
+
+              <button
+                type="button"
+                data-cat="internship"
+                class="filter-pill active"
+              >
+                Internships
+              </button>
+
+
+              <button
+                type="button"
+                data-cat="hackathon"
+                class="filter-pill active"
+              >
+                Hackathons
+              </button>
+
+
+              <button
+                type="button"
+                data-cat="scholarship"
+                class="filter-pill"
+              >
+                Scholarships
+              </button>
+
+
+              <button
+                type="button"
+                data-cat="grant"
+                class="filter-pill"
+              >
+                Grants
+              </button>
+
+
+              <button
+                type="button"
+                data-cat="startup_program"
+                class="filter-pill"
+              >
+                Startups
+              </button>
+
             </div>
+
           </div>
+
         </div>
 
-        <!-- 3. Search Criteria Inputs -->
-        <div class="space-y-4">
-          <div>
-            <label class="block text-xs font-medium text-[#5B6170] mb-1.5">Technical &amp; core skills</label>
-            <input id="skillsInput" type="text" required
+
+        <!-- Search criteria -->
+
+        <div class="criteria-fields">
+
+          <div class="field">
+
+            <label for="skillsInput" class="field-label">
+              Technical &amp; core skills
+            </label>
+
+            <input
+              id="skillsInput"
+              type="text"
+              required
               placeholder="Python, Machine Learning, FastAPI, React"
-              class="clean-input w-full rounded-xl px-4 py-3 text-sm" />
+              class="clean-input"
+            />
+
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-[#5B6170] mb-1.5">Interests &amp; focus domains</label>
-              <input id="interestsInput" type="text"
+
+          <div class="grid-2">
+
+            <div class="field">
+
+              <label for="interestsInput" class="field-label">
+                Interests &amp; focus domains
+              </label>
+
+              <input
+                id="interestsInput"
+                type="text"
                 placeholder="Agentic AI, Generative AI, Web Automation, SaaS Startups"
-                class="clean-input w-full rounded-xl px-4 py-3 text-sm" />
+                class="clean-input"
+              />
+
             </div>
-            <div>
-              <label class="block text-xs font-medium text-[#5B6170] mb-1.5">Preferences &amp; constraints</label>
-              <input id="prefsInput" type="text"
+
+
+            <div class="field">
+
+              <label for="prefsInput" class="field-label">
+                Preferences &amp; constraints
+              </label>
+
+              <input
+                id="prefsInput"
+                type="text"
                 placeholder="Remote or India, paid stipend or cash prizes"
-                class="clean-input w-full rounded-xl px-4 py-3 text-sm" />
+                class="clean-input"
+              />
+
             </div>
+
           </div>
 
-          <!-- 4. Advanced Scan Depth & Direct URLs -->
-          <details class="pt-3 border-t border-[#E5E9F4]">
-            <summary class="text-xs font-medium text-[#5B6170] hover:text-[#11131A] cursor-pointer select-none">
+
+          <!-- Advanced scan settings -->
+
+          <details class="advanced-settings">
+
+            <summary>
               Scan depth &amp; direct URLs
             </summary>
-            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs text-[#5B6170] mb-1.5">Live portals to scan</label>
-                <select id="maxSites" class="clean-input w-full rounded-xl px-3.5 py-2.5 text-xs">
-                  <option value="1">1 site — Fast (~25s)</option>
-                  <option value="2" selected>2 sites — Balanced (~50s)</option>
-                  <option value="3">3 sites — Deep (~75s)</option>
+
+
+            <div class="grid-2">
+
+              <div class="field">
+
+                <label for="maxSites" class="field-label">
+                  Live portals to scan
+                </label>
+
+
+                <select id="maxSites" class="clean-input">
+
+                  <option value="1">
+                    1 site — Fast (~25s)
+                  </option>
+
+                  <option value="2" selected>
+                    2 sites — Balanced (~50s)
+                  </option>
+
+                  <option value="3">
+                    3 sites — Deep (~75s)
+                  </option>
+
                 </select>
+
               </div>
-              <div>
-                <label class="block text-xs text-[#5B6170] mb-1.5">Direct target URLs (optional, one per line)</label>
-                <textarea id="customUrls" rows="2" placeholder="https://devpost.com/hackathons?status[]=open"
-                  class="clean-input w-full rounded-xl px-3.5 py-2 mono text-xs"></textarea>
+
+
+              <div class="field">
+
+                <label for="customUrls" class="field-label">
+                  Direct target URLs (optional, one per line)
+                </label>
+
+                <textarea
+                  id="customUrls"
+                  rows="2"
+                  placeholder="https://devpost.com/hackathons?status[]=open"
+                  class="clean-input mono"
+                ></textarea>
+
               </div>
+
             </div>
+
           </details>
+
         </div>
 
-        <!-- Bottom Action Bar -->
-        <div class="pt-5 border-t border-[#E5E9F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p class="text-[12px] text-[#5B6170]">
-            Saved straight to your local SQLite profile before launching TinyFish.
+
+        <!-- Bottom action bar -->
+
+        <div class="form-actions">
+
+          <p class="form-note">
+            Your profile is saved to your local SQLite database
+            before launching TinyFish.
           </p>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button id="saveOnlyBtn" type="button" onclick="handleSave(false)"
-              class="btn-soft-pill text-[13px] font-medium px-5 py-2.5 rounded-full cursor-pointer">
+
+
+          <div class="form-buttons">
+
+            <button
+              id="saveOnlyBtn"
+              type="button"
+              onclick="handleSave(false)"
+              class="btn-soft-pill"
+            >
               Save changes
             </button>
-            <button id="saveSearchBtn" type="submit"
-              class="btn-blue-pill text-[13px] font-semibold px-6 py-2.5 rounded-full cursor-pointer">
+
+
+            <button
+              id="saveSearchBtn"
+              type="submit"
+              class="btn-blue-pill"
+            >
               Save &amp; search &rarr;
             </button>
+
           </div>
+
         </div>
 
       </form>
-    </div>
-  </section>
 
-  <!-- MINIMAL TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 px-4 py-2.5 rounded-full bg-[#11131A] text-white text-xs font-medium shadow-lg">
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       TOAST NOTIFICATION
+  ====================================================== -->
+
+  <div
+    id="toast"
+    class="translate-y-20 opacity-0"
+    role="status"
+    aria-live="polite"
+  >
     <span id="toastMsg">Saved</span>
   </div>
 
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
   <script>
+
     const PROFILE_CACHE_KEY = "opportunityx_profile_v1";
 
-    /* ================= ANIMATED BLUE ROLLING TEXT ================= */
-    const HERO_WORDS = ["internship.", "hackathon.", "grant.", "scholarship.", "startup."];
+
+    /* =====================================================
+       NEW FRONTEND FEATURE — INTERACTIVE 3D PERSPECTIVE
+    ===================================================== */
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+
+    function initialize3DScene() {
+
+      const hero = document.getElementById("hero");
+      const scene = document.getElementById("heroScene");
+
+      if (!hero || !scene) return;
+
+      const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+      );
+
+      let frame = null;
+      let mouseX = 0;
+      let mouseY = 0;
+
+
+      function updatePerspective() {
+
+        frame = null;
+
+        if (reducedMotion.matches || !finePointer.matches) {
+          return;
+        }
+
+        const rect = hero.getBoundingClientRect();
+
+        const normalizedX =
+          (mouseX - rect.left) / rect.width - 0.5;
+
+        const normalizedY =
+          (mouseY - rect.top) / rect.height - 0.5;
+
+        const rotateY = normalizedX * 15;
+        const rotateX = normalizedY * -12;
+
+        scene.style.setProperty(
+          "--rx",
+          `${rotateX.toFixed(2)}deg`
+        );
+
+        scene.style.setProperty(
+          "--ry",
+          `${rotateY.toFixed(2)}deg`
+        );
+
+      }
+
+
+      hero.addEventListener("pointermove", (event) => {
+
+        if (
+          reducedMotion.matches ||
+          !finePointer.matches ||
+          event.pointerType === "touch"
+        ) {
+          return;
+        }
+
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        if (frame === null) {
+          frame = requestAnimationFrame(updatePerspective);
+        }
+
+      }, { passive: true });
+
+
+      function resetPerspective() {
+
+        if (frame !== null) {
+          cancelAnimationFrame(frame);
+          frame = null;
+        }
+
+        scene.style.setProperty("--rx", "0deg");
+        scene.style.setProperty("--ry", "0deg");
+
+      }
+
+
+      hero.addEventListener("pointerleave", resetPerspective);
+
+      window.addEventListener("blur", resetPerspective);
+
+    }
+
+
+    /* =====================================================
+       ANIMATED BLUE ROLLING TEXT
+    ===================================================== */
+
+    const HERO_WORDS = [
+      "internship.",
+      "hackathon.",
+      "grant.",
+      "scholarship.",
+      "startup."
+    ];
+
     let wordIdx = 0;
 
+
     function startWordRotation() {
+
       const el = document.getElementById("rotatingWord");
+
       if (!el) return;
+
       setInterval(() => {
-        if (document.hidden) return;
+
+        if (document.hidden || reducedMotion.matches) return;
+
         el.classList.add("exit-up");
+
         setTimeout(() => {
+
           wordIdx = (wordIdx + 1) % HERO_WORDS.length;
+
           el.textContent = HERO_WORDS[wordIdx];
+
           el.classList.remove("exit-up");
           el.classList.add("enter-from-below");
+
           void el.offsetWidth;
+
           el.classList.remove("enter-from-below");
+
         }, 380);
+
       }, 2400);
+
     }
 
-    /* ================= STEP 1 <-> STEP 2 TRANSITIONS ================= */
+
+    /* =====================================================
+       STEP 1 <-> STEP 2 TRANSITIONS
+    ===================================================== */
+
     function openProfileBox(fromResume = false) {
-      document.getElementById("resumeUploadCard").classList.add("hidden");
-      const editor = document.getElementById("profileEditorCard");
+
+      document
+        .getElementById("resumeUploadCard")
+        .classList.add("hidden");
+
+      const editor = document.getElementById(
+        "profileEditorCard"
+      );
+
       editor.classList.remove("hidden");
+
       if (!fromResume) {
-        document.getElementById("resumeSummaryBanner").classList.add("hidden");
+
+        document
+          .getElementById("resumeSummaryBanner")
+          .classList.add("hidden");
+
       }
-      document.getElementById("edit-profile").scrollIntoView({ behavior: "smooth" });
+
+      document
+        .getElementById("edit-profile")
+        .scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth"
+        });
+
     }
+
 
     function showResumeUploadCard() {
-      document.getElementById("profileEditorCard").classList.add("hidden");
-      document.getElementById("resumeUploadCard").classList.remove("hidden");
-      document.getElementById("uploadErrorBox").classList.add("hidden");
+
+      document
+        .getElementById("profileEditorCard")
+        .classList.add("hidden");
+
+      document
+        .getElementById("resumeUploadCard")
+        .classList.remove("hidden");
+
+      document
+        .getElementById("uploadErrorBox")
+        .classList.add("hidden");
+
       document.getElementById("resumeFileInput").value = "";
+
     }
+
 
     function focusStreamFromCard(catKey) {
-      const pill = document.querySelector(`#categoryGroup .filter-pill[data-cat="${catKey}"]`);
-      if (pill && !pill.classList.contains("active")) pill.classList.add("active");
-      document.getElementById("edit-profile").scrollIntoView({ behavior: "smooth" });
-      showToast(`Selected ${catKey}s — upload resume or edit below`);
+
+      const pill = document.querySelector(
+        `#categoryGroup .filter-pill[data-cat="${catKey}"]`
+      );
+
+      if (pill && !pill.classList.contains("active")) {
+        pill.classList.add("active");
+      }
+
+      syncCategoryAccessibility();
+
+      document
+        .getElementById("edit-profile")
+        .scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth"
+        });
+
+      showToast(
+        `Selected ${catKey}s — upload resume or edit below`
+      );
+
     }
 
-    /* ================= RESUME UPLOAD & STRICT FORMAT VALIDATION ================= */
+
+    /* =====================================================
+       RESUME UPLOAD & STRICT FORMAT VALIDATION
+    ===================================================== */
+
     function showUploadError(msg) {
+
       const box = document.getElementById("uploadErrorBox");
+
       box.textContent = msg;
       box.classList.remove("hidden");
+
     }
+
 
     function flashDetectedField(id) {
+
       const el = document.getElementById(id);
+
       if (!el) return;
+
       el.classList.remove("field-detected");
+
       void el.offsetWidth;
+
       el.classList.add("field-detected");
+
     }
+
 
     function isAllowedResumeFile(file) {
+
       const name = (file.name || "").toLowerCase();
+
       if (name.endsWith(".doc")) {
-        return { ok: false, error: "Legacy .doc files are not supported. Please save your resume as .docx (Word) or .pdf." };
+
+        return {
+          ok: false,
+          error: "Legacy .doc files are not supported. Please save your resume as .docx (Word) or .pdf."
+        };
+
       }
-      if (!name.endsWith(".pdf") && !name.endsWith(".docx")) {
-        return { ok: false, error: "Invalid file format. Only PDF (.pdf) and Word (.docx) resumes are accepted." };
+
+      if (
+        !name.endsWith(".pdf") &&
+        !name.endsWith(".docx")
+      ) {
+
+        return {
+          ok: false,
+          error: "Invalid file format. Only PDF (.pdf) and Word (.docx) resumes are accepted."
+        };
+
       }
+
       if (file.size > 5 * 1024 * 1024) {
-        return { ok: false, error: "File exceeds the 5 MB limit. Please upload a smaller PDF or .docx file." };
+
+        return {
+          ok: false,
+          error: "File exceeds the 5 MB limit. Please upload a smaller PDF or .docx file."
+        };
+
       }
+
       return { ok: true };
+
     }
 
+
+    /* =====================================================
+       ORIGINAL RESUME PARSING API INTEGRATION
+    ===================================================== */
+
     async function handleResumeFile(file) {
+
       if (!file) return;
-      const errBox = document.getElementById("uploadErrorBox");
+
+      const errBox = document.getElementById(
+        "uploadErrorBox"
+      );
+
       errBox.classList.add("hidden");
 
       const check = isAllowedResumeFile(file);
+
       if (!check.ok) {
+
         showUploadError(check.error);
-        document.getElementById("resumeFileInput").value = "";
+
+        document.getElementById(
+          "resumeFileInput"
+        ).value = "";
+
         return;
+
       }
 
-      const parsingState = document.getElementById("parsingState");
-      const parsingLabel = document.getElementById("parsingLabel");
+
+      const parsingState = document.getElementById(
+        "parsingState"
+      );
+
+      const parsingLabel = document.getElementById(
+        "parsingLabel"
+      );
+
       parsingState.classList.remove("hidden");
-      parsingLabel.textContent = `Scanning "${file.name}" for name, email, DOB & skills...`;
+
+      parsingLabel.textContent =
+        `Scanning "${file.name}" for name, email, DOB & skills...`;
+
 
       const formData = new FormData();
+
       formData.append("file", file);
 
+
       try {
+
         const res = await fetch("/api/parse-resume", {
           method: "POST",
           body: formData,
         });
 
+
         if (res.status === 401) {
+
           window.location.href = "/login";
+
           return;
+
         }
+
 
         const data = await res.json();
+
+
         if (!res.ok) {
-          showUploadError(data.detail || "Could not parse this resume file.");
+
+          showUploadError(
+            data.detail || "Could not parse this resume file."
+          );
+
           return;
+
         }
+
 
         const ext = data.extracted || {};
+
         const detectedLabels = [];
 
+
         if (ext.name) {
-          document.getElementById("nameInput").value = ext.name;
+
+          document.getElementById("nameInput").value =
+            ext.name;
+
           flashDetectedField("nameInput");
+
           detectedLabels.push("Name");
+
         }
+
+
         if (ext.email) {
-          document.getElementById("emailInput").value = ext.email;
+
+          document.getElementById("emailInput").value =
+            ext.email;
+
           flashDetectedField("emailInput");
+
           detectedLabels.push("Email");
+
         }
+
+
         if (ext.birth_date) {
-          document.getElementById("dobInput").value = ext.birth_date;
+
+          document.getElementById("dobInput").value =
+            ext.birth_date;
+
           flashDetectedField("dobInput");
+
           detectedLabels.push("DOB");
+
         }
+
+
         if (ext.skills) {
-          document.getElementById("skillsInput").value = ext.skills;
+
+          document.getElementById("skillsInput").value =
+            ext.skills;
+
           flashDetectedField("skillsInput");
-          detectedLabels.push(`${(ext.skills_list || []).length} Skills`);
+
+          detectedLabels.push(
+            `${(ext.skills_list || []).length} Skills`
+          );
+
         }
+
+
         if (ext.interests) {
-          document.getElementById("interestsInput").value = ext.interests;
+
+          document.getElementById("interestsInput").value =
+            ext.interests;
+
           flashDetectedField("interestsInput");
+
         }
 
-        // Open the exact "Edit your match profile" box with a clean summary
-        const banner = document.getElementById("resumeSummaryBanner");
-        const summaryText = document.getElementById("resumeSummaryText");
-        const summaryNote = document.getElementById("resumeSummaryNote");
 
-        summaryText.textContent = `Parsed ${ext.filename} (${ext.file_type}) · Detected: ${detectedLabels.join(", ") || "ready to review"}`;
-        summaryNote.textContent = (ext.missing_fields && ext.missing_fields.length)
-          ? `Not in resume: ${ext.missing_fields.join(", ")} (kept saved values)`
-          : "All key fields detected — edit anything before searching";
+        const banner = document.getElementById(
+          "resumeSummaryBanner"
+        );
+
+        const summaryText = document.getElementById(
+          "resumeSummaryText"
+        );
+
+        const summaryNote = document.getElementById(
+          "resumeSummaryNote"
+        );
+
+
+        summaryText.textContent =
+          `Parsed ${ext.filename} (${ext.file_type}) · Detected: ${
+            detectedLabels.join(", ") || "ready to review"
+          }`;
+
+
+        summaryNote.textContent =
+          (ext.missing_fields && ext.missing_fields.length)
+            ? `Not in resume: ${ext.missing_fields.join(", ")} (kept saved values)`
+            : "All key fields detected — edit anything before searching";
+
 
         banner.classList.remove("hidden");
-        document.getElementById("savedStatusBadge").textContent = "Unsaved resume edits";
+
+
+        document.getElementById(
+          "savedStatusBadge"
+        ).textContent = "Unsaved resume edits";
+
+
         openProfileBox(true);
-        showToast("Resume scanned! Review your profile below.");
+
+        showToast(
+          "Resume scanned! Review your profile below."
+        );
+
+
       } catch (err) {
-        showUploadError("Server connection error while parsing resume. Make sure FastAPI is running.");
+
+        showUploadError(
+          "Server connection error while parsing resume. Make sure FastAPI is running."
+        );
+
       } finally {
+
         parsingState.classList.add("hidden");
-        document.getElementById("resumeFileInput").value = "";
+
+        document.getElementById(
+          "resumeFileInput"
+        ).value = "";
+
       }
+
     }
 
-    const fileInput = document.getElementById("resumeFileInput");
+
+    /* =====================================================
+       FILE PICKER & DRAG AND DROP
+    ===================================================== */
+
+    const fileInput = document.getElementById(
+      "resumeFileInput"
+    );
+
+
     fileInput.addEventListener("change", (e) => {
+
       if (e.target.files && e.target.files[0]) {
         handleResumeFile(e.target.files[0]);
       }
+
     });
 
-    const dropzone = document.getElementById("resumeDropzone");
+
+    const dropzone = document.getElementById(
+      "resumeDropzone"
+    );
+
+
     ["dragenter", "dragover"].forEach(ev => {
+
       dropzone.addEventListener(ev, (e) => {
+
         e.preventDefault();
+
         dropzone.classList.add("drag-active");
+
       });
-    });
-    ["dragleave", "drop"].forEach(ev => {
-      dropzone.addEventListener(ev, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove("drag-active");
-      });
-    });
-    dropzone.addEventListener("drop", (e) => {
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (file) handleResumeFile(file);
+
     });
 
-    /* ================= PRESETS & CATEGORY PILLS ================= */
+
+    ["dragleave", "drop"].forEach(ev => {
+
+      dropzone.addEventListener(ev, (e) => {
+
+        e.preventDefault();
+
+        dropzone.classList.remove("drag-active");
+
+      });
+
+    });
+
+
+    dropzone.addEventListener("drop", (e) => {
+
+      const file =
+        e.dataTransfer &&
+        e.dataTransfer.files &&
+        e.dataTransfer.files[0];
+
+      if (file) handleResumeFile(file);
+
+    });
+
+
+    /* =====================================================
+       ORIGINAL PRESETS & OPPORTUNITY CATEGORIES
+    ===================================================== */
+
     const PRESETS = {
+
       ai: {
-        cats: ["internship", "hackathon"],
-        skills: "Python, Machine Learning, FastAPI, React",
-        interests: "Agentic AI, Generative AI, Web Automation, SaaS Startups",
-        prefs: "Remote or India, paid stipend or cash prizes, student/fresher friendly"
+
+        cats: [
+          "internship",
+          "hackathon"
+        ],
+
+        skills:
+          "Python, Machine Learning, FastAPI, React",
+
+        interests:
+          "Agentic AI, Generative AI, Web Automation, SaaS Startups",
+
+        prefs:
+          "Remote or India, paid stipend or cash prizes, student/fresher friendly"
+
       },
+
+
       fullstack: {
-        cats: ["internship", "hackathon", "grant"],
-        skills: "React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL",
-        interests: "Developer Tools, Web3, Open Source, Consumer Apps",
-        prefs: "Global remote, high cash prizes or paid engineering internships"
+
+        cats: [
+          "internship",
+          "hackathon",
+          "grant"
+        ],
+
+        skills:
+          "React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL",
+
+        interests:
+          "Developer Tools, Web3, Open Source, Consumer Apps",
+
+        prefs:
+          "Global remote, high cash prizes or paid engineering internships"
+
       },
+
+
       founder: {
-        cats: ["startup_program", "grant", "hackathon"],
-        skills: "Product Strategy, AI Systems, Full-Stack Prototyping, Growth",
-        interests: "AI Agents, B2B SaaS, Accelerators, Non-Dilutive Startup Grants",
-        prefs: "Early-stage funding, mentorship, cloud credits, global accelerators"
+
+        cats: [
+          "startup_program",
+          "grant",
+          "hackathon"
+        ],
+
+        skills:
+          "Product Strategy, AI Systems, Full-Stack Prototyping, Growth",
+
+        interests:
+          "AI Agents, B2B SaaS, Accelerators, Non-Dilutive Startup Grants",
+
+        prefs:
+          "Early-stage funding, mentorship, cloud credits, global accelerators"
+
       },
+
+
       student: {
-        cats: ["scholarship", "internship", "hackathon"],
-        skills: "Python, C++, Data Structures, Web Development, SQL",
-        interests: "Computer Science, AI Research, Global Fellowships, Summer Internships",
-        prefs: "Undergraduate eligible, funded travel or tuition grants, India or global"
+
+        cats: [
+          "scholarship",
+          "internship",
+          "hackathon"
+        ],
+
+        skills:
+          "Python, C++, Data Structures, Web Development, SQL",
+
+        interests:
+          "Computer Science, AI Research, Global Fellowships, Summer Internships",
+
+        prefs:
+          "Undergraduate eligible, funded travel or tuition grants, India or global"
+
       }
+
     };
 
-    document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(btn => {
-      btn.addEventListener('click', () => btn.classList.toggle('active'));
-    });
+
+    function syncCategoryAccessibility() {
+
+      document
+        .querySelectorAll(
+          "#categoryGroup .filter-pill[data-cat]"
+        )
+        .forEach(btn => {
+
+          btn.setAttribute(
+            "aria-pressed",
+            String(btn.classList.contains("active"))
+          );
+
+        });
+
+    }
+
+
+    document
+      .querySelectorAll(
+        "#categoryGroup .filter-pill[data-cat]"
+      )
+      .forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+          btn.classList.toggle("active");
+
+          syncCategoryAccessibility();
+
+        });
+
+      });
+
 
     function applyPreset(key) {
+
       const p = PRESETS[key];
+
       if (!p) return;
-      document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(b => {
-        b.classList.toggle('active', p.cats.includes(b.dataset.cat));
-      });
-      document.getElementById("skillsInput").value = p.skills;
-      document.getElementById("interestsInput").value = p.interests;
-      document.getElementById("prefsInput").value = p.prefs;
+
+
+      document
+        .querySelectorAll(
+          "#categoryGroup .filter-pill[data-cat]"
+        )
+        .forEach(b => {
+
+          b.classList.toggle(
+            "active",
+            p.cats.includes(b.dataset.cat)
+          );
+
+        });
+
+
+      document.getElementById("skillsInput").value =
+        p.skills;
+
+      document.getElementById("interestsInput").value =
+        p.interests;
+
+      document.getElementById("prefsInput").value =
+        p.prefs;
+
+
+      syncCategoryAccessibility();
+
       showToast(`Loaded ${key.toUpperCase()} preset`);
+
     }
 
-    /* ================= USER DROPDOWN & TOAST ================= */
+
+    /* =====================================================
+       USER DROPDOWN
+    ===================================================== */
+
     function toggleUserMenu() {
-      document.getElementById("userDropdown").classList.toggle("hidden");
+
+      const menu = document.getElementById(
+        "userDropdown"
+      );
+
+      const button = document.getElementById(
+        "userMenuBtn"
+      );
+
+      menu.classList.toggle("hidden");
+
+      button.setAttribute(
+        "aria-expanded",
+        String(!menu.classList.contains("hidden"))
+      );
+
     }
+
+
     function closeUserMenu() {
-      document.getElementById("userDropdown").classList.add("hidden");
+
+      document
+        .getElementById("userDropdown")
+        .classList.add("hidden");
+
+      document
+        .getElementById("userMenuBtn")
+        .setAttribute("aria-expanded", "false");
+
     }
+
+
     document.addEventListener("click", (e) => {
-      const wrap = document.getElementById("userMenuWrapper");
-      if (wrap && !wrap.contains(e.target)) closeUserMenu();
+
+      const wrap = document.getElementById(
+        "userMenuWrapper"
+      );
+
+      if (wrap && !wrap.contains(e.target)) {
+        closeUserMenu();
+      }
+
     });
+
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeUserMenu();
+
+      if (e.key === "Escape") {
+
+        const menu = document.getElementById(
+          "userDropdown"
+        );
+
+        if (!menu.classList.contains("hidden")) {
+
+          closeUserMenu();
+
+          document.getElementById(
+            "userMenuBtn"
+          ).focus();
+
+        }
+
+      }
+
     });
+
+
+    /* =====================================================
+       TOAST NOTIFICATIONS
+    ===================================================== */
+
+    let toastTimer;
+
 
     function showToast(msg) {
+
       const el = document.getElementById("toast");
-      document.getElementById("toastMsg").textContent = msg;
-      el.classList.remove("translate-y-20", "opacity-0");
-      setTimeout(() => el.classList.add("translate-y-20", "opacity-0"), 2400);
+
+      document.getElementById("toastMsg").textContent =
+        msg;
+
+      clearTimeout(toastTimer);
+
+      el.classList.remove(
+        "translate-y-20",
+        "opacity-0"
+      );
+
+
+      toastTimer = setTimeout(() => {
+
+        el.classList.add(
+          "translate-y-20",
+          "opacity-0"
+        );
+
+      }, 2400);
+
     }
 
-    /* ================= PROFILE SYNC WITH FASTAPI / SQLITE ================= */
+
+    /* =====================================================
+       ORIGINAL PROFILE PAYLOAD
+       FASTAPI / SQLITE INTEGRATION
+    ===================================================== */
+
     function collectFormPayload() {
-      const categories = [...document.querySelectorAll('#categoryGroup .filter-pill[data-cat].active')].map(b => b.dataset.cat);
+
+      const categories = [
+
+        ...document.querySelectorAll(
+          "#categoryGroup .filter-pill[data-cat].active"
+        )
+
+      ].map(b => b.dataset.cat);
+
+
       return {
-        name: document.getElementById("nameInput").value.trim(),
-        birth_date: document.getElementById("dobInput").value,
-        email: document.getElementById("emailInput").value.trim(),
-        categories: categories.length ? categories : ["internship", "hackathon"],
-        skills: document.getElementById("skillsInput").value.trim(),
-        interests: document.getElementById("interestsInput").value.trim(),
-        preferences: document.getElementById("prefsInput").value.trim(),
-        max_sites: parseInt(document.getElementById("maxSites").value, 10) || 2,
-        custom_urls: document.getElementById("customUrls").value.trim(),
+
+        name:
+          document.getElementById(
+            "nameInput"
+          ).value.trim(),
+
+        birth_date:
+          document.getElementById(
+            "dobInput"
+          ).value,
+
+        email:
+          document.getElementById(
+            "emailInput"
+          ).value.trim(),
+
+        categories:
+          categories.length
+            ? categories
+            : ["internship", "hackathon"],
+
+        skills:
+          document.getElementById(
+            "skillsInput"
+          ).value.trim(),
+
+        interests:
+          document.getElementById(
+            "interestsInput"
+          ).value.trim(),
+
+        preferences:
+          document.getElementById(
+            "prefsInput"
+          ).value.trim(),
+
+        max_sites:
+          parseInt(
+            document.getElementById("maxSites").value,
+            10
+          ) || 2,
+
+        custom_urls:
+          document.getElementById(
+            "customUrls"
+          ).value.trim(),
+
       };
+
     }
+
+
+    /* =====================================================
+       APPLY SAVED PROFILE TO UI
+    ===================================================== */
 
     function applyProfileToUI(user, profile) {
+
       if (user) {
-        const fullName = (user.name || "Account").trim();
-        const firstName = fullName.split(/\s+/)[0] || fullName;
-        document.getElementById("userMenuBtn").textContent = firstName;
-        document.getElementById("dropdownUserName").textContent = fullName;
-        document.getElementById("dropdownUserEmail").textContent = user.email || "";
-        document.getElementById("nameInput").value = user.name || "";
-        document.getElementById("dobInput").value = user.birth_date || "";
-        document.getElementById("emailInput").value = user.email || "";
+
+        const fullName = (
+          user.name || "Account"
+        ).trim();
+
+        const firstName =
+          fullName.split(/\s+/)[0] || fullName;
+
+
+        document.getElementById(
+          "userMenuBtn"
+        ).textContent = firstName;
+
+
+        document.getElementById(
+          "dropdownUserName"
+        ).textContent = fullName;
+
+
+        document.getElementById(
+          "dropdownUserEmail"
+        ).textContent = user.email || "";
+
+
+        document.getElementById(
+          "nameInput"
+        ).value = user.name || "";
+
+
+        document.getElementById(
+          "dobInput"
+        ).value = user.birth_date || "";
+
+
+        document.getElementById(
+          "emailInput"
+        ).value = user.email || "";
+
       }
+
 
       if (profile) {
-        const cats = Array.isArray(profile.categories) && profile.categories.length
-          ? profile.categories
-          : ["internship", "hackathon"];
-        document.querySelectorAll('#categoryGroup .filter-pill[data-cat]').forEach(b => {
-          b.classList.toggle('active', cats.includes(b.dataset.cat));
-        });
-        document.getElementById("skillsInput").value = profile.skills || "";
-        document.getElementById("interestsInput").value = profile.interests || "";
-        document.getElementById("prefsInput").value = profile.preferences || "";
-        document.getElementById("maxSites").value = String(profile.max_sites || 2);
-        document.getElementById("customUrls").value = profile.custom_urls || "";
+
+        const cats =
+          Array.isArray(profile.categories) &&
+          profile.categories.length
+
+            ? profile.categories
+
+            : ["internship", "hackathon"];
+
+
+        document
+          .querySelectorAll(
+            "#categoryGroup .filter-pill[data-cat]"
+          )
+          .forEach(b => {
+
+            b.classList.toggle(
+              "active",
+              cats.includes(b.dataset.cat)
+            );
+
+          });
+
+
+        document.getElementById(
+          "skillsInput"
+        ).value = profile.skills || "";
+
+
+        document.getElementById(
+          "interestsInput"
+        ).value = profile.interests || "";
+
+
+        document.getElementById(
+          "prefsInput"
+        ).value = profile.preferences || "";
+
+
+        document.getElementById(
+          "maxSites"
+        ).value = String(profile.max_sites || 2);
+
+
+        document.getElementById(
+          "customUrls"
+        ).value = profile.custom_urls || "";
+
+
+        syncCategoryAccessibility();
+
       }
+
     }
+
+
+    /* =====================================================
+       ORIGINAL GET PROFILE API
+    ===================================================== */
 
     async function loadUserAndProfile() {
+
       try {
+
         const res = await fetch("/api/profile");
+
+
         if (res.status === 401) {
+
           window.location.href = "/login";
+
           return;
+
         }
+
+
         const data = await res.json();
-        applyProfileToUI(data.user, data.profile);
-        localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(data.profile));
-      } catch (e) {}
+
+
+        applyProfileToUI(
+          data.user,
+          data.profile
+        );
+
+
+        localStorage.setItem(
+          PROFILE_CACHE_KEY,
+          JSON.stringify(data.profile)
+        );
+
+
+      } catch (e) {
+
+        // Retains the original silent loading fallback.
+
+      }
+
     }
+
+
+    /* =====================================================
+       ORIGINAL PROFILE SAVE & SEARCH API
+    ===================================================== */
 
     async function handleSave(andSearch) {
-      const saveOnlyBtn = document.getElementById("saveOnlyBtn");
-      const saveSearchBtn = document.getElementById("saveSearchBtn");
-      const errBox = document.getElementById("profileErrorBox");
+
+      const saveOnlyBtn = document.getElementById(
+        "saveOnlyBtn"
+      );
+
+      const saveSearchBtn = document.getElementById(
+        "saveSearchBtn"
+      );
+
+      const errBox = document.getElementById(
+        "profileErrorBox"
+      );
+
+
       errBox.classList.add("hidden");
 
+
       const payload = collectFormPayload();
+
+
       if (!payload.skills) {
+
         showToast("Please enter at least one skill");
-        document.getElementById("skillsInput").focus();
+
+        document.getElementById(
+          "skillsInput"
+        ).focus();
+
         return;
+
       }
+
 
       saveOnlyBtn.disabled = true;
+
       saveSearchBtn.disabled = true;
-      saveSearchBtn.textContent = andSearch ? "Saving & launching..." : "Save & search \u2192";
+
+
+      saveSearchBtn.textContent = andSearch
+        ? "Saving & launching..."
+        : "Save & search \u2192";
+
 
       try {
+
         const res = await fetch("/api/profile", {
+
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
           body: JSON.stringify(payload),
+
         });
+
+
         if (res.status === 401) {
+
           window.location.href = "/login";
+
           return;
-        }
-        const data = await res.json();
-        if (!res.ok) {
-          errBox.textContent = data.detail || "Could not save profile.";
-          errBox.classList.remove("hidden");
-          return;
+
         }
 
-        applyProfileToUI(data.user, data.profile);
-        localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(data.profile));
-        document.getElementById("savedStatusBadge").textContent = "Saved just now";
+
+        const data = await res.json();
+
+
+        if (!res.ok) {
+
+          errBox.textContent =
+            data.detail || "Could not save profile.";
+
+          errBox.classList.remove("hidden");
+
+          return;
+
+        }
+
+
+        applyProfileToUI(
+          data.user,
+          data.profile
+        );
+
+
+        localStorage.setItem(
+          PROFILE_CACHE_KEY,
+          JSON.stringify(data.profile)
+        );
+
+
+        document.getElementById(
+          "savedStatusBadge"
+        ).textContent = "Saved just now";
+
 
         if (andSearch) {
-          window.location.href = "/dashboard?autostart=1";
+
+          window.location.href =
+            "/dashboard?autostart=1";
+
           return;
+
         }
+
+
         showToast("Profile updated");
+
+
       } catch (err) {
-        errBox.textContent = "Server connection error. Make sure FastAPI is running.";
+
+        errBox.textContent =
+          "Server connection error. Make sure FastAPI is running.";
+
         errBox.classList.remove("hidden");
+
+
       } finally {
+
         saveOnlyBtn.disabled = false;
+
         saveSearchBtn.disabled = false;
-        saveSearchBtn.textContent = "Save & search \u2192";
+
+        saveSearchBtn.textContent =
+          "Save & search \u2192";
+
       }
+
     }
 
-    document.getElementById("profileForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      handleSave(true);
-    });
+
+    /* =====================================================
+       ORIGINAL FORM SUBMISSION
+    ===================================================== */
+
+    document
+      .getElementById("profileForm")
+      .addEventListener("submit", (e) => {
+
+        e.preventDefault();
+
+        handleSave(true);
+
+      });
+
+
+    /* =====================================================
+       ORIGINAL LOGOUT API
+    ===================================================== */
 
     async function logoutUser() {
-      await fetch("/api/logout", { method: "POST" });
+
+      await fetch("/api/logout", {
+        method: "POST"
+      });
+
       window.location.href = "/login";
+
     }
 
-    /* ================= SCROLL REVEAL & BOOTSTRAP ================= */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+    function initializeScrollReveal() {
+
+      const elements = document.querySelectorAll(
+        ".scroll-reveal"
+      );
+
+
+      if (
+        !("IntersectionObserver" in window) ||
+        reducedMotion.matches
+      ) {
+
+        elements.forEach(el => {
+          el.classList.add("is-visible");
+        });
+
+        return;
+
+      }
+
+
+      document.documentElement.classList.add(
+        "js-reveal"
+      );
+
+
+      const observer = new IntersectionObserver(
+
+        (entries) => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add(
+                "is-visible"
+              );
+
+              observer.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+
+        {
+          threshold: 0.08,
+          rootMargin: "0px 0px 40px 0px"
         }
+
+      );
+
+
+      elements.forEach(el => {
+        observer.observe(el);
       });
-    }, { threshold: 0.1 });
+
+    }
+
+
+    /* =====================================================
+       APPLICATION BOOTSTRAP
+    ===================================================== */
 
     window.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll(".scroll-reveal").forEach(el => observer.observe(el));
+
+      initialize3DScene();
+
+      initializeScrollReveal();
+
+      syncCategoryAccessibility();
+
       startWordRotation();
+
       loadUserAndProfile();
+
     });
+
   </script>
-
-
-<script>
-  // Fix: an empty duplicate #userMenuWrapper stops the Account menu from opening
-  document.querySelectorAll('[id="userMenuWrapper"]').forEach(el => {
-    if (!el.children.length) el.remove();
-  });
-
-  // Pointer tilt (mouse only)
-  if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
-    document.querySelectorAll("button.float-card").forEach(card => {
-      card.addEventListener("pointermove", e => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty("--ry", `${x * 18}deg`);
-        card.style.setProperty("--rx", `${-y * 18}deg`);
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-      });
-    });
-  }
-</script>
 
 </body>
 </html>
