@@ -6,3 +6,10 @@ git status
 git add .
 git commit -m "Update UI and features"
 git push origin main
+
+
+
+
+git add .
+git commit -m "Add PDF/Word resume auto-fill and About Developer page"
+git push origin main

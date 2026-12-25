@@ -89,14 +89,15 @@ async def serve_home(ox_session: Optional[str] = Cookie(default=None)):
 
 
 @app.get("/dashboard")
-@app.get("/about")
-async def serve_about():
-    return _read_html("static/about.html")
 async def serve_dashboard(ox_session: Optional[str] = Cookie(default=None)):
     if not get_user_by_session(ox_session):
         return RedirectResponse(url="/login", status_code=302)
     return _read_html("static/index.html")
 
+
+@app.get("/about")
+async def serve_about():
+    return _read_html("static/about.html")
 
 @app.get("/login")
 async def serve_login(ox_session: Optional[str] = Cookie(default=None)):

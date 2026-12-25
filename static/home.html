@@ -236,9 +236,6 @@
      About Developer
    </a>
 
-   <div class="relative" id="userMenuWrapper">
-   </div>
-
 
 
     <div class="relative" id="userMenuWrapper">
@@ -259,15 +256,16 @@
         <a href="/dashboard" class="block px-4 py-2 text-[13px] text-[#374151] hover:bg-[#F4F7FF]">
           Open matches dashboard
         </a>
-        <div class="border-t border-[#E5E9F4] mt-1 pt-1">
-          <button type="button" onclick="logoutUser()"
-            class="w-full text-left px-4 py-2 text-[13px] text-rose-600 hover:bg-rose-50/70 font-medium cursor-pointer">
-            Log out
-          </button>
+       <div class="border-t border-[#E5E9F4] mt-1 pt-1">
+              <button type="button" onclick="logoutUser()"
+                class="w-full text-left px-4 py-2 text-[13px] text-rose-600 hover:bg-rose-50/70 font-medium cursor-pointer">
+                Log out
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
   <!-- ================= HERO SECTION WITH FLOATING CARDS ================= -->
   <section class="relative max-w-[1240px] mx-auto px-6 sm:px-12 min-h-[calc(100vh-88px)] flex flex-col items-center justify-center py-16">
@@ -947,5 +945,31 @@
       loadUserAndProfile();
     });
   </script>
+
+
+<script>
+  // Fix: an empty duplicate #userMenuWrapper stops the Account menu from opening
+  document.querySelectorAll('[id="userMenuWrapper"]').forEach(el => {
+    if (!el.children.length) el.remove();
+  });
+
+  // Pointer tilt (mouse only)
+  if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+    document.querySelectorAll("button.float-card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--ry", `${x * 18}deg`);
+        card.style.setProperty("--rx", `${-y * 18}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+</script>
+
 </body>
 </html>
