@@ -1,7 +1,11 @@
 import json
+import os
+import time
+from collections import defaultdict, deque
 from typing import List, Optional, Dict, Any
+
 from dotenv import load_dotenv
-from fastapi import FastAPI, Cookie, HTTPException, Response, UploadFile, File
+from fastapi import FastAPI, Cookie, HTTPException, Response, UploadFile, File, Request
 from fastapi.responses import HTMLResponse, StreamingResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -18,15 +22,83 @@ from database import (
     delete_session,
     get_user_profile,
     save_user_profile,
+    USE_POSTGRES,
 )
 
 load_dotenv()
 init_db()
 
 COOKIE_NAME = "ox_session"
+IS_PROD = bool(
+    os.getenv("RENDER")
+    or os.getenv("ENV", "").strip().lower() == "production"
+)
 
-app = FastAPI(title="OpportunityX — Autonomous Opportunity Discovery Agent")
+app = FastAPI(
+    title="OpportunityX — Autonomous Opportunity Discovery Agent",
+    docs_url=None if IS_PROD else "/docs",
+    redoc_url=None if IS_PROD else "/redoc",
+    openapi_url=None if IS_PROD else "/openapi.json",
+)
+
+
+# ---------------- PURE ASGI SECURITY HEADERS (SSE-SAFE) ----------------
+class SecurityHeadersMiddleware:
+    def __init__(self, asgi_app):
+        self.app = asgi_app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def send_with_headers(message):
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                extra = [
+                    (b"x-frame-options", b"DENY"),
+                    (b"x-content-type-options", b"nosniff"),
+                    (b"referrer-policy", b"strict-origin-when-cross-origin"),
+                    (b"permissions-policy", b"camera=(), microphone=(), geolocation=()"),
+                ]
+                if IS_PROD:
+                    extra.append(
+                        (b"strict-transport-security", b"max-age=31536000; includeSubDomains")
+                    )
+                headers.extend(extra)
+                message["headers"] = headers
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
+
+
+app.add_middleware(SecurityHeadersMiddleware)
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+# ---------------- SLIDING-WINDOW IP RATE LIMITER ----------------
+_RATE_BUCKETS: Dict[str, deque] = defaultdict(deque)
+
+
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def enforce_rate_limit(request: Request, action: str, max_requests: int, window_seconds: int = 60) -> None:
+    key = f"{action}:{_client_ip(request)}"
+    now = time.monotonic()
+    bucket = _RATE_BUCKETS[key]
+    while bucket and (now - bucket[0]) > window_seconds:
+        bucket.popleft()
+    if len(bucket) >= max_requests:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many requests. Please wait a minute and try again.",
+        )
+    bucket.append(now)
 
 
 # ---------------- REQUEST MODELS ----------------
@@ -80,7 +152,12 @@ def _read_html(path: str) -> HTMLResponse:
         return HTMLResponse(content=f.read())
 
 
-# ---------------- PAGE ROUTES ----------------
+# ---------------- HEALTH & PAGE ROUTES ----------------
+@app.get("/health")
+async def health_check():
+    return {"status": "ok", "database": "postgresql" if USE_POSTGRES else "sqlite", "prod": IS_PROD}
+
+
 @app.get("/")
 async def serve_home(ox_session: Optional[str] = Cookie(default=None)):
     if not get_user_by_session(ox_session):
@@ -99,6 +176,7 @@ async def serve_dashboard(ox_session: Optional[str] = Cookie(default=None)):
 async def serve_about():
     return _read_html("static/about.html")
 
+
 @app.get("/login")
 async def serve_login(ox_session: Optional[str] = Cookie(default=None)):
     if get_user_by_session(ox_session):
@@ -115,7 +193,9 @@ async def serve_signup(ox_session: Optional[str] = Cookie(default=None)):
 
 # ---------------- AUTH, PROFILE & RESUME API ROUTES ----------------
 @app.post("/api/signup")
-async def api_signup(req: SignupRequest):
+async def api_signup(req: SignupRequest, request: Request):
+    enforce_rate_limit(request, "signup", max_requests=5, window_seconds=60)
+
     if not req.name.strip():
         raise HTTPException(status_code=400, detail="Please enter your full name.")
     if not req.birth_date.strip():
@@ -132,7 +212,9 @@ async def api_signup(req: SignupRequest):
 
 
 @app.post("/api/login")
-async def api_login(req: LoginRequest, response: Response):
+async def api_login(req: LoginRequest, request: Request, response: Response):
+    enforce_rate_limit(request, "login", max_requests=8, window_seconds=60)
+
     user = authenticate_user(req.email, req.password)
     if not user:
         raise HTTPException(
@@ -145,6 +227,7 @@ async def api_login(req: LoginRequest, response: Response):
         key=COOKIE_NAME,
         value=token,
         httponly=True,
+        secure=IS_PROD,
         samesite="lax",
         max_age=60 * 60 * 24 * 7,
     )
@@ -154,7 +237,7 @@ async def api_login(req: LoginRequest, response: Response):
 @app.post("/api/logout")
 async def api_logout(response: Response, ox_session: Optional[str] = Cookie(default=None)):
     delete_session(ox_session)
-    response.delete_cookie(COOKIE_NAME)
+    response.delete_cookie(COOKIE_NAME, httponly=True, secure=IS_PROD, samesite="lax")
     return {"ok": True}
 
 
@@ -177,8 +260,9 @@ async def api_get_profile(ox_session: Optional[str] = Cookie(default=None)):
 
 @app.post("/api/profile")
 async def api_save_profile(
-    req: ProfileUpdateRequest, ox_session: Optional[str] = Cookie(default=None)
+    req: ProfileUpdateRequest, request: Request, ox_session: Optional[str] = Cookie(default=None)
 ):
+    enforce_rate_limit(request, "profile", max_requests=20, window_seconds=60)
     user = get_user_by_session(ox_session)
     if not user:
         raise HTTPException(status_code=401, detail="Not logged in")
@@ -205,9 +289,11 @@ async def api_save_profile(
 
 @app.post("/api/parse-resume")
 async def api_parse_resume(
+    request: Request,
     file: UploadFile = File(...),
     ox_session: Optional[str] = Cookie(default=None),
 ):
+    enforce_rate_limit(request, "resume", max_requests=10, window_seconds=60)
     if not get_user_by_session(ox_session):
         raise HTTPException(status_code=401, detail="Please log in first.")
 
@@ -223,10 +309,13 @@ async def api_parse_resume(
 # ---------------- OPPORTUNITYX AGENT ROUTES ----------------
 @app.post("/api/discover")
 async def discover_opportunities(
-    req: DiscoverRequest, ox_session: Optional[str] = Cookie(default=None)
+    req: DiscoverRequest, request: Request, ox_session: Optional[str] = Cookie(default=None)
 ):
+    enforce_rate_limit(request, "discover", max_requests=4, window_seconds=60)
     if not get_user_by_session(ox_session):
         raise HTTPException(status_code=401, detail="Please log in first.")
+
+    safe_max_sites = max(1, min(3, int(req.max_sites or 2)))
 
     async def event_generator():
         try:
@@ -244,15 +333,15 @@ async def discover_opportunities(
                         "source_title": u.strip(),
                     }
                     for u in req.custom_urls
-                    if u.strip().startswith("http")
-                ][: req.max_sites]
+                    if u.strip().startswith(("http://", "https://"))
+                ][:safe_max_sites]
             else:
                 targets = await discover_urls_via_tinysearch(
                     categories=req.categories,
                     skills=req.skills,
                     interests=req.interests,
                     preferences=req.preferences,
-                    max_sites=req.max_sites,
+                    max_sites=safe_max_sites,
                 )
 
             yield sse_format({
@@ -329,7 +418,7 @@ async def discover_opportunities(
         except Exception as e:
             yield sse_format({
                 "event": "error",
-                "message": f"Agent error: {str(e)}",
+                "message": "Agent encountered an error while scanning." if IS_PROD else f"Agent error: {str(e)}",
             })
 
     return StreamingResponse(
@@ -341,8 +430,9 @@ async def discover_opportunities(
 
 @app.post("/api/plan")
 async def create_plan(
-    req: PlanRequest, ox_session: Optional[str] = Cookie(default=None)
+    req: PlanRequest, request: Request, ox_session: Optional[str] = Cookie(default=None)
 ):
+    enforce_rate_limit(request, "plan", max_requests=15, window_seconds=60)
     if not get_user_by_session(ox_session):
         raise HTTPException(status_code=401, detail="Please log in first.")
 
