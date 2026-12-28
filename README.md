@@ -1,181 +1,183 @@
 <div align="center">
 
 ```text
-  ___  ____  ____   ___  ____ _____ _   _ _   _ ___ _______   ____  __
- / _ \|  _ \|  _ \ / _ \|  _ \_   _| | | | \ | |_ _|_   _\ \ / /\ \/ /
-| | | | |_) | |_) | | | | |_) || | | | | |  \| || |  | |  \ V /  \  / 
-| |_| |  __/|  __/| |_| |  _ < | | | |_| | |\  || |  | |   | |   /  \ 
- \___/|_|   |_|    \___/|_| \_\|_|  \___/|_| \_|___| |_|   |_|  /_/\_\
+  ___  ____  ____   ___  ____ _____ _   _ _   _ ___ _______   __
+ / _ \|  _ \|  _ \ / _ \|  _ \_   _| | | | \ | |_ _|_   _\ \ / /
+| | | | |_) | |_) | | | | |_) || | | | | |  \| || |  | |  \ V / 
+| |_| |  __/|  __/| |_| |  _ < | | | |_| | |\  || |  | |   | |  
+ \___/|_|   |_|    \___/|_| \_\|_|  \___/|_| \_|___| |_|   |_|  
 ```
 
-### The Autonomous Live Opportunity Discovery & Action Planning Agent
+### Autonomous Live Opportunity Discovery & Action-Planning Agent
 
-*Built under a 90-minute competition clock for **Prompt Wars (Problem Statement 03)** — powered live by **TinyFish**.*
+*Originally built under a 90-minute competition clock for **Prompt Wars (Problem Statement 03)** and engineered into a production-ready, security-hardened full-stack web application.*
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-SSE_Streaming-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/TinyFish-Live_Web_Agent-00BFFF?style=for-the-badge" alt="TinyFish" />
-  <img src="https://img.shields.io/badge/Gemini_2.5_Flash-Optional_Planner-9333EA?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" />
-  <img src="https://img.shields.io/badge/UI-Day_%2F_Night_Command_Center-0B1120?style=for-the-badge" alt="UI" />
-</p>
+[![Live Demo](https://img.shields.io/badge/Live_App-OpportunityX-2563EB?style=for-the-badge&logo=render&logoColor=white)](https://opportunityx-ai.onrender.com/login)
+[![Python](https://img.shields.io/badge/Python-3.13.7-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-SSE_Streaming-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/Neon-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
+[![TinyFish](https://img.shields.io/badge/TinyFish-Live_Web_Agent-0EA5E9?style=for-the-badge)](https://tinyfish.ai/)
+
+**[Launch Live Application](https://opportunityx-ai.onrender.com/login)** · **[Report a Bug](https://github.com/kartiktiwaridev7/Opportunityx_AI/issues)** · **[Request a Feature](https://github.com/kartiktiwaridev7/Opportunityx_AI/issues)**
 
 </div>
 
 ---
 
-## Why OpportunityX?
+## Overview
 
-High-value **internships, hackathons, scholarships, grants, and startup programs** are scattered across dozens of dynamic websites with buried deadlines and messy eligibility rules. Static aggregators go stale quickly, chatbots hallucinate links, and traditional scrapers break whenever a site redesigns its DOM.
+**OpportunityX** is a full-stack AI agent that actively browses live websites in real time to discover internships, hackathons, scholarships, and grants tailored to your exact skills and preferences. Instead of returning stale search links, it deploys autonomous browser sessions via **TinyFish**, streams live extraction progress over **Server-Sent Events (SSE)**, ranks matches against your profile, and generates a tailored next-step action plan.
 
-**OpportunityX** solves this end-to-end: it deploys a real autonomous web agent via **TinyFish** to discover active portals, browse live pages inside a real remote browser, extract structured fields, rank every opportunity transparently against your personal skill profile, and synthesize an executable action plan.
-
----
-
-## Core Capabilities
-
-* **Autonomous Web Discovery (`TinySearch`):** Dynamically queries the live web based on your skills, domain interests, preferences, and target streams—automatically filtering noisy social threads and falling back to verified live portals.
-* **Live Remote Browser Extraction (`TinyAgent SSE`):** Drives a real browser to dismiss cookie banners, scroll dynamic listings, and extract exact **deadlines, eligibility, rewards/stipends, required skills, and verified apply links**.
-* **Embedded Live Browser Viewport:** Streams TinyFish's live `streaming_url` directly inside the dashboard alongside a timestamped telemetry shell so you watch the agent work in real time—backed by an animated ASCII TinyFish radar on standby.
-* **Transparent Multi-Factor Fit Ranking:** Scores every opportunity from `0–100%` with SVG match rings, ASCII fit bars (`[█████░]`), and visual breakdowns across Skills, Interests, Preferences, and Urgency.
-* **Actionable Opportunity Plans:** Generates a personalized recommendation, winning positioning angle, 4-step execution roadmap, and an interactive pre-submission checklist with a live completion progress bar and `.txt` / Markdown export.
-* **Command Center UX:** Includes **Day & Night Mode** switching, 1-click Persona Presets (`AI/ML`, `Web`, `Founder`, `Scholar`), Shortlisting/Bookmarking, Grid/List views, real-time filtering, keyboard shortcuts, and automatic `localStorage` persistence.
+> **Live Demo Note:** Hosted on Render's free tier (`Singapore` region) backed by Neon PostgreSQL. If the app has been idle for 15+ minutes, the very first request may take ~50 seconds to wake up—subsequent navigation and streaming run at full speed.
 
 ---
 
-## System Architecture
+## Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Live Autonomous Web Discovery** | Uses TinyFish (`TinySearch` + live browser agents) to navigate real portals and extract current opportunities on demand. |
+| **Real-Time SSE Streaming** | Streams discovery stages, browser navigation logs, and ranked opportunity cards directly to the dashboard without page reloads. |
+| **In-Memory Resume Auto-Fill** | Upload a `.pdf` or `.docx` resume to extract your skills, interests, and preferences automatically—processed strictly in RAM with zero files saved to disk. |
+| **Personalized Action Plans** | Ranks extracted opportunities against your saved criteria and builds a focused step-by-step application plan for your top matches. |
+| **Dual-Mode Database Persistence** | Connects to encrypted **Neon PostgreSQL** in production (`DATABASE_URL`) and automatically falls back to local **SQLite** for effortless development. |
+| **Responsive Multi-Page UI** | Clean, mobile-friendly interface with animated authentication flows, profile management, live command dashboard, and a dedicated developer showcase page. |
+
+---
+
+## Architecture
 
 ```text
-+-------------------------------------------------------------------------+
-|                    Command Center UI (static/index.html)                |
-|  Mission Config | Live Browser iframe | Telemetry Shell | Action Drawer |
-+------------------------------------+------------------------------------+
-                                     |
-                        POST /api/discover (SSE Stream)
-                        POST /api/plan     (JSON)
-                                     v
-+-------------------------------------------------------------------------+
-|                   FastAPI Streaming Server (main.py)                    |
-|     Real-time SSE bridge • Zero-timeout async streaming • Static host   |
-+-------------------+---------------------------------+-------------------+
-                    |                                 |
-                    v                                 v
-+---------------------------------------+ +-------------------------------+
-|    Live Web Engine (tinyfish_agent)   | |  Ranking & Strategy (planner) |
-|  1. TinySearch -> Target live portals | |  1. 100-pt weighted rubric    |
-|  2. TinyAgent  -> Remote browser SSE  | |  2. Skill matches & gaps      |
-|  3. JSON normalizer & link resolver   | |  3. Gemini 2.5 Flash + local  |
-+---------------------------------------+ |     zero-failure fallback     |
-                                          +-------------------------------+
+┌───────────────────────────┐       HTTPS + HttpOnly Cookie       ┌─────────────────────────────────┐
+│     Responsive Web UI     │ ◄─────────────────────────────────► │      FastAPI Backend (ASGI)     │
+│  Login · Home · Dashboard │     Server-Sent Events (SSE)        │  Rate Limiter · Security Headers│
+└───────────────────────────┘                                     └───────────┬────────────┬────────┘
+                                                                              │            │
+                                                    ┌─────────────────────────┘            └────────────────────────┐
+                                                    ▼                                                               ▼
+                                     ┌──────────────────────────────┐                                ┌──────────────────────────────┐
+                                     │   Neon PostgreSQL (Prod)     │                                │     TinyFish Web Agent &     │
+                                     │   SQLite (Local Fallback)    │                                │       Action Planner         │
+                                     │  users · sessions · profiles │                                │  Live Crawl · Rank · Plan    │
+                                     └──────────────────────────────┘                                └──────────────────────────────┘
 ```
 
 ---
 
-## Transparent Ranking Rubric
+## Security & Production Hardening
 
-Every live opportunity is scored out of **100 points** so users always know *why* an opportunity is ranked `#1`:
+OpportunityX is built with defense-in-depth practices suitable for public deployment:
 
-| Dimension | Max Weight | What It Evaluates |
-| :--- | :---: | :--- |
-| **Skill Match** | **45 pts** | Overlap between user skills and listing requirements; flags matched skills (`✓`) and skill gaps |
-| **Interests & Category** | **30 pts** | Alignment with chosen opportunity streams and target domains (e.g., Agentic AI, SaaS, Web3) |
-| **Preference Fit** | **15 pts** | Matches constraints such as remote/India, paid stipend, cash prizes, or student eligibility |
-| **Deadline Clarity** | **10 pts** | Rewards verified, actionable deadlines over vague listings |
+* **Password Security:** Passwords are never stored in plaintext. Every password uses **PBKDF2-HMAC-SHA256** (`100,000` iterations) with a unique 16-byte cryptographic salt and constant-time comparison (`hmac.compare_digest`).
+* **Server-Side Session Management:** Sessions use 256-bit URL-safe random tokens (`secrets.token_urlsafe(32)`) stored server-side with a strictly enforced **7-day TTL**.
+* **Hardened Cookies:** Session cookies are issued with `HttpOnly`, `SameSite=Lax`, and automatic `Secure` flags over HTTPS in production.
+* **SSE-Safe Security Headers:** A custom pure-ASGI middleware attaches `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `Strict-Transport-Security` (HSTS) without buffering live event streams.
+* **Proxy-Aware IP Rate Limiting:** Sliding-window rate limits protect authentication and API quotas (`/api/login`: 8/min, `/api/signup`: 5/min, `/api/discover`: 4/min, `/api/parse-resume`: 10/min, `/api/plan`: 15/min).
+* **Locked Production Surface:** Interactive OpenAPI/Swagger routes (`/docs`, `/redoc`, `/openapi.json`) are disabled in production, and internal exception details are sanitized before reaching clients.
+* **Zero Secret Exposure:** Environment secrets and local database files (`.env`, `opportunityx.db`) are excluded via `.gitignore` and injected securely at runtime.
+
+---
+
+## Tech Stack
+
+* **Backend:** Python 3.13.7, FastAPI, Uvicorn, Pydantic, HTTPX
+* **Database:** PostgreSQL (`psycopg2-binary` on Neon) in production · SQLite locally
+* **AI & Automation:** TinyFish Live Web Agent (`TinySearch` + streaming extraction), optional Gemini action planner
+* **Document Parsing:** `pypdf`, `python-docx`, `python-multipart`
+* **Frontend:** HTML5, CSS3 / Tailwind CSS, Vanilla JavaScript (EventSource / Fetch streaming)
+* **Infrastructure:** Render (Web Service + Automatic HTTPS) · Neon (Serverless PostgreSQL)
 
 ---
 
 ## Project Structure
 
 ```text
-opportunityx/
-├── main.py                # FastAPI server & SSE streaming endpoints (/api/discover, /api/plan)
-├── tinyfish_agent.py      # TinyFish TinySearch discovery + TinyAgent SSE extraction & normalizer
-├── planner.py             # Multi-factor ranking engine + Gemini/fallback action plan synthesizer
-├── static/
-│   └── index.html         # Single-file Command Center UI (ASCII radar, Day/Night, drawer, exports)
-├── requirements.txt       # Python dependencies
-├── for_running.txt        # Quick local run notes
-├── .gitignore             # Excludes .env, venv/, and __pycache__/
-└── .env                   # Local API secrets (never committed)
+Opportunityx_AI/
+├── main.py                # FastAPI app, ASGI security headers, rate limiter, SSE & auth routes
+├── database.py            # Dual PostgreSQL/SQLite layer, PBKDF2 hashing, 7-day sessions, profiles
+├── tinyfish_agent.py      # TinySearch portal discovery & live browser streaming extraction
+├── planner.py             # Opportunity ranking engine & personalized action-plan generator
+├── resume_parser.py       # In-memory PDF/DOCX resume validator and skill extractor
+├── requirements.txt       # Pinned Python dependencies
+├── .gitignore             # Excludes .env, venv/, __pycache__/, and local opportunityx.db
+└── static/
+    ├── login.html         # Animated login portal
+    ├── signup.html        # Account registration portal
+    ├── home.html          # Profile builder & resume upload hub
+    ├── index.html         # Live opportunity discovery & SSE streaming dashboard
+    └── about.html         # Project overview & developer profile
 ```
 
 ---
 
-## Quick Start
+## Local Development Setup
 
 ### 1. Clone the repository
-
 ```bash
-git clone [https://github.com/kartiktiwaridev7/My_First_Coding_Competiton_Project.git](https://github.com/kartiktiwaridev7/My_First_Coding_Competiton_Project.git)
-cd My_First_Coding_Competiton_Project
+git clone [https://github.com/kartiktiwaridev7/Opportunityx_AI.git](https://github.com/kartiktiwaridev7/Opportunityx_AI.git)
+cd Opportunityx_AI
 ```
 
-### 2. Create a virtual environment and install dependencies
-
+### 2. Create and activate a virtual environment (Python 3.13 recommended)
 ```bash
 python -m venv venv
 
-# Windows (PowerShell):
-.\venv\Scripts\activate
-# macOS / Linux:
-source venv/bin/activate
+# Windows (PowerShell)
+.\venv\Scripts\Activate.ps1
 
+# macOS / Linux
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
-
-Create a `.env` file in the project root:
-
+### 4. Configure environment variables
+Create a `.env` file in the project root (never commit this file):
 ```env
-TINYFISH_API_KEY=sk-tinyfish-your_api_key_here
-GEMINI_API_KEY=optional_gemini_api_key_here
+TINYFISH_API_KEY=your_tinyfish_api_key_here
+# Optional: enable AI-enhanced action planning if configured
+# GEMINI_API_KEY=your_gemini_api_key_here
+# Optional: omit locally to use automatic SQLite (opportunityx.db)
+# DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
 ```
 
-> Get your free TinyFish API key at [agent.tinyfish.ai/api-keys](https://agent.tinyfish.ai/api-keys). `GEMINI_API_KEY` is optional—when omitted, `planner.py` automatically uses its built-in deterministic strategy engine so the app never fails.
-
-### 4. Launch the server
-
+### 5. Run the application
 ```bash
 python -m uvicorn main:app --reload --port 8000
 ```
 
-Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in your browser, pick a preset or enter your skills, and click **Deploy Autonomous Agent**.
+Open **`http://127.0.0.1:8000/login`** in your browser, or check **`http://127.0.0.1:8000/health`** to verify status.
 
 ---
 
-## API Reference
+## Production Deployment (Render + Neon)
 
-| Method | Endpoint | Response Type | Purpose |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/` | `text/html` | Serves the OpportunityX Command Center UI |
-| `POST` | `/api/discover` | `text/event-stream` | Runs TinySearch + TinyAgent SSE; streams live browser URLs, logs, and ranked results |
-| `POST` | `/api/plan` | `application/json` | Generates a personalized recommendation, positioning angle, roadmap, and checklist |
-
----
-
-## Keyboard Shortcuts
-
-| Key | Action |
-| :---: | :--- |
-| `/` | Focus the live opportunity search filter |
-| `T` | Toggle between **Night Mode** and **Day Mode** |
-| `Esc` | Close the slide-over Action Plan drawer |
+1. Provision a PostgreSQL database on **Neon** (`sslmode=require`) and copy the `postgresql://...` connection string.
+2. Create a new **Web Service** on **Render** connected to this repository:
+   * **Build Command:** `pip install -r requirements.txt`
+   * **Start Command:** `uvicorn main:app --host 0.0.0.0 --port \$PORT`
+3. Set the following **Environment Variables** in Render:
+   * `DATABASE_URL` — your Neon PostgreSQL URI
+   * `TINYFISH_API_KEY` — your TinyFish API key
+   * `PYTHON_VERSION` — `3.13.7`
+   * `ENV` — `production` *(auto-enabled on Render via `RENDER=true`)*
+4. After deployment, verify **`/health`** returns `{"status":"ok","database":"postgresql","prod":true}` and **`/docs`** returns `404 Not Found`.
 
 ---
-
-## Roadmap
-
-* **Scheduled Autonomous Alerts:** Integrate TinyFish Monitor to watch target portals daily and send automated alerts when high-match opportunities open.
-* **Resume PDF Parsing:** Upload a resume to auto-populate skills, interests, and tailored positioning angles.
-* **Calendar Sync:** One-click `.ics` / Google Calendar deadline reminders with 48-hour submission buffers.
-
----
-If you like my repo then star the repo -----------------------------------------------------------------
 
 ## Author
 
-**Kartik Tiwari** — Frontend Developer & Machine Learning Enthusiast
+**Kartik Tiwari**
 
-* GitHub: [@kartiktiwaridev7](https://github.com/kartiktiwaridev7)
-* Portfolio: [kartiktiwartiportfolio.netlify.app](https://kartiktiwartiportfolio.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-kartiktiwaridev7-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/kartiktiwaridev7)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Kartik_Tiwari-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kartik-tiwari-8b2bb5353)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live_Site-2563EB?style=for-the-badge&logo=netlify&logoColor=white)](https://kartiktiwartiportfolio.netlify.app/)
+
+---
+
+<div align="center">
+  If you found <strong>OpportunityX</strong> helpful or inspiring, consider giving the repository a ⭐ on GitHub!
+</div>
